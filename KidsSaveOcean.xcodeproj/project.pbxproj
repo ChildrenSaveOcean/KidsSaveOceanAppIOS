@@ -131,8 +131,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		02F0A195EE582944182DEA67 /* Pods-KidsSaveOcean.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-KidsSaveOcean.debug.xcconfig"; path = "Target Support Files/Pods-KidsSaveOcean/Pods-KidsSaveOcean.debug.xcconfig"; sourceTree = "<group>"; };
-		0E2DF0BB6F42CF144E62D214 /* Pods-KidsSaveOceanTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-KidsSaveOceanTests.debug.xcconfig"; path = "Target Support Files/Pods-KidsSaveOceanTests/Pods-KidsSaveOceanTests.debug.xcconfig"; sourceTree = "<group>"; };
 		16023560284D6E4C009087AC /* User.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = User.swift; sourceTree = "<group>"; };
 		1603778E2247C6BA008123BF /* ToolsWithTeethViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsWithTeethViewController.swift; sourceTree = "<group>"; };
 		16080B1D2327F7B6008F0AEF /* DashboardDidButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardDidButton.swift; sourceTree = "<group>"; };
@@ -217,11 +215,8 @@
 		16F35A34251F6B7100238F36 /* DashboardHelpVideoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardHelpVideoViewController.swift; sourceTree = "<group>"; };
 		16FD4EEA23FE346200A1BA44 /* HijackPolicyVideoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HijackPolicyVideoViewController.swift; sourceTree = "<group>"; };
 		16FE957927694C83006DA324 /* Codable+Extentions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Codable+Extentions.swift"; sourceTree = "<group>"; };
-		33E38356CD2675920151988B /* Pods-KidsSaveOceanTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-KidsSaveOceanTests.release.xcconfig"; path = "Target Support Files/Pods-KidsSaveOceanTests/Pods-KidsSaveOceanTests.release.xcconfig"; sourceTree = "<group>"; };
-		5EEC99C75874474903940C1D /* Pods-KidsSaveOceanUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-KidsSaveOceanUITests.release.xcconfig"; path = "Target Support Files/Pods-KidsSaveOceanUITests/Pods-KidsSaveOceanUITests.release.xcconfig"; sourceTree = "<group>"; };
 		6A9F7BA9D03D3059DA8FA9C8 /* Pods_KidsSaveOcean.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_KidsSaveOcean.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		6E4157AF14EE20A989F20EE8 /* Pods_KidsSaveOceanTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_KidsSaveOceanTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		73059599C0D203913CC1FB77 /* Pods-KidsSaveOcean.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-KidsSaveOcean.release.xcconfig"; path = "Target Support Files/Pods-KidsSaveOcean/Pods-KidsSaveOcean.release.xcconfig"; sourceTree = "<group>"; };
 		7C00FFB921185B7000320309 /* CountryContactsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountryContactsViewController.swift; sourceTree = "<group>"; };
 		7C0B1CD622232EC50033F251 /* CountriesService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountriesService.swift; sourceTree = "<group>"; };
 		7C2B9A6E21188EEB00977E21 /* CountryContactsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountryContactsViewModel.swift; sourceTree = "<group>"; };
@@ -242,7 +237,6 @@
 		7CE89F9121A1FF5100C2D6DA /* SF-Pro-Display-Semibold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Semibold.otf"; sourceTree = "<group>"; };
 		7CE89F9421A2005E00C2D6DA /* SF-Pro-Text-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Text-Regular.otf"; sourceTree = "<group>"; };
 		7CFF7BE12339455E00C7081E /* EnvironmentTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnvironmentTableViewCell.swift; sourceTree = "<group>"; };
-		811C476B713E2ABF8BEF82D3 /* Pods-KidsSaveOceanUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-KidsSaveOceanUITests.debug.xcconfig"; path = "Target Support Files/Pods-KidsSaveOceanUITests/Pods-KidsSaveOceanUITests.debug.xcconfig"; sourceTree = "<group>"; };
 		826E93D0D871C042595D3979 /* Pods_KidsSaveOceanUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_KidsSaveOceanUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		945A089020F643EB006ED13D /* MapViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapViewController.swift; sourceTree = "<group>"; };
 		945A089220F64520006ED13D /* KSOPinOfLetters.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = KSOPinOfLetters.swift; sourceTree = "<group>"; };
@@ -390,7 +384,6 @@
 				16559BF020ADF9D6002D4F78 /* KidsSaveOceanUITests */,
 				16559BCD20ADF9D5002D4F78 /* Products */,
 				16D54E8920FE69D0003F5113 /* Recovered References */,
-				887A4DDCFD5890F63C59486A /* Pods */,
 				3222B719D99AC28933055587 /* Frameworks */,
 			);
 			sourceTree = "<group>";
@@ -682,19 +675,6 @@
 				7CE89F9021A1FF5100C2D6DA /* SF-Pro-Text-Semibold.otf */,
 			);
 			path = Fonts;
-			sourceTree = "<group>";
-		};
-		887A4DDCFD5890F63C59486A /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				02F0A195EE582944182DEA67 /* Pods-KidsSaveOcean.debug.xcconfig */,
-				73059599C0D203913CC1FB77 /* Pods-KidsSaveOcean.release.xcconfig */,
-				0E2DF0BB6F42CF144E62D214 /* Pods-KidsSaveOceanTests.debug.xcconfig */,
-				33E38356CD2675920151988B /* Pods-KidsSaveOceanTests.release.xcconfig */,
-				811C476B713E2ABF8BEF82D3 /* Pods-KidsSaveOceanUITests.debug.xcconfig */,
-				5EEC99C75874474903940C1D /* Pods-KidsSaveOceanUITests.release.xcconfig */,
-			);
-			path = Pods;
 			sourceTree = "<group>";
 		};
 		945A088F20F64355006ED13D /* Map */ = {
@@ -1274,7 +1254,6 @@
 		};
 		16559BF720ADF9D6002D4F78 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 02F0A195EE582944182DEA67 /* Pods-KidsSaveOcean.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = KidsSaveOcean/KidsSaveOcean.entitlements;
@@ -1298,7 +1277,6 @@
 		};
 		16559BF820ADF9D6002D4F78 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 73059599C0D203913CC1FB77 /* Pods-KidsSaveOcean.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = KidsSaveOcean/KidsSaveOcean.entitlements;
@@ -1324,7 +1302,6 @@
 		};
 		16559BFA20ADF9D6002D4F78 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0E2DF0BB6F42CF144E62D214 /* Pods-KidsSaveOceanTests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -1346,7 +1323,6 @@
 		};
 		16559BFB20ADF9D6002D4F78 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 33E38356CD2675920151988B /* Pods-KidsSaveOceanTests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -1368,7 +1344,6 @@
 		};
 		16559BFD20ADF9D6002D4F78 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 811C476B713E2ABF8BEF82D3 /* Pods-KidsSaveOceanUITests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
@@ -1389,7 +1364,6 @@
 		};
 		16559BFE20ADF9D6002D4F78 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5EEC99C75874474903940C1D /* Pods-KidsSaveOceanUITests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
