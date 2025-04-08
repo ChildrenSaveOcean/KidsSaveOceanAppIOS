@@ -70,6 +70,7 @@
 		168FD28B2DA4C0AE00C59B75 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 168FD28A2DA4C0AE00C59B75 /* FirebaseAuth */; };
 		168FD28D2DA4C12200C59B75 /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = 168FD28C2DA4C12200C59B75 /* FirebaseDatabase */; };
 		168FD28F2DA4C14300C59B75 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 168FD28E2DA4C14300C59B75 /* FirebaseMessaging */; };
+		168FD2912DA4C25200C59B75 /* NetworkReachability.swift in Sources */ = {isa = PBXBuildFile; fileRef = 168FD2902DA4C25200C59B75 /* NetworkReachability.swift */; };
 		169D6CF222D73629008073DF /* WriteToWhereViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 169D6CF122D73629008073DF /* WriteToWhereViewController.swift */; };
 		16BA0A3E2290281A00E36F25 /* UserType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16BA0A3D2290281A00E36F25 /* UserType.swift */; };
 		16C329F5284DA7B500E42807 /* DashboardTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16C329F4284DA7B500E42807 /* DashboardTask.swift */; };
@@ -199,6 +200,7 @@
 		1679C90522E26D8D00BC1A89 /* NotificationItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationItem.swift; sourceTree = "<group>"; };
 		1679C90722E270B700BC1A89 /* NotificationTarget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationTarget.swift; sourceTree = "<group>"; };
 		168F9D57223DDEEA000A432D /* AlertActionDashboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertActionDashboardViewController.swift; sourceTree = "<group>"; };
+		168FD2902DA4C25200C59B75 /* NetworkReachability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkReachability.swift; sourceTree = "<group>"; };
 		169D6CF122D73629008073DF /* WriteToWhereViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WriteToWhereViewController.swift; sourceTree = "<group>"; };
 		16B5203322A956F000E41F7D /* KidsSaveOcean.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KidsSaveOcean.entitlements; sourceTree = "<group>"; };
 		16BA0A3D2290281A00E36F25 /* UserType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserType.swift; sourceTree = "<group>"; };
@@ -617,6 +619,7 @@
 				162572D322E37DEF00A702C4 /* UserDefaultsHelper.swift */,
 				16C7E61B228DA7F800B30B52 /* Auth */,
 				16602EF82AC618960097FA1F /* ServiceConstants.swift */,
+				168FD2902DA4C25200C59B75 /* NetworkReachability.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -956,6 +959,7 @@
 				16D4C28122C3E5A2006DBC64 /* HomeTableViewCellProtocol.swift in Sources */,
 				163AA0892373731700E9C65E /* ViewController+Extentions.swift in Sources */,
 				16FE957A27694C83006DA324 /* Codable+Extentions.swift in Sources */,
+				168FD2912DA4C25200C59B75 /* NetworkReachability.swift in Sources */,
 				16649E9220FEC72B000BCB48 /* Notification+Extentions.swift in Sources */,
 				7C312FD82118DFE5008CEDDA /* ContactDetailsViewController.swift in Sources */,
 				C55E0703214EF0ED009B7BD6 /* KSOMapTop10TableViewCell.swift in Sources */,

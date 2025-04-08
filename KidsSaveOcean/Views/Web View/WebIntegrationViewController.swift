@@ -8,31 +8,31 @@
 
 import UIKit
 import WebKit
-import Reachability
+import Combine
 
 class WebIntegrationViewController: UIViewController {
 
     var hideNavigationBarByDefault: Bool { return webView.url?.host?.lowercased().hasPrefix(ServerPathBase) ?? false }
     var originalWebUrlString: String { return webUrlString }
-    
+
+    private var cancellables = Set<AnyCancellable>()
+    private var canPopViewController: Bool {
+        return (webView.canGoBack == true) || (navigationController?.viewControllers.first != self)
+    }
+
     var webUrlString: String = "" {
         didSet(oldValue) {
             
             if webUrlString.isEmpty { return }
-            if reachability == nil { return }
-            
-            let internetConnection = checkInternetConnection(reachability: reachability!)
-            showInternetConnectionStatus(is: internetConnection)
-            
-            if internetConnection {
+
+            if NetworkReachability.shared.isConnected {
                 loadPage()
             }
         }
     }
-    
-    private var reachability: Reachability? // = try Reachability()
 
     lazy var webView = { () -> WKWebView in
+
         let webConfiguration = WKWebViewConfiguration()
         let wV = WKWebView(frame: view.bounds, configuration: webConfiguration)
         wV.isOpaque = true
@@ -44,6 +44,7 @@ class WebIntegrationViewController: UIViewController {
     }()
 
     lazy var progressBarView = { () -> UIProgressView in
+
         let pV = UIProgressView(progressViewStyle: .default)
         pV.tintColor = .kidsSaveOceanBlue
         return pV
@@ -52,7 +53,8 @@ class WebIntegrationViewController: UIViewController {
     lazy var backButton = UIBarButtonItem(image: #imageLiteral(resourceName: "chevron-back"), style: .plain, target: self, action: #selector(goBack))
     lazy var forwardButton = UIBarButtonItem(image: #imageLiteral(resourceName: "chevron"), style: .plain, target: self, action: #selector(goForward))
 
-    lazy var noInternetConnectionImageView: UIImageView = { () -> UIImageView in
+    private lazy var noInternetConnectionImageView: UIImageView = { () -> UIImageView in
+
         let imageView = UIImageView(image: #imageLiteral(resourceName: "No Internet"))
         var frame = self.webView.frame
         if let newHeight = self.tabBarController?.tabBar.frame.height {
@@ -64,21 +66,9 @@ class WebIntegrationViewController: UIViewController {
     }()
 
     override func viewDidLoad() {
-
         super.viewDidLoad()
-        
-        if reachability == nil {
-            reachability = try? Reachability()
-        }
 
         self.view.backgroundColor = .white
-        
-        NotificationCenter.default.addObserver(self, selector: #selector(reachabilityChanged(note:)), name: .reachabilityChanged, object: reachability)
-        do {
-            try reachability!.startNotifier()
-        } catch {
-            print("could not start reachability notifier")
-        }
 
         webView.uiDelegate = self
         webView.navigationDelegate = self
@@ -88,43 +78,61 @@ class WebIntegrationViewController: UIViewController {
 
         setNavigationButtons()
         navigationController?.setStatusBarColor(UIColor.white)
+
+        observeNetworkChanges()
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        //navigationController?.navigationBar.isHidden = true
-        setURLString(originalWebUrlString)
+
+        webUrlString = originalWebUrlString
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
+
         webUrlString = ""
     }
 
-    deinit {
-        reachability?.stopNotifier()
-        NotificationCenter.default.removeObserver(self, name: .reachabilityChanged, object: reachability)
+    private func observeNetworkChanges() {
+
+        NetworkReachability.shared.$isConnected
+            .removeDuplicates()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] isConnected in
+
+                self?.showInternetConnectionStatus(is: isConnected)
+
+                if isConnected {
+                    self?.loadPage()
+                }
+            }
+            .store(in: &cancellables)
     }
+
 
     // swiftlint:disable block_based_kvo
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey: Any]?, context: UnsafeMutableRawPointer?) {
-        if keyPath == "estimatedProgress" {
-            let progress = Float(webView.estimatedProgress)
-            if progress < 1 {
-                progressBarView.alpha = 1
-                progressBarView.progress = Float(webView.estimatedProgress)
-            } else {
-                progressBarView.alpha = 0
-                progressBarView.progress = 0
-            }
+
+        guard keyPath == "estimatedProgress" else { return }
+
+        let progress = Float(webView.estimatedProgress)
+        if progress < 1 {
+            progressBarView.alpha = 1
+            progressBarView.progress = Float(webView.estimatedProgress)
+        } else {
+            progressBarView.alpha = 0
+            progressBarView.progress = 0
         }
+
     }
     // swiftlint:enable block_based_kvo
     
     @objc func goBack() {
+
         if webView.canGoBack {
            webView.goBack()
-        } else if canPopViewController() {
+        } else if canPopViewController {
             navigationController?.popViewController(animated: true)
         }
     }
@@ -134,47 +142,39 @@ class WebIntegrationViewController: UIViewController {
     }
     
     func checkNavigationButtons() {
+
         navigationController?.navigationBar.isHidden = hideNavigationBarByDefault
 
         view.setNeedsLayout()
         view.layoutIfNeeded()
         
-        var canGoBack = webView.canGoBack
-        if !canGoBack {
-            canGoBack = canPopViewController()
-        }
+        var canGoBack = webView.canGoBack || canPopViewController
         backButton.isEnabled = canGoBack ? true : false
         forwardButton.isEnabled =  webView.canGoForward ? true : false
     }
-
-    private func canPopViewController() -> Bool {
-        return (webView.canGoBack == true) || (navigationController?.viewControllers.first != self)
-    }
-
-    private func checkInternetConnection(reachability: Reachability) -> Bool {
-        return reachability.connection != .unavailable
-    }
     
-    private func showInternetConnectionStatus(is on: Bool) {
+    private final func showInternetConnectionStatus(is on: Bool) {
+
         if on {
-            if view.contains(noInternetConnectionImageView) {
-                navigationController?.setStatusBarColor(.white)
-                noInternetConnectionImageView.removeFromSuperview()
-                backButton.isEnabled = true
-            }
+
+            navigationController?.setStatusBarColor(.white)
+            noInternetConnectionImageView.removeFromSuperview()
+            backButton.isEnabled = true
+
         } else {
+
             navigationController?.navigationBar.isHidden = false
             navigationController?.setStatusBarColor(.clear)
             view.addSubview(noInternetConnectionImageView)
             backButton.isEnabled = false
+
         }
-        return
     }
 
     private final func loadPage() {
 
         let frame = navigationController?.navigationBar.frame ?? CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 0)
-        let y = max(frame.origin.y + frame.height, frame.height) //20)
+        let y = max(frame.origin.y + frame.height, frame.height)
         progressBarView.frame = CGRect(x: 0, y: y, width: UIScreen.main.bounds.width, height: 5)
         view.addSubview(progressBarView)
 
@@ -185,30 +185,12 @@ class WebIntegrationViewController: UIViewController {
         }
     }
 
-    func setURLString(_ string: String) {
-        self.webUrlString = ""
-        self.webUrlString = string
-    }
-    
-    @objc func reachabilityChanged(note: Notification) {
-
-        let internetConnection = checkInternetConnection(reachability: reachability!)
-        showInternetConnectionStatus(is: internetConnection)
-        if internetConnection {
-            loadPage()
-        }
-
-//        guard let noteObject = note.object as? Reachability else {return}
-//        if reachability?.connection != noteObject.connection && checkInternetConnection(reachability: noteObject) {
-//            loadPage()
-//        }
-    }
-    
     func refreshView() {
-        setURLString(originalWebUrlString)
+        webUrlString = originalWebUrlString
     }
     
     func setNavigationButtons() {
+
         backButton.isEnabled = false
         navigationItem.leftBarButtonItem = backButton
         forwardButton.isEnabled = false
@@ -217,7 +199,9 @@ class WebIntegrationViewController: UIViewController {
 }
 
 extension WebIntegrationViewController: WKUIDelegate {
+
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+
         if navigationAction.targetFrame == nil {
             webView.load(navigationAction.request)
         }
@@ -226,9 +210,8 @@ extension WebIntegrationViewController: WKUIDelegate {
 }
 
 extension WebIntegrationViewController: WKNavigationDelegate {
+
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        //let title = (webView.title ?? "").contains("|") ? String((webView.title?.split(separator: "|").last)!): webView.title
-        //navigationItem.title = title
         checkNavigationButtons()
     }
 

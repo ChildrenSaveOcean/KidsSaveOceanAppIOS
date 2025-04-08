@@ -210,7 +210,7 @@ extension MapViewController: MKMapViewDelegate {
         let webViewController = WebIntegrationViewController()
         
         self.present(webViewController, animated: true) {
-            webViewController.setURLString(action.action_link)
+            webViewController.webUrlString = action.action_link
       }
     }
 }
