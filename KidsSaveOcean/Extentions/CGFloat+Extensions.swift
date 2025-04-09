@@ -1,5 +1,5 @@
 //
-//  CGFloat+Extentions.swift
+//  CGFloat+Extensions.swift
 //  KidsSaveOcean
 //
 //  Created by Renata Faria on 16/09/2018.

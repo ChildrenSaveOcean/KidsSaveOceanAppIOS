@@ -1,5 +1,5 @@
 //
-//  Codable+Extentions.swift
+//  Codable+Extentsions.swift
 //  KidsSaveOcean
 //
 //  Created by Maria Soboleva on 12/14/21.

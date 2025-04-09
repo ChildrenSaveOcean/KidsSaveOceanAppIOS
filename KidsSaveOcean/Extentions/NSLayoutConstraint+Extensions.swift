@@ -1,5 +1,5 @@
 //
-//  NSLayoutConstraint+Extentions.swift
+//  NSLayoutConstraint+Extensions.swift
 //  KidsSaveOcean
 //
 //  Created by Maria Soboleva on 1/16/19.

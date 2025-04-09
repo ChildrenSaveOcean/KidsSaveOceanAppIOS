@@ -1,5 +1,5 @@
 //
-//  UINavigationController+Extention.swift
+//  UINavigationController+Extension.swift
 //  KidsSaveOcean
 //
 //  Created by Maria Soboleva on 11/6/19.

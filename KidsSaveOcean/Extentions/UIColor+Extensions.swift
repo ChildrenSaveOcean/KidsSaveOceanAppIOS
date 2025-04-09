@@ -1,5 +1,5 @@
 //
-//  UIColor+Extentions.swift
+//  UIColor+Extensions.swift
 //  KidsSaveOcean
 //
 //  Created by Maria Soboleva on 6/20/18.

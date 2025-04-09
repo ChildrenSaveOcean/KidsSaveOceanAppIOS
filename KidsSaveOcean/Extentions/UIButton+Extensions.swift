@@ -1,5 +1,5 @@
 //
-//  UIButton+Extentions.swift
+//  UIButton+Extensions.swift
 //  KidsSaveOcean
 //
 //  Created by Maria Soboleva on 7/12/18.

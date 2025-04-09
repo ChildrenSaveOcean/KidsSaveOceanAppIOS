@@ -1,5 +1,5 @@
 //
-//  UIImage+Extentions.swift
+//  UIImage+Extensions.swift
 //  KidsSaveOcean
 //
 //  Created by Maria Soboleva on 6/20/18.

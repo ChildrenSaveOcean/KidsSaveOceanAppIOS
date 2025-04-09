@@ -1,5 +1,5 @@
 //
-//  ViewController+Extentions.swift
+//  ViewController+Extensions.swift
 //  KidsSaveOcean
 //
 //  Created by Maria Soboleva on 11/6/19.

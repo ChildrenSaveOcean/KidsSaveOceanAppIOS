@@ -1,5 +1,5 @@
 //
-//  UIFont+Extentions.swift
+//  UIFont+Extensions.swift
 //  KidsSaveOcean
 //
 //  Created by Maria Soboleva on 9/25/18.
