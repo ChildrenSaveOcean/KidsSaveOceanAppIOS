@@ -9,16 +9,19 @@
 import UIKit
 
 extension UIFont {
-  class var textStyle2: UIFont {
-    return UIFont.systemFont(ofSize: 22.0, weight: .regular)
-  }
-  class var textStyle3: UIFont {
-    return UIFont.systemFont(ofSize: 15.0, weight: .regular)
-  }
-  class var textStyle: UIFont {
-    return UIFont.systemFont(ofSize: 11.0, weight: .semibold)
-  }
-    
+
+    class var textStyle2: UIFont {
+        return UIFont.systemFont(ofSize: 22.0, weight: .regular)
+    }
+
+    class var textStyle3: UIFont {
+        return UIFont.systemFont(ofSize: 15.0, weight: .regular)
+    }
+
+    class var textStyle: UIFont {
+        return UIFont.systemFont(ofSize: 11.0, weight: .semibold)
+    }
+
     class var proSemiBold15: UIFont {
         return UIFont(name: "SFProText-Semibold", size: 15) ?? UIFont.systemFont(ofSize: 20)
     }
