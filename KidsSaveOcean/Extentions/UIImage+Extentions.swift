@@ -33,4 +33,30 @@ extension UIImage {
         }
         return iImage
     }
+
+    func scaleToSize(_ newSize: CGSize) -> UIImage {
+
+        let minimumSize = newSize.width
+
+        let format = UIGraphicsImageRendererFormat.init()
+        format.opaque = true
+        format.scale = scale
+
+        let imageWidth = size.width
+        let imageHeight = size.height
+        let deviceScale = UIScreen.main.scale
+        let resizeFactor = minimumSize * deviceScale  / (imageWidth * scale)
+
+        let size = resizeFactor > 1.0
+            ? CGSize(width: imageWidth * resizeFactor, height: imageHeight * resizeFactor)
+            : size
+
+        return UIGraphicsImageRenderer(size: size, format: format).image { context in
+            let size = context.format.bounds.size
+            let backgroundColor: UIColor = UITraitCollection.current.userInterfaceStyle == .dark ? .black : .white
+            backgroundColor.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: size.width, height: size.height))
+            draw(in: CGRect(origin: .zero, size: size))
+        }
+    }
 }

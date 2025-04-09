@@ -1,0 +1,17 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "shareAppDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check out this FateChanger app - we’re going to take back the future"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -71,6 +71,9 @@
 		168FD28D2DA4C12200C59B75 /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = 168FD28C2DA4C12200C59B75 /* FirebaseDatabase */; };
 		168FD28F2DA4C14300C59B75 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 168FD28E2DA4C14300C59B75 /* FirebaseMessaging */; };
 		168FD2912DA4C25200C59B75 /* NetworkReachability.swift in Sources */ = {isa = PBXBuildFile; fileRef = 168FD2902DA4C25200C59B75 /* NetworkReachability.swift */; };
+		168FD29D2DA5571C00C59B75 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 168FD29C2DA5571C00C59B75 /* Localizable.xcstrings */; };
+		168FD29F2DA557CF00C59B75 /* String+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 168FD29E2DA557CF00C59B75 /* String+Extensions.swift */; };
+		168FD2A12DA55AF600C59B75 /* Configuration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 168FD2A02DA55AF600C59B75 /* Configuration.swift */; };
 		169D6CF222D73629008073DF /* WriteToWhereViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 169D6CF122D73629008073DF /* WriteToWhereViewController.swift */; };
 		16BA0A3E2290281A00E36F25 /* UserType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16BA0A3D2290281A00E36F25 /* UserType.swift */; };
 		16C329F5284DA7B500E42807 /* DashboardTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16C329F4284DA7B500E42807 /* DashboardTask.swift */; };
@@ -201,6 +204,9 @@
 		1679C90722E270B700BC1A89 /* NotificationTarget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationTarget.swift; sourceTree = "<group>"; };
 		168F9D57223DDEEA000A432D /* AlertActionDashboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertActionDashboardViewController.swift; sourceTree = "<group>"; };
 		168FD2902DA4C25200C59B75 /* NetworkReachability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkReachability.swift; sourceTree = "<group>"; };
+		168FD29C2DA5571C00C59B75 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		168FD29E2DA557CF00C59B75 /* String+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Extensions.swift"; sourceTree = "<group>"; };
+		168FD2A02DA55AF600C59B75 /* Configuration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Configuration.swift; sourceTree = "<group>"; };
 		169D6CF122D73629008073DF /* WriteToWhereViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WriteToWhereViewController.swift; sourceTree = "<group>"; };
 		16B5203322A956F000E41F7D /* KidsSaveOcean.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KidsSaveOcean.entitlements; sourceTree = "<group>"; };
 		16BA0A3D2290281A00E36F25 /* UserType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserType.swift; sourceTree = "<group>"; };
@@ -388,6 +394,7 @@
 		16559BC320ADF9D5002D4F78 = {
 			isa = PBXGroup;
 			children = (
+				168FD29C2DA5571C00C59B75 /* Localizable.xcstrings */,
 				16559BCE20ADF9D5002D4F78 /* KidsSaveOcean */,
 				16559BE520ADF9D5002D4F78 /* KidsSaveOceanTests */,
 				16559BF020ADF9D6002D4F78 /* KidsSaveOceanUITests */,
@@ -569,6 +576,7 @@
 				164EB07E246CD0B9001FF26D /* UIAlertController+Extensions.swift */,
 				164EB080246CD1F1001FF26D /* UIAlertAction+Extensions.swift */,
 				16FE957927694C83006DA324 /* Codable+Extentions.swift */,
+				168FD29E2DA557CF00C59B75 /* String+Extensions.swift */,
 			);
 			path = Extentions;
 			sourceTree = "<group>";
@@ -620,6 +628,7 @@
 				16C7E61B228DA7F800B30B52 /* Auth */,
 				16602EF82AC618960097FA1F /* ServiceConstants.swift */,
 				168FD2902DA4C25200C59B75 /* NetworkReachability.swift */,
+				168FD2A02DA55AF600C59B75 /* Configuration.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -835,6 +844,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				16CF1A162382377B001D099D /* SF-Pro-Display-Semibold.otf in Resources */,
+				168FD29D2DA5571C00C59B75 /* Localizable.xcstrings in Resources */,
 				164F14FB21F6919A00823FF3 /* HomeTableViewCell.xib in Resources */,
 				164F14EA21F68BD400823FF3 /* Onboarding.storyboard in Resources */,
 				16573D3721F7C70900332FFF /* Dashboard.storyboard in Resources */,
@@ -946,6 +956,7 @@
 				1666720420B6E2AB0098C5FC /* UIView+Extentions.swift in Sources */,
 				163F23A120F7FC1C00022B38 /* UIButton+Extentions.swift in Sources */,
 				16EA5FD2220CDB7B00DE062E /* UserTypeVideoViewController.swift in Sources */,
+				168FD2A12DA55AF600C59B75 /* Configuration.swift in Sources */,
 				16D2571B2527880F00CD1B0F /* WriteAboutWhatViewController.swift in Sources */,
 				16080B1E2327F7B6008F0AEF /* DashboardDidButton.swift in Sources */,
 				169D6CF222D73629008073DF /* WriteToWhereViewController.swift in Sources */,
@@ -974,6 +985,7 @@
 				16664B1622C4149D00F332A7 /* ActivistViewContoller.swift in Sources */,
 				164E6E2221EB785A00DEB99C /* DashboardTopIcon.swift in Sources */,
 				1617111121E25B5300BE9B2E /* ResourcesViewController.swift in Sources */,
+				168FD29F2DA557CF00C59B75 /* String+Extensions.swift in Sources */,
 				1668C08420C8503500E17DAF /* KSOTabViewController.swift in Sources */,
 				7C0B1CD722232EC60033F251 /* CountriesService.swift in Sources */,
 				16EA5FCE220CD5AD00DE062E /* MediaViewController.swift in Sources */,
@@ -1069,7 +1081,7 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -1089,6 +1101,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -1143,6 +1156,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				VALIDATE_PRODUCT = YES;
 			};
