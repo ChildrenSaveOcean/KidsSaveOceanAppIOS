@@ -8,7 +8,7 @@
 
 import Foundation
 
-class NotificationItem: NSObject, NSCoding, Codable { //, Equatable //
+class NotificationItem: NSObject, NSCoding, Codable {
 
     enum CodingKeys: String, CodingKey {
         case target, expirationDate, link, id
@@ -41,6 +41,6 @@ class NotificationItem: NSObject, NSCoding, Codable { //, Equatable //
         aCoder.encode(self.id, forKey: "id")
         aCoder.encode(self.expirationDate, forKey: "expirationDate")
         aCoder.encode(self.link, forKey: "link")
-        aCoder.encode(self.target.decsription(), forKey: "target")
+        aCoder.encode(self.target, forKey: "target")
     }
 }

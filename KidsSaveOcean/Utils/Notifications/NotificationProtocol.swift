@@ -20,6 +20,7 @@ protocol NotificationProtocol {
 }
 
 extension NotificationProtocol {
+
     var notificationTargets: [NotificationTarget] {
         return []
     }

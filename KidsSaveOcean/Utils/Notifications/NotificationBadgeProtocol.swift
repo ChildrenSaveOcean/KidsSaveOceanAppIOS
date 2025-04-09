@@ -12,6 +12,8 @@ protocol NotificationBadgeProtocol: NotificationProtocol {
 }
 
 let notificationBadgeId = "NotificationBadgeIdentifier"
+
+@MainActor
 extension NotificationBadgeProtocol where Self: UIView {
 
     private var redBadgeView: UIView? { return subviews.filter({$0.restorationIdentifier == notificationBadgeId}).first }
@@ -21,8 +23,11 @@ extension NotificationBadgeProtocol where Self: UIView {
         let notificationIsActual = NotificationController.shared.getNotificationStatusForTarget(target) // ?? false
 
         if notificationIsActual && redBadgeView == nil {
+
             self.addRedBadge(with: 1)
+
         } else if !notificationIsActual && redBadgeView != nil {
+
             clearRedBadge()
             clearNotificationForTarget(target)
         }
