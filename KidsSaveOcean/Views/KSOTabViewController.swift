@@ -7,8 +7,32 @@
 //
 
 import UIKit
+import SwiftUI
 
 class KSOTabViewController: UITabBarController, Instantiatable {
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        replaceTabsWithSwiftUIViews()
+    }
+
+    private func replaceTabsWithSwiftUIViews() {
+
+        guard var viewControllers = self.viewControllers else { return }
+
+        let mediaVC = UIHostingController(rootView: MediaView())
+        mediaVC.tabBarItem = UITabBarItem(title: "Media", image: UIImage(named: MediaView.tabIconImageName), tag: 1)
+        mediaVC.rootView = MediaView()
+        viewControllers[1] = mediaVC
+
+        let resourcesVC = UIHostingController(rootView: ResourcesView())
+        resourcesVC.tabBarItem = UITabBarItem(title: "Resources", image: UIImage(named: ResourcesView.tabIconImageName), tag: 3)
+        resourcesVC.rootView = ResourcesView()
+        viewControllers[3] = resourcesVC
+
+        self.setViewControllers(viewControllers, animated: false)
+    }
 }
 
 extension UITabBarController {
@@ -39,8 +63,11 @@ extension UITabBarController {
     
     func switchToStudentResourcesScreen() {
         switchToResourcesScreen()
-        if let resources = getSelectedTabMainViewController() as? ResourcesViewController {
-            resources.webUrlString = Configuration.ServerPath.studentresources.string
+
+        if let hostingVC = getSelectedTabMainViewController() as? UIHostingController<ResourcesView> {
+            hostingVC.rootView = ResourcesView(
+                urlString: Configuration.ServerPath.studentresources.string
+            )
         }
     }
     
