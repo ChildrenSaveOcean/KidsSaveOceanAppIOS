@@ -14,6 +14,7 @@ protocol Instantiatable {
 
 extension Instantiatable where Self: UIViewController {
     
+    @MainActor
     static func instantiate() -> Self {
         let storyboardId = "\(self)"
 
@@ -28,6 +29,7 @@ extension Instantiatable where Self: UIViewController {
 
 extension FileManager {
 
+    @MainActor
     private static let enumeratorForAllFiles: FileManager.DirectoryEnumerator? = {
         guard let directory = Bundle.main.resourcePath,
             let enumerator = FileManager.default.enumerator(atPath: directory) else {
@@ -37,6 +39,7 @@ extension FileManager {
         return enumerator
     }()
 
+    @MainActor
     static let allFiles: Set<String> = {
         var files: Set<String> = Set()
         while let element = enumeratorForAllFiles?.nextObject() as? String {

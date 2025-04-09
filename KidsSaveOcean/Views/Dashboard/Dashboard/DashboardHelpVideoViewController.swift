@@ -13,7 +13,7 @@ class DashboardHelpVideoViewController: WebIntegrationViewController {
     override var hideNavigationBarByDefault: Bool { return false }
 
     override var originalWebUrlString: String {
-        return ServerPath.dashboardtutorial.string
+        return Configuration.ServerPath.dashboardtutorial.string
     }
 
 }

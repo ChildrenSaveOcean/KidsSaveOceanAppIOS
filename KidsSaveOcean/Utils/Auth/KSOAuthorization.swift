@@ -9,8 +9,6 @@
 import UIKit
 import FirebaseAuth
 
-let AUTORIZATION_URL_AUTHORIZE_DOMAIN  = "kids-save-ocean.firebaseapp.com"
-
 class KSOAuthorization: NSObject {
 
     class func anonymousAuthorization(completion:(() -> Void)?) {
@@ -22,15 +20,15 @@ class KSOAuthorization: NSObject {
         }
 
         Auth.auth().signInAnonymously { (authResult, error) in
-            if error != nil {
+
+            guard error == nil, let userId = authResult?.user.uid else {
+
                 print("\nThere is a problem with anonimous authorization! \n")
                 return
             }
 
-            if authResult != nil, authResult?.user.uid != nil {
-                print("Get signed in anonymously, UID: \(authResult!.user.uid)")
-                completion?()
-            }
+            print("Get signed in anonymously, UID: \(userId)")
+            completion?()
         }
     }
 }

@@ -40,7 +40,7 @@ extension UITabBarController {
     func switchToStudentResourcesScreen() {
         switchToResourcesScreen()
         if let resources = getSelectedTabMainViewController() as? ResourcesViewController {
-            resources.webUrlString = ServerPath.studentresources.string
+            resources.webUrlString = Configuration.ServerPath.studentresources.string
         }
     }
     

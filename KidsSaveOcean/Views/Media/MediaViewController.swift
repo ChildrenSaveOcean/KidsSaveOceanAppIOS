@@ -15,7 +15,7 @@ class MediaViewController: WebIntegrationViewController, Instantiatable, Notific
     override var hideNavigationBarByDefault: Bool { return true }
     
     override var originalWebUrlString: String {
-        return ServerPath.updates.string
+        return Configuration.ServerPath.updates.string
     }
     
     override func viewWillAppear(_ animated: Bool) {

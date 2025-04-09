@@ -31,9 +31,9 @@ class UserTypeVideoViewController: WebIntegrationViewController {
         guard !urlString.isEmpty else { return "" }
         switch userType {
         case .student:
-            return ServerPath.fatechangeryouthintro.string
+            return Configuration.ServerPath.fatechangeryouthintro.string
         default:
-            return ServerPath.video_test.string
+            return Configuration.ServerPath.video_test.string
         }
     }
 

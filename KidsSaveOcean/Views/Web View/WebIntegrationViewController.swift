@@ -12,7 +12,7 @@ import Combine
 
 class WebIntegrationViewController: UIViewController {
 
-    var hideNavigationBarByDefault: Bool { return webView.url?.host?.lowercased().hasPrefix(ServerPathBase) ?? false }
+    var hideNavigationBarByDefault: Bool { return webView.url?.host?.lowercased().hasPrefix(Configuration.serverPathBase) ?? false }
     var originalWebUrlString: String { return webUrlString }
 
     private var cancellables = Set<AnyCancellable>()

@@ -95,7 +95,7 @@ class UserDefaultsHelper {
             return notificationItem
         }
         set {
-            UserDefaults.standard.set(forceShowingNotificationItem, forKey: forceShowingNotificationKey)
+            UserDefaults.standard.set(newValue, forKey: forceShowingNotificationKey)
         }
     }
 }
