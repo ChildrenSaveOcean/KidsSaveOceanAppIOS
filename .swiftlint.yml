@@ -4,6 +4,3 @@ disabled_rules:
   - trailing_whitespace
   - unused_setter_value
   - identifier_name
-
-excluded:
-  - Pods/
