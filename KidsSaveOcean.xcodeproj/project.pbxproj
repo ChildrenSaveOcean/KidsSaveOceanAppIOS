@@ -13,13 +13,16 @@
 		16080B1E2327F7B6008F0AEF /* DashboardDidButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16080B1D2327F7B6008F0AEF /* DashboardDidButton.swift */; };
 		1612473C2883BD22006E3FB3 /* UserCampaign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1612473B2883BD22006E3FB3 /* UserCampaign.swift */; };
 		1619E7D62C343CF8006EA366 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1619E7D52C343CF8006EA366 /* PrivacyInfo.xcprivacy */; };
-		16EEE3F02DA6EF2A00AAC1D3 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 16EEE3E32DA6EF2A00AAC1D3 /* GoogleService-Info.plist */; };
 		161A0C1222B291DC0047DD40 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 161A0C1122B291DC0047DD40 /* LocationService.swift */; };
 		161D41AB21EF614E0061B5A7 /* NSLayoutConstraint+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 161D41AA21EF614E0061B5A7 /* NSLayoutConstraint+Extensions.swift */; };
 		162572D422E37DEF00A702C4 /* UserDefaultsHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 162572D322E37DEF00A702C4 /* UserDefaultsHelper.swift */; };
 		162602162373193D007B392D /* UINavigationController+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 162602152373193D007B392D /* UINavigationController+Extension.swift */; };
 		162F6C2E23A725A400E709D5 /* ActionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 162F6C2D23A725A400E709D5 /* ActionViewModel.swift */; };
 		162F6C3023A725B700E709D5 /* Action.swift in Sources */ = {isa = PBXBuildFile; fileRef = 162F6C2F23A725B700E709D5 /* Action.swift */; };
+		163228A42FF859970036A89D /* UserRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 163228A32FF859970036A89D /* UserRepository.swift */; };
+		163228A62FF859B70036A89D /* CountriesRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 163228A52FF859B70036A89D /* CountriesRepository.swift */; };
+		163228A82FF859D90036A89D /* PolicyRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 163228A72FF859D90036A89D /* PolicyRepository.swift */; };
+		163228AA2FF859FD0036A89D /* CampaignRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 163228A92FF859FD0036A89D /* CampaignRepository.swift */; };
 		163416FE215976E200C98646 /* UserTypeTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 163416FD215976E200C98646 /* UserTypeTableViewController.swift */; };
 		163417012159772D00C98646 /* UserTypeTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 163416FF2159772D00C98646 /* UserTypeTableViewCell.swift */; };
 		1638882E228DD6080084D8CA /* KSOAuthorization.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1638882D228DD6080084D8CA /* KSOAuthorization.swift */; };
@@ -98,6 +101,9 @@
 		16EEE3CB2DA6DFC100AAC1D3 /* MediaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16EEE3CA2DA6DFC100AAC1D3 /* MediaView.swift */; };
 		16EEE3E02DA6EB4A00AAC1D3 /* TabViewProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16EEE3DF2DA6EB4A00AAC1D3 /* TabViewProtocol.swift */; };
 		16EEE3E22DA6EB5800AAC1D3 /* WebViewProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16EEE3E12DA6EB4E00AAC1D3 /* WebViewProtocol.swift */; };
+		16EEE3F02DA6EF2A00AAC1D3 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 16EEE3E32DA6EF2A00AAC1D3 /* GoogleService-Info.plist */; };
+		16EEE3F22DA6EF2A00AAC1D3 /* FirebaseClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16EEE3F12DA6EF2A00AAC1D3 /* FirebaseClient.swift */; };
+		16EEE3F42DA6EF2A00AAC1D3 /* FirebasePath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16EEE3F32DA6EF2A00AAC1D3 /* FirebasePath.swift */; };
 		16F35A35251F6B7100238F36 /* DashboardHelpVideoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16F35A34251F6B7100238F36 /* DashboardHelpVideoViewController.swift */; };
 		16FD4EEB23FE346200A1BA44 /* HijackPolicyVideoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16FD4EEA23FE346200A1BA44 /* HijackPolicyVideoViewController.swift */; };
 		16FE957A27694C83006DA324 /* Codable+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16FE957927694C83006DA324 /* Codable+Extensions.swift */; };
@@ -176,6 +182,10 @@
 		162F6C2F23A725B700E709D5 /* Action.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Action.swift; sourceTree = "<group>"; };
 		162F890C28734C3A005258A4 /* FirebaseAnalytics.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = FirebaseAnalytics.xcframework; path = Pods/FirebaseAnalytics/Frameworks/FirebaseAnalytics.xcframework; sourceTree = "<group>"; };
 		162F891028734C7F005258A4 /* FirebaseCoreInternal.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; path = FirebaseCoreInternal.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		163228A32FF859970036A89D /* UserRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRepository.swift; sourceTree = "<group>"; };
+		163228A52FF859B70036A89D /* CountriesRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountriesRepository.swift; sourceTree = "<group>"; };
+		163228A72FF859D90036A89D /* PolicyRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolicyRepository.swift; sourceTree = "<group>"; };
+		163228A92FF859FD0036A89D /* CampaignRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CampaignRepository.swift; sourceTree = "<group>"; };
 		163416FD215976E200C98646 /* UserTypeTableViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserTypeTableViewController.swift; sourceTree = "<group>"; };
 		163416FF2159772D00C98646 /* UserTypeTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserTypeTableViewCell.swift; sourceTree = "<group>"; };
 		1638882D228DD6080084D8CA /* KSOAuthorization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KSOAuthorization.swift; sourceTree = "<group>"; };
@@ -253,6 +263,8 @@
 		16EEE3E12DA6EB4E00AAC1D3 /* WebViewProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewProtocol.swift; sourceTree = "<group>"; };
 		16EEE3E32DA6EF2A00AAC1D3 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		16EEE3E42DA6EF2A00AAC1D3 /* kids-save-ocean-test-9c958999e2db.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "kids-save-ocean-test-9c958999e2db.json"; sourceTree = "<group>"; };
+		16EEE3F12DA6EF2A00AAC1D3 /* FirebaseClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseClient.swift; sourceTree = "<group>"; };
+		16EEE3F32DA6EF2A00AAC1D3 /* FirebasePath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebasePath.swift; sourceTree = "<group>"; };
 		16F35A34251F6B7100238F36 /* DashboardHelpVideoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardHelpVideoViewController.swift; sourceTree = "<group>"; };
 		16FD4EEA23FE346200A1BA44 /* HijackPolicyVideoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HijackPolicyVideoViewController.swift; sourceTree = "<group>"; };
 		16FE957927694C83006DA324 /* Codable+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Codable+Extensions.swift"; sourceTree = "<group>"; };
@@ -453,6 +465,7 @@
 			children = (
 				16B5203322A956F000E41F7D /* KidsSaveOcean.entitlements */,
 				16559BCF20ADF9D5002D4F78 /* AppDelegate.swift */,
+				16EEE3F52DA6EF2A00AAC1D3 /* Networking */,
 				7C0B1CCD2223141D0033F251 /* Utils */,
 				16CF5A2920AF1E6200C4E57E /* Extentions */,
 				16EEE3C02DA6DA0400AAC1D3 /* SwiftUI + MVVM */,
@@ -683,6 +696,19 @@
 			path = Protocols;
 			sourceTree = "<group>";
 		};
+		16EEE3F52DA6EF2A00AAC1D3 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				16EEE3F12DA6EF2A00AAC1D3 /* FirebaseClient.swift */,
+				16EEE3F32DA6EF2A00AAC1D3 /* FirebasePath.swift */,
+				163228A32FF859970036A89D /* UserRepository.swift */,
+				163228A52FF859B70036A89D /* CountriesRepository.swift */,
+				163228A72FF859D90036A89D /* PolicyRepository.swift */,
+				163228A92FF859FD0036A89D /* CampaignRepository.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
 		16FB56D823A97007004C6277 /* NumberOfLetters */ = {
 			isa = PBXGroup;
 			children = (
@@ -707,7 +733,6 @@
 				EF3420BE2E7C7F12592F5375 /* NotificationTargetTests.swift */,
 				1D6FCFF55F380701DC505AFE /* ConfigurationTests.swift */,
 			);
-			name = Utils;
 			path = Utils;
 			sourceTree = "<group>";
 		};
@@ -717,7 +742,6 @@
 				02A51624F3CDBF2D14D00472 /* FakeFirebaseClient.swift */,
 				B0E126ECF2C249D2BC0E09F5 /* Fixtures.swift */,
 			);
-			name = Support;
 			path = Support;
 			sourceTree = "<group>";
 		};
@@ -804,7 +828,6 @@
 				0EED2482BD85632CF28E5A66 /* CampaignRepositoryTests.swift */,
 				41D7CEC68CD70B19D5A38BBA /* NetworkingErrorTests.swift */,
 			);
-			name = Networking;
 			path = Networking;
 			sourceTree = "<group>";
 		};
@@ -830,7 +853,6 @@
 				650BA9B65478128D3379F906 /* HijackLocationTests.swift */,
 				8010DF02AB4A173E73E2F7FE /* CampaignTests.swift */,
 			);
-			name = Models;
 			path = Models;
 			sourceTree = "<group>";
 		};
@@ -1041,16 +1063,20 @@
 				16D4C28322C3FDBE006DBC64 /* NotificationProtocol.swift in Sources */,
 				16D4C28522C3FE10006DBC64 /* NotificationBadgeProtocol.swift in Sources */,
 				7C98916B2331285100400CC5 /* MultiplympactViewController.swift in Sources */,
+				163228A62FF859B70036A89D /* CountriesRepository.swift in Sources */,
 				7CFF7BE22339455E00C7081E /* EnvironmentTableViewCell.swift in Sources */,
 				164D7302234B4BA00080ACB7 /* HijackPoliciesViewModel.swift in Sources */,
 				7C4BAB9E211C94B00038BAF2 /* CountryContact.swift in Sources */,
 				162F6C2E23A725A400E709D5 /* ActionViewModel.swift in Sources */,
+				16EEE3F22DA6EF2A00AAC1D3 /* FirebaseClient.swift in Sources */,
+				16EEE3F42DA6EF2A00AAC1D3 /* FirebasePath.swift in Sources */,
 				1679C90822E270B700BC1A89 /* NotificationTarget.swift in Sources */,
 				7C9891632331264C00400CC5 /* YouthInitiativeProcessViewController.swift in Sources */,
 				7C4AF9A8233A8440006A8566 /* TrackTableViewCell.swift in Sources */,
 				165FBFA420DB567900DB556F /* UIImage+Extensions.swift in Sources */,
 				16EEE3C92DA6DF1300AAC1D3 /* ResourcesView.swift in Sources */,
 				164EB081246CD1F1001FF26D /* UIAlertAction+Extensions.swift in Sources */,
+				163228AA2FF859FD0036A89D /* CampaignRepository.swift in Sources */,
 				163A07E422C96F88006097E1 /* ShowLinkWithClearNotificatinStatusViewController.swift in Sources */,
 				162602162373193D007B392D /* UINavigationController+Extension.swift in Sources */,
 				163416FE215976E200C98646 /* UserTypeTableViewController.swift in Sources */,
@@ -1085,6 +1111,7 @@
 				168FD2A12DA55AF600C59B75 /* Configuration.swift in Sources */,
 				16D2571B2527880F00CD1B0F /* WriteAboutWhatViewController.swift in Sources */,
 				16080B1E2327F7B6008F0AEF /* DashboardDidButton.swift in Sources */,
+				163228A82FF859D90036A89D /* PolicyRepository.swift in Sources */,
 				169D6CF222D73629008073DF /* WriteToWhereViewController.swift in Sources */,
 				16ECE4702299F11D0099C406 /* PolicyViewController.swift in Sources */,
 				7C98916D2331289700400CC5 /* TrackTheHijackViewController.swift in Sources */,
@@ -1116,6 +1143,7 @@
 				1668C08420C8503500E17DAF /* KSOTabViewController.swift in Sources */,
 				16EEE3C72DA6DD3700AAC1D3 /* WebNavigationCommand.swift in Sources */,
 				7C0B1CD722232EC60033F251 /* CountriesService.swift in Sources */,
+				163228A42FF859970036A89D /* UserRepository.swift in Sources */,
 				1679C90622E26D8D00BC1A89 /* NotificationItem.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
