@@ -37,6 +37,26 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "16559BE120ADF9D5002D4F78"
+               BuildableName = "KidsSaveOceanTests.xctest"
+               BlueprintName = "KidsSaveOceanTests"
+               ReferencedContainer = "container:KidsSaveOcean.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "16559BEC20ADF9D6002D4F78"
+               BuildableName = "KidsSaveOceanUITests.xctest"
+               BlueprintName = "KidsSaveOceanUITests"
+               ReferencedContainer = "container:KidsSaveOcean.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
