@@ -93,7 +93,7 @@ final class DashboardHostingController: UIHostingController<AppEnvironmentRoot<D
         case .share:
             ShareKidsSaveOcean.share(target: self)
         case .policyToolkit:
-            push(CreateNewEnvironmentPolicyViewController.instantiate())
+            push(NewPolicyHostingController())
         case .activist:
             push(HowToHostingController(page: .activist))
         }

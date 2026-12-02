@@ -11,10 +11,11 @@ import UIKit
 
 /// A web page opened from another screen: presented (the Action Alert, an
 /// action's page from the map) or pushed (a notification link, "Write about
-/// what?", the Dashboard help video). Replaces the `WebIntegrationViewController`
-/// subclasses `AlertActionDashboardViewController`,
+/// what?", the Dashboard help video, the Hijack Policy video). Replaces the
+/// `WebIntegrationViewController` subclasses `AlertActionDashboardViewController`,
 /// `ShowLinkWithClearNotificatinStatusViewController`,
-/// `WriteAboutWhatViewController` and `DashboardHelpVideoViewController`.
+/// `WriteAboutWhatViewController`, `DashboardHelpVideoViewController` and
+/// `HijackPolicyVideoViewController`.
 final class WebPageHostingController: UIHostingController<AppEnvironmentRoot<WebIntegrationView>> {
 
     enum Style {
@@ -84,6 +85,12 @@ final class WebPageHostingController: UIHostingController<AppEnvironmentRoot<Web
     static func writeAboutWhat() -> WebPageHostingController {
         WebPageHostingController(urlString: Configuration.ServerPath.copy_of_write_letters_with_your_kid.string,
                                  style: .pushed)
+    }
+
+    /// "How does it work?" of the policy toolkit (also Sign Up's "Learn
+    /// more"). The UIKit screen embedded this page over its whole view.
+    static func hijackPolicyVideo() -> WebPageHostingController {
+        WebPageHostingController(urlString: Configuration.ServerPath.hijackpolicy.string, style: .pushed)
     }
 
     /// The "?" help video on the Dashboard.

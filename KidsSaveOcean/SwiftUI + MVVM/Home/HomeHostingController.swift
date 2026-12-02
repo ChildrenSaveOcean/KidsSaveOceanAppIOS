@@ -68,7 +68,7 @@ final class HomeHostingController: UIHostingController<AppEnvironmentRoot<HomeVi
         case .letters:
             push(HowToHostingController(page: .writeLetter))
         case .policy:
-            push(CreateNewEnvironmentPolicyViewController.instantiate())
+            push(NewPolicyHostingController())
         case .dashboard:
             tabBarController?.switchToDashboardScreen()
         case .map:

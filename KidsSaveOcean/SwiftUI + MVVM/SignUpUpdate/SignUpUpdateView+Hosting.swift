@@ -19,7 +19,7 @@ extension SignUpUpdateView {
 
         let host = UIHostingController(environmentRootFor: SignUpUpdateView())
         host.rootView.content.onLearnMore = { [weak host] in
-            host?.navigationController?.pushViewController(YouthInitiativeProcessViewController.instantiate(), animated: true)
+            host?.navigationController?.pushViewController(WebPageHostingController.hijackPolicyVideo(), animated: true)
         }
         host.rootView.content.onShare = { [weak host] in
             guard let host else { return }

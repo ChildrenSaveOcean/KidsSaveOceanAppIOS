@@ -4,6 +4,9 @@
     "1) Only if your parents say it’s okay  2) Only if it’s legal in your country\n3) Always and only peacefully\n4) Communicate a clear message & demands\n5) Use personal stories to get your message across\n6) Make signs, borrow a bullhorn\n7) 3 weeks before: notify other schools, environmental groups and kidssaveocean.com\n8) 3 days before: notify the press & remind others\n9) If there’s any trouble, leave immediately\n10) Stand up for what you believe in. Though you may be shy, have steel determination" : {
 
     },
+    "7 Steps, Change the World, Repeat" : {
+
+    },
     "Action Alert" : {
 
     },
@@ -14,6 +17,9 @@
 
     },
     "Add" : {
+
+    },
+    "After kids decide, you’ll be notified. Check out the policy, then enter in the app how many signatures you plan to collect." : {
 
     },
     "Always keep your planned and collected signatures updated below" : {
@@ -31,7 +37,13 @@
     "Are you sure you want to vote for this policy?" : {
 
     },
+    "As you collect signatures, keep them updated - see how many we need." : {
+
+    },
     "Back" : {
+
+    },
+    "Campaign location: %@" : {
 
     },
     "Cancel" : {
@@ -49,6 +61,9 @@
     "Closes" : {
 
     },
+    "Collecting signatures yourself is brilliant. But let’s do a little math.\n\nYou = Bunch of signatures\n\nNow, say you get your girl scout troop or surf buddies or class to collect them too.\n\nBunch X 20-ish = Loads of signatures\n\nAnd ask them to multiply their impact…\n\nLoads X Multiplied = MONSTER IMPACT" : {
+
+    },
     "Completed" : {
 
     },
@@ -62,6 +77,18 @@
 
     },
     "Country" : {
+
+    },
+    "Create New Environmental Policy" : {
+
+    },
+    "Create New Environmental Policy!" : {
+
+    },
+    "Deadline: --" : {
+
+    },
+    "Download and print the signature collection paper. Begin collecting. Share." : {
 
     },
     "Enter a Letter in the Tracker" : {
@@ -82,6 +109,9 @@
     "Feel Nobody’s Listening?" : {
 
     },
+    "Follow these 7 Steps" : {
+
+    },
     "Forward" : {
 
     },
@@ -95,6 +125,9 @@
 
     },
     "Grownups have trouble changing. If you deeply feel the world must change faster to save the ocean and its creatures, multiply your activist impact by protesting." : {
+
+    },
+    "How does it work?" : {
 
     },
     "How the Dashboard works" : {
@@ -115,10 +148,22 @@
     "Live campaign" : {
 
     },
+    "LIVE!" : {
+
+    },
     "Location" : {
 
     },
     "March, Sit-in, Demonstrate!" : {
+
+    },
+    "More info" : {
+
+    },
+    "Multiply your Impact" : {
+
+    },
+    "Multiply your Impact!" : {
 
     },
     "New" : {
@@ -171,6 +216,15 @@
     "Sign Up & always Update" : {
 
     },
+    "Sign Up and update signatures" : {
+
+    },
+    "Signatures required: %@" : {
+
+    },
+    "Spread" : {
+
+    },
     "Stamp, mail it off, and then enter it in the Fatechanger Map’s Tracker." : {
 
     },
@@ -186,6 +240,12 @@
     "To tell my government how I feel" : {
 
     },
+    "Total collected so far: %@" : {
+
+    },
+    "Track the Hijack" : {
+
+    },
     "Try Again" : {
 
     },
@@ -193,6 +253,21 @@
 
     },
     "VOTE" : {
+
+    },
+    "Vote now on a policy we'll push" : {
+
+    },
+    "Vote on which policy you want passed." : {
+
+    },
+    "Watch the video about the ballot process to understand how it works." : {
+
+    },
+    "We can’t do this alone; we must recruit other organizations to help - kids will lead, adults will follow. Tell your local newspaper,  environmental groups, your friends!" : {
+
+    },
+    "When a campaign goes live, this is where you can track it: the location, deadline, how many signatures we have and need, and how many you collected.\n\nWe’ll let you know what’s happening with notifications. But if we’re going to change the laws, we’re really going to need a lot of kids, so spread the app like a wild fire." : {
 
     },
     "Which environmental policy do you feel youth should try to get passed?" : {
@@ -225,13 +300,28 @@
     "Yes, I've already mailed it!" : {
 
     },
+    "Your collected signatures: %@" : {
+
+    },
     "Your Letter Has Been Recorded" : {
 
     },
     "Your location is currently not live, but you can already fill out your planned signatures below." : {
 
     },
+    "Your planned signatures: %@" : {
+
+    },
     "Your Policy Control Center" : {
+
+    },
+    "Youth Citizen Initiative Hijack Headquarters" : {
+
+    },
+    "Youth-driven Environmental Policy" : {
+
+    },
+    "You’ll be notified when and where to mail your signature papers." : {
 
     }
   },
