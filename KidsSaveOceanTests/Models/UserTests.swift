@@ -50,7 +50,7 @@ struct UserTests {
     @Test("encodes back to the Firebase field names")
     func encode() throws {
 
-        let user = User()
+        var user = User()
         user.localPolitics = true
         user.writeLetterAboutClimate = true
         user.lettersWritten = 9
@@ -87,7 +87,7 @@ struct UserTaskStatusTests {
 
     func taskStatusRoundTrip(_ task: DashboardTask) {
 
-        let user = User()
+        var user = User()
         #expect(user.getTaskStatus(task) == false)
         user.setTaskStatus(task: task, value: true)
         #expect(user.getTaskStatus(task) == true)
@@ -98,7 +98,7 @@ struct UserTaskStatusTests {
     @Test("Unmapped tasks always report false")
     func unmappedTasksAreFalse() {
 
-        let user = User()
+        var user = User()
         #expect(user.getTaskStatus(.hijack_policy_selected) == false)
         #expect(user.getTaskStatus(.campaign) == false)
         user.setTaskStatus(task: .campaign, value: true)

@@ -1,40 +1,44 @@
 //
-//  CountryContactDetails.swift
+//  CountryContact.swift
 //  KidsSaveOcean
 //
 //  Created by Oleg Ivaniv on 8/9/18.
 //  Copyright © 2018 KidsSaveOcean. All rights reserved.
 //
 
-import MapKit
+import CoreLocation
 
-class CountryContact: Codable {
+struct CountryContact: Codable, Sendable, Equatable, FirebaseKeyed {
 
     enum CodingKeys: String, CodingKey {
         case name = "country_name"
         case address = "country_address"
         case longitude, latitude
         case number = "country_number"
-        case head_of_state = "country_head_of_state_title"
-        case letters_written = "letters_written_to_country"
+        case headOfState = "country_head_of_state_title"
+        case lettersWritten = "letters_written_to_country"
     }
 
-    let name: String
+    /// Firebase child key (ISO country code); not part of the payload.
     var code: String = ""
+
+    let name: String
     let address: String?
 
     private var longitude: Double = 0
     private var latitude: Double = 0
 
     var number: Int?
-    var letters_written: Int = 0
-    var head_of_state: String?
+    var lettersWritten: Int = 0
+    var headOfState: String?
+
+    /// Merged in from the ACTIONS node; not part of the country payload.
     var action: Action?
 
     var coordinates: CLLocationCoordinate2D? {
 
         get {
-            return CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
+            CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
         }
 
         set {
@@ -50,5 +54,11 @@ class CountryContact: Codable {
         self.name = name
         self.address = address
         self.coordinates = coordinates
+    }
+
+    func keyed(_ key: String) -> CountryContact {
+        var copy = self
+        copy.code = key
+        return copy
     }
 }

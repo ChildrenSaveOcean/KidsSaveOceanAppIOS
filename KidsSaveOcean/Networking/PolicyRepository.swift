@@ -17,25 +17,13 @@ struct PolicyRepository: Sendable {
     func fetchPolicies() async throws -> [HijackPolicy] {
 
         guard let data = try await client.value(at: FirebasePath.hijackPolicies) else { return [] }
-        return try FirebaseCoding
-            .decodeCollection(HijackPolicy.self, from: data, path: FirebasePath.hijackPolicies)
-            .map { key, policy in
-                var policy = policy
-                policy.id = key
-                return policy
-            }
+        return try FirebaseCoding.decodeKeyedCollection(HijackPolicy.self, from: data, path: FirebasePath.hijackPolicies)
     }
 
     func fetchLocations() async throws -> [HijackLocation] {
 
         guard let data = try await client.value(at: FirebasePath.hijackPolicyLocations) else { return [] }
-        return try FirebaseCoding
-            .decodeCollection(HijackLocation.self, from: data, path: FirebasePath.hijackPolicyLocations)
-            .map { key, location in
-                var location = location
-                location.id = key
-                return location
-            }
+        return try FirebaseCoding.decodeKeyedCollection(HijackLocation.self, from: data, path: FirebasePath.hijackPolicyLocations)
     }
 
     func updateVotes(policyID: String, value: Int) async throws {

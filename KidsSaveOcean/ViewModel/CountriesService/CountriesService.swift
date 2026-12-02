@@ -27,7 +27,9 @@ class CountriesService: NSObject {
                 let actions = ActionViewModel.shared.actions
 
                 for action in actions {
-                    self.countriesContacts.filter { $0.code == action.action_location }.first?.action = action
+                    if let index = self.countriesContacts.firstIndex(where: { $0.code == action.location }) {
+                        self.countriesContacts[index].action = action
+                    }
                 }
 
                 self.contryContactsHasBeenLoaded = true
@@ -55,9 +57,7 @@ class CountriesService: NSObject {
                     return nil
                 }
 
-                let countryContact = CountryContact(with: dictionary)
-                countryContact?.code = code
-                return countryContact
+                return CountryContact(with: dictionary)?.keyed(code)
             })
 
             completion?()
@@ -97,7 +97,11 @@ class CountriesService: NSObject {
     
     func increaseLettersWrittenForCountry(_ country: CountryContact) {
 
-        country.letters_written += 1
+        var country = country
+        country.lettersWritten += 1
+        if let index = countriesContacts.firstIndex(where: { $0.code == country.code }) {
+            countriesContacts[index] = country
+        }
 
         Database.database().reference().child(childName)
             .child(country.code).setValue( country.dictionaryRepresentation ) { (error: Error?, _: DatabaseReference) in

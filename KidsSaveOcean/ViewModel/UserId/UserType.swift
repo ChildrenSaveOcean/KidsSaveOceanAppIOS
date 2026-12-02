@@ -8,7 +8,7 @@
 
 import UIKit
 
-enum UserType: Int, Codable { // we can get from from Firebase, bit it will stay here temporary
+enum UserType: Int, Codable, Sendable { // we can get from from Firebase, bit it will stay here temporary
 
     case student, teacher, other
 }

@@ -21,9 +21,9 @@ struct ActionTests {
             "action_link": "https://example.com/action",
             "action_location": "US"
         ])))
-        #expect(action.action_description == "Write a letter")
-        #expect(action.action_link == "https://example.com/action")
-        #expect(action.action_location == "US")
+        #expect(action.description == "Write a letter")
+        #expect(action.link == "https://example.com/action")
+        #expect(action.location == "US")
 
         let encoded = try #require(action.dictionaryRepresentation)
         #expect(encoded["action_description"] as? String == "Write a letter")

@@ -18,13 +18,7 @@ struct CampaignRepository: Sendable {
 
         guard let data = try await client.value(at: FirebasePath.campaigns) else { return [] }
 
-        return try FirebaseCoding
-            .decodeCollection(Campaign.self, from: data, path: FirebasePath.campaigns)
-            .map { key, campaign in
-                var campaign = campaign
-                campaign.id = key
-                return campaign
-            }
+        return try FirebaseCoding.decodeKeyedCollection(Campaign.self, from: data, path: FirebasePath.campaigns)
     }
 
     func updateCollectedSignatures(campaignID: String, newValue: Int) async throws {

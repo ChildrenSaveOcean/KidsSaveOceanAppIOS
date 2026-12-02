@@ -45,7 +45,7 @@ struct CountriesRepositoryTests {
 
         let us = try #require(countries.first { $0.code == "US" })
         #expect(us.name == "United States")
-        #expect(us.letters_written == 3)
+        #expect(us.lettersWritten == 3)
         #expect(countries.contains { $0.code == "CA" })
     }
 
@@ -56,7 +56,7 @@ struct CountriesRepositoryTests {
         let countries = try await repo.fetchCountriesWithActions()
 
         let us = try #require(countries.first { $0.code == "US" })
-        #expect(us.action?.action_location == "US")
+        #expect(us.action?.location == "US")
 
         let ca = try #require(countries.first { $0.code == "CA" })
         #expect(ca.action == nil)
@@ -77,6 +77,6 @@ struct CountriesRepositoryTests {
         let data = try #require(await client.rawValue(at: "COUNTRIES/FR"))
         let restored = try #require(CountryContact(with: try JSONSerialization.jsonObject(with: data) as? [String: Any]))
         #expect(restored.name == "France")
-        #expect(restored.letters_written == 5)
+        #expect(restored.lettersWritten == 5)
     }
 }

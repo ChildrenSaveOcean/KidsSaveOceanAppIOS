@@ -91,9 +91,7 @@ enum Fixtures {
     static func country(code: String = "US", overrides: [String: Any] = [:]) -> CountryContact {
 
         // swiftlint:disable:next force_unwrapping
-        let contact = CountryContact(with: countryDict(overrides: overrides))!
-        contact.code = code
-        return contact
+        CountryContact(with: countryDict(overrides: overrides))!.keyed(code)
     }
 
     // MARK: - Helpers

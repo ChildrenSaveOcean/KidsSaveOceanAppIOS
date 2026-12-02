@@ -11,7 +11,7 @@ import FirebaseAuth
 import FirebaseDatabase
 import MapKit
 
-class User: Codable {
+struct User: Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
 
@@ -79,7 +79,7 @@ class User: Codable {
         }
     }
 
-    func setTaskStatus(task: DashboardTask, value: Bool) {
+    mutating func setTaskStatus(task: DashboardTask, value: Bool) {
         switch task {
         case .research:
             self.research = value
@@ -149,16 +149,16 @@ class User: Codable {
         }
     }
 
-    func increaseLetterWrittenCount() {
+    mutating func increaseLetterWrittenCount() {
         lettersWritten += 1
         save()
     }
 
-    class func getDashboardTasks() -> [DashboardTask] {
+    static func getDashboardTasks() -> [DashboardTask] {
        return DashboardTask.allCases
     }
 
-    class func getDashboardTaskTitles() -> [String] {
+    static func getDashboardTaskTitles() -> [String] {
        return DashboardTask.allCases.map { $0.title }
     }
     

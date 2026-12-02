@@ -91,6 +91,19 @@ actor FirebaseClient: FirebaseClientProtocol {
     }
 }
 
+// MARK: - FirebaseKeyed
+
+/// A model stored as a child of a Firebase collection node, whose identity is
+/// the child key rather than a field in its payload. Repositories decode it with
+/// `FirebaseCoding.decodeKeyedCollection`, which folds the key in.
+protocol FirebaseKeyed: Decodable, Sendable {
+
+    /// A copy of the model carrying its Firebase child key.
+    func keyed(_ key: String) -> Self
+}
+
+// MARK: - FirebaseCoding
+
 /// Shared JSON mapping used by repositories. Decoding failures surface as a
 /// typed `NetworkError.decodingFailed` rather than a silent `nil`.
 enum FirebaseCoding {
@@ -118,6 +131,12 @@ enum FirebaseCoding {
         } catch {
             throw NetworkError.decodingFailed(path: path)
         }
+    }
+
+    /// Decodes a keyed collection and folds each Firebase child key into the
+    /// model (`id` / `code`), so repositories return complete models.
+    static func decodeKeyedCollection<T: FirebaseKeyed>(_ type: T.Type, from data: Data, path: String) throws -> [T] {
+        try decodeCollection(type, from: data, path: path).map { $0.value.keyed($0.key) }
     }
 
     static func encode<T: Encodable>(_ value: T, path: String) throws -> Data {

@@ -61,7 +61,12 @@ class DashboardViewController: UIViewController {
 
     var audioPlayers = [AVAudioPlayer]()
 
-    lazy var userTasks = User.shared
+    /// `User` is a value type: read and write through the shared instance so
+    /// mutations aren't lost on a copy. Goes away with UserStore in Phase 4.
+    var userTasks: User {
+        get { User.shared }
+        set { User.shared = newValue }
+    }
 
     // MARK: Lifecyrcle methods
     override func viewDidLoad() {
@@ -212,8 +217,6 @@ class DashboardViewController: UIViewController {
             return
 
         }
-
-        userTasks = User.shared
 
         blur.frame = .zero
         blur.alpha = 0.0

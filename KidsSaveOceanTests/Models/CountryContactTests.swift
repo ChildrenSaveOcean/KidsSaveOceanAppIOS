@@ -28,8 +28,8 @@ struct CountryContactTests {
         #expect(contact.name == "United States")
         #expect(contact.address == "1600 Pennsylvania Ave")
         #expect(contact.number == 5)
-        #expect(contact.head_of_state == "President")
-        #expect(contact.letters_written == 42)
+        #expect(contact.headOfState == "President")
+        #expect(contact.lettersWritten == 42)
         #expect(contact.coordinates?.latitude == 38.8977)
         #expect(contact.coordinates?.longitude == -77.0365)
     }

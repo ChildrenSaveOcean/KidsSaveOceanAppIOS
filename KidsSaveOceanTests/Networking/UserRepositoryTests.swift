@@ -49,7 +49,7 @@ struct UserRepositoryTests {
         let client = FakeFirebaseClient()
         let repo = UserRepository(client: client)
 
-        let user = User()
+        var user = User()
         user.lettersWritten = 11
         user.userType = .other
         try await repo.save(user, uid: "uid-9")

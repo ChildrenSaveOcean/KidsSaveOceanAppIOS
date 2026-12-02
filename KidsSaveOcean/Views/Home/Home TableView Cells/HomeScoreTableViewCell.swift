@@ -37,24 +37,24 @@ class HomeScoreTableViewCell: UITableViewCell, HomeTableViewCellProtocol, Notifi
   }
     
     func configure(with viewModel: AnyObject?) {
-        let scores = CountriesService.shared.countriesContacts.filter({$0.letters_written > 0}).sorted { $0.letters_written > $1.letters_written}
+        let scores = CountriesService.shared.countriesContacts.filter({$0.lettersWritten > 0}).sorted { $0.lettersWritten > $1.lettersWritten}
         
         if scores.count > 0 {
             country1NumLabel.text = "1"
             country1Label.text = scores[0].name
-            country1ScoreLabel.text = String( scores[0].letters_written )
+            country1ScoreLabel.text = String( scores[0].lettersWritten )
         }
         
         if scores.indices.contains(1) {
             country2NumLabel.text = "2"
             country2Label.text = scores[1].name
-            country2ScoreLabel.text = String( scores[1].letters_written )
+            country2ScoreLabel.text = String( scores[1].lettersWritten )
         }
         
         if scores.indices.contains(2) {
             country3NumLabel.text = "3"
             country3Label.text = scores[2].name
-            country3ScoreLabel.text = String( scores[2].letters_written )
+            country3ScoreLabel.text = String( scores[2].lettersWritten )
         }
         
     }

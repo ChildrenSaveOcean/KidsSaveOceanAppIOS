@@ -8,7 +8,7 @@
 
 import Foundation
 
-enum DashboardTask: Int, CaseIterable {
+enum DashboardTask: Int, CaseIterable, Sendable {
     case research, write_letter_about_plastic, write_letter_about_climate, share, local_politics, protest, hijack_policy_selected, campaign
 
     var title: String {

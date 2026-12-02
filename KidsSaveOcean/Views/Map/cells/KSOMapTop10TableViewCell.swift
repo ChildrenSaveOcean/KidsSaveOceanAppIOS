@@ -24,7 +24,7 @@ class KSOMapTop10TableViewCell: UITableViewCell {
     func configure(_ country: CountryContact, num: Int) {
         self.number.text = String(num)
         self.lblCountryName.text = country.name
-        self.lblNumberOfLetters.text = String(country.letters_written)
+        self.lblNumberOfLetters.text = String(country.lettersWritten)
     }
     
     func blink(completion: (() -> Void)?) {

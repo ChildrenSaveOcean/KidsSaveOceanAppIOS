@@ -17,12 +17,7 @@ struct CountriesRepository: Sendable {
     func fetchCountries() async throws -> [CountryContact] {
 
         guard let data = try await client.value(at: FirebasePath.countries) else { return [] }
-        return try FirebaseCoding
-            .decodeCollection(CountryContact.self, from: data, path: FirebasePath.countries)
-            .map { key, country in
-                country.code = key
-                return country
-            }
+        return try FirebaseCoding.decodeKeyedCollection(CountryContact.self, from: data, path: FirebasePath.countries)
     }
 
     func fetchActions() async throws -> [Action] {
@@ -39,10 +34,12 @@ struct CountriesRepository: Sendable {
 
         async let countriesTask = fetchCountries()
         async let actionsTask = fetchActions()
-        let (countries, actions) = try await (countriesTask, actionsTask)
+        var (countries, actions) = try await (countriesTask, actionsTask)
 
         for action in actions {
-            countries.first { $0.code == action.action_location }?.action = action
+            if let index = countries.firstIndex(where: { $0.code == action.location }) {
+                countries[index].action = action
+            }
         }
         return countries
     }

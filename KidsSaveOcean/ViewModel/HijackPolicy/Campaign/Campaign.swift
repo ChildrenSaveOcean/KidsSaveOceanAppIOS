@@ -8,7 +8,7 @@
 
 import Foundation
 
-struct Campaign: Codable {
+struct Campaign: Codable, Sendable, Equatable, FirebaseKeyed {
 
     enum CodingKeys: String, CodingKey {
         case hijackPolicy = "hijack_policy"
@@ -18,6 +18,7 @@ struct Campaign: Codable {
         case live
     }
 
+    /// Firebase child key; not part of the payload.
     var id: String = ""
 
     let hijackPolicy: String
@@ -25,8 +26,10 @@ struct Campaign: Codable {
     let locationId: String
     var signaturesCollected: Int
     let signaturesRequired: Int
-    
-    mutating func updateSignagureCollected(to value: Int) {
-        self.signaturesCollected = value
+
+    func keyed(_ key: String) -> Campaign {
+        var copy = self
+        copy.id = key
+        return copy
     }
 }

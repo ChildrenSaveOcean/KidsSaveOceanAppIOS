@@ -41,8 +41,8 @@ class MapViewController: UIViewController, UITableViewDelegate, UITableViewDataS
             } else {
                 _countriesData = CountriesService.shared
                     .countriesContacts
-                    .filter({$0.letters_written > 0})
-                    .sorted { $0.letters_written > $1.letters_written }
+                    .filter({$0.lettersWritten > 0})
+                    .sorted { $0.lettersWritten > $1.lettersWritten }
 
                 return _countriesData!
             }
@@ -121,7 +121,7 @@ class MapViewController: UIViewController, UITableViewDelegate, UITableViewDataS
         _countriesData = nil
         addPinsInMap()
         
-        let summaryLettersWritten = countriesData.reduce(0) {$0 + $1.letters_written}
+        let summaryLettersWritten = countriesData.reduce(0) {$0 + $1.lettersWritten}
         lblLettersWritten.text = summaryLettersWritten > 0 ? String(summaryLettersWritten) : String(UserDefaultsHelper.letterNumber())
         lblNumberCountries.text = countriesData.count > 0 ? String(countriesData.count) : String(UserDefaultsHelper.countryLetterNumber())
         
@@ -137,7 +137,7 @@ class MapViewController: UIViewController, UITableViewDelegate, UITableViewDataS
     func addPinsInMap() {
         map.removeAnnotations(map.annotations)
         for country in countriesData where country.coordinates != nil {
-            let annotation = KSOPinOfLetters(with: country.name, country.coordinates!, country.letters_written, country.action)
+            let annotation = KSOPinOfLetters(with: country.name, country.coordinates!, country.lettersWritten, country.action)
             map.addAnnotation(annotation)
         }
     }
@@ -210,7 +210,7 @@ extension MapViewController: MKMapViewDelegate {
         let webViewController = WebIntegrationViewController()
         
         self.present(webViewController, animated: true) {
-            webViewController.webUrlString = action.action_link
+            webViewController.webUrlString = action.link
       }
     }
 }
