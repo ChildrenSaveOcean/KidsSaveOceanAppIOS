@@ -85,8 +85,7 @@ final class LetterTrackerViewController: UIViewController {
         
         let viewAlert = UIAlertController(title: "Your Letter Has Been Recorded", message: "Congratulations! You're one of us now. A Fatechanger.", preferredStyle: .alert)
         let action = UIAlertAction(title: "Fatechangers click here", style: .default, handler: { _ in
-            User.shared.lettersWritten += 1
-            User.shared.save()
+            AppEnvironment.current.userStore.incrementLettersWritten()
             self.gotoDashBoard()
         })
         action.setAppTextColor()

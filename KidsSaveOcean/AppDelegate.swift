@@ -17,15 +17,17 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         FirebaseApp.configure()
+        AppEnvironment.current = AppEnvironment(client: FirebaseClient())
 
         LocationService.shared.autorizeLocation(completionHandler: nil)
         
         KSOAuthorization.anonymousAuthorization {
-            User.fetchUserFBData()
+            // Loads start after sign-in so the stores never race it with a
+            // second anonymous sign-in.
+            Task { @MainActor in AppEnvironment.current.loadAll() }
             CountriesService.shared.setup()
             HijackPLocationViewModel.fetchPolicyLocations()
             HijackPoliciesViewModel.fetchPolicies()
-            CampaignViewModel.fetchCampaigns()
         }
         
         // MARK: - Check if user already opened the tutorial screen
@@ -53,11 +55,21 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
     
     func applicationWillResignActive(_ application: UIApplication) {
-        User.shared.save()
+        flushUserSaves(application)
     }
-    
+
     func applicationWillTerminate(_ application: UIApplication) {
-        User.shared.save()
+        flushUserSaves(application)
+    }
+
+    /// Every user intent already saves; this just keeps the app alive until
+    /// any queued write has finished.
+    private func flushUserSaves(_ application: UIApplication) {
+        let taskID = application.beginBackgroundTask(withName: "FlushUserSaves")
+        Task { @MainActor in
+            await AppEnvironment.current.userStore.flush()
+            application.endBackgroundTask(taskID)
+        }
     }
     
     func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {

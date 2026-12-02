@@ -104,7 +104,8 @@ extension CreateNewEnvironmentPolicyViewController: UITableViewDelegate, UITable
             taskViewController = MultiplympactViewController.instantiate()
 
         case 5:
-            let liveCampaign = User.shared.isUserLocationCampaignIsLive()
+            let campaignID = AppEnvironment.current.userStore.user.campaign?.id
+            let liveCampaign = AppEnvironment.current.campaignStore.isLive(campaignID: campaignID)
             taskViewController = liveCampaign ? TrackTheHijackLiveCampaignViewController.instantiate() : TrackTheHijackViewController.instantiate()
 
         default:

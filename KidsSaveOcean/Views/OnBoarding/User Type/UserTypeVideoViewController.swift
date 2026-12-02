@@ -60,11 +60,7 @@ class UserTypeVideoViewController: WebIntegrationViewController {
             UserDefaultsHelper.saveOnBoardingHasBeenShown()
 
             if let userType = self.userType {
-                User.shared.userType = userType
-                User.shared.save {
-                    // For brand new users this parameter is still `false` at this point
-                    User.shared.userDataHasBeenLoaded = true
-                }
+                AppEnvironment.current.userStore.setUserType(userType)
             }
 
             let tabBarController = KSOTabViewController.instantiate()

@@ -61,12 +61,9 @@ class DashboardViewController: UIViewController {
 
     var audioPlayers = [AVAudioPlayer]()
 
-    /// `User` is a value type: read and write through the shared instance so
-    /// mutations aren't lost on a copy. Goes away with UserStore in Phase 4.
-    var userTasks: User {
-        get { User.shared }
-        set { User.shared = newValue }
-    }
+    private var userStore: UserStore { AppEnvironment.current.userStore }
+    private var userTasks: User { userStore.user }
+    private var appliedLoadState: LoadState?
 
     // MARK: Lifecyrcle methods
     override func viewDidLoad() {
@@ -78,8 +75,7 @@ class DashboardViewController: UIViewController {
             deviceXbackground.image = #imageLiteral(resourceName: "blueMetalBackground")
         }
 
-        NotificationCenter.default.addObserver(self, selector: #selector(self.setUserDataLoadingState), name: .userDataHasBeenLoaded, object: nil)
-        setUserDataLoadingState()
+        trackObservation(self) { $0.setUserDataLoadingState() }
         
         for _ in 0...2 {
             guard let audioPlayer = setUpAudioPlayer() else {continue}
@@ -114,7 +110,6 @@ class DashboardViewController: UIViewController {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        userTasks.save()
         navigationController?.navigationBar.isHidden = false
     }
 
@@ -176,12 +171,15 @@ class DashboardViewController: UIViewController {
 
     @IBAction func completeAction(_ sender: Any) {
 
+        guard userStore.loadState.isLoaded else { return }
+
         let task = taskScope[currentTaskSwitched]
         let newState = !userTasks.getTaskStatus(task)
-        userTasks.setTaskStatus(task: task, value: newState)
+        userStore.setTask(task, completed: newState)
         topIcons[currentTaskSwitched]?.completed = newState
-        
-        saveTaskStates()
+
+        selectTopIcon()
+        setUpDidItSection()
     }
     
     @IBAction func completeMiddleButtonAction(_ sender: Any) {
@@ -192,21 +190,20 @@ class DashboardViewController: UIViewController {
         closeActionAlertView()
     }
     
-    private func saveTaskStates() {
-        guard userTasks.userDataHasBeenLoaded else { return }
-        userTasks.save()
-        selectTopIcon()
-        setUpDidItSection()
-    }
-
     @objc func closeActionAlertView() {
         actionAlertView.alpha = 0
     }
 
     // MARK: Private methods
-    @objc private func setUserDataLoadingState() {
+    /// Runs under observation tracking: re-applied whenever the load state
+    /// changes (later user edits re-run it too, but are skipped here).
+    private func setUserDataLoadingState() {
 
-        guard User.shared.userDataHasBeenLoaded else {
+        let loadState = userStore.loadState
+        guard loadState != appliedLoadState else { return }
+        appliedLoadState = loadState
+
+        guard loadState.isLoaded else {
 
             blur.frame = view.bounds
             blur.autoresizingMask = [.flexibleWidth, .flexibleHeight]
@@ -346,10 +343,6 @@ class DashboardViewController: UIViewController {
         audioPlayer.play()
     }
     
-    override func didReceiveMemoryWarning() {
-        userTasks.save()
-        super.didReceiveMemoryWarning()
-    }
 }
 
 extension DashboardViewController: ActionAlertProtocol {

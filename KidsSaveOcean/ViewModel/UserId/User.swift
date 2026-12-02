@@ -7,9 +7,6 @@
 //
 
 import Foundation
-import FirebaseAuth
-import FirebaseDatabase
-import MapKit
 
 struct User: Codable, Sendable {
 
@@ -46,38 +43,6 @@ struct User: Codable, Sendable {
     var locationId: String = ""
 
     var campaign: UserCampaign?
-
-    static var shared = User()
-
-    static var databaseRef: DatabaseReference? {
-
-        guard let userId = Auth.auth().currentUser?.uid else { return nil }
-
-        return Database.database().reference().child("USERS").child( userId )
-    }
-
-    static func fetchUserFBData() {
-
-        databaseRef?.observeSingleEvent(of: .value) {  snapshot in
-
-            guard let dictionary = snapshot.value as? [String: Any],
-                let userViewModel = User(with: dictionary) else {
-                return
-            }
-
-            shared = userViewModel
-            shared.userDataHasBeenLoaded = true
-        }
-
-    }
-
-    var userDataHasBeenLoaded = false {
-        didSet {
-            if userDataHasBeenLoaded {
-                NotificationCenter.default.post(name: .userDataHasBeenLoaded, object: nil)
-            }
-        }
-    }
 
     mutating func setTaskStatus(task: DashboardTask, value: Bool) {
         switch task {
@@ -129,42 +94,11 @@ struct User: Codable, Sendable {
         }
     }
 
-    func save(_ completion: (() -> Void)? = nil) {
-
-        let completionTasksStates = DashboardTask.allCases.map { getTaskStatus($0) }
-        UserDefaultsHelper.saveCompletionTasksStatus(completionTasksStates)
-        UserDefaultsHelper.saveLetterNumber(lettersWritten)
-
-        let userModelDictionary = self.dictionaryRepresentation
-
-        User.databaseRef?.setValue(userModelDictionary) { (error: Error?, _: DatabaseReference) in
-
-            if let error = error {
-                print("UserViewModel saving failed, parameters for update: \(String(describing: userModelDictionary))")
-                fatalError(error.localizedDescription)
-            }
-
-            print("\nUser saved successfully")
-            completion?()
-        }
-    }
-
-    mutating func increaseLetterWrittenCount() {
-        lettersWritten += 1
-        save()
-    }
-
     static func getDashboardTasks() -> [DashboardTask] {
        return DashboardTask.allCases
     }
 
     static func getDashboardTaskTitles() -> [String] {
        return DashboardTask.allCases.map { $0.title }
-    }
-    
-    func isUserLocationCampaignIsLive() -> Bool {
-        let campaignLive = CampaignViewModel.shared.campaigns.filter({$0.id == campaign?.id}).first?.live
-        return campaignLive ?? false
-        
     }
 }

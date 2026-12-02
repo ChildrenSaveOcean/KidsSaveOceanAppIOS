@@ -40,7 +40,9 @@ class SignUpUpdateViewController: UIViewController, Instantiatable {
     
     var selectedCountryForCampaign: HijackLocation?
     
-    private lazy var campaigns = CampaignViewModel.shared.campaigns
+    private var userStore: UserStore { AppEnvironment.current.userStore }
+    private var campaignStore: CampaignStore { AppEnvironment.current.campaignStore }
+    private var campaigns: [Campaign] { campaignStore.campaigns }
     private lazy var campaignLocations = HijackPLocationViewModel.shared.hijackPLocations.sorted { $0.location < $1.location }
     
     override func viewDidLoad() {
@@ -72,7 +74,7 @@ class SignUpUpdateViewController: UIViewController, Instantiatable {
         signaturesReqdTextField.layer.borderColor = UIColor.gray.cgColor
         signaturesReqdTextField.layer.borderWidth = 1.0
         signaturesReqdTextField.roundCorners()
-        signaturesReqdTextField.text = String(User.shared.signaturesPledged)
+        signaturesReqdTextField.text = String(userStore.user.signaturesPledged)
         
         newSignaturesCollected.layer.borderColor = UIColor.gray.cgColor
         newSignaturesCollected.layer.borderWidth = 1.0
@@ -82,14 +84,15 @@ class SignUpUpdateViewController: UIViewController, Instantiatable {
         signaturesCollectedTextField.layer.borderColor = UIColor.gray.cgColor
         signaturesCollectedTextField.layer.borderWidth = 1.0
         signaturesCollectedTextField.roundCorners()
-        signaturesCollectedTextField.text = String(User.shared.campaign?.signaturesCollected ?? 0)
+        signaturesCollectedTextField.text = String(userStore.user.campaign?.signaturesCollected ?? 0)
         signaturesCollectedTextField.isUserInteractionEnabled = false
         
         showLocationView()
     }
 
     override func viewWillDisappear(_ animated: Bool) {
-        CampaignViewModel.fetchCampaigns()
+        super.viewWillDisappear(animated)
+        Task { await campaignStore.load() }
     }
     
     // MARK: - Action methods
@@ -113,8 +116,7 @@ class SignUpUpdateViewController: UIViewController, Instantiatable {
     
     @IBAction func plannedSignaturesClicked(_ sender: Any) {
         if let signatures = signaturesReqdTextField.text {
-            User.shared.signaturesPledged = Int(signatures) ?? 0
-            User.shared.save()
+            userStore.pledgeSignatures(Int(signatures) ?? 0)
             dismissKeyboard()
             AudioServicesPlaySystemSound(SystemSoundID(kSystemSoundID_Vibrate))
         }
@@ -124,21 +126,20 @@ class SignUpUpdateViewController: UIViewController, Instantiatable {
 
         guard let signatures = newSignaturesCollected.text,
             let addedSignaturesAmount = Int(signatures), addedSignaturesAmount >= 0,
-            let campaign = User.shared.campaign else {
+            let campaign = userStore.user.campaign else {
 
             newSignaturesCollected.text = ""
             return
         }
 
-        let userTotalSignatures = (User.shared.campaign?.signaturesCollected ?? 0) + addedSignaturesAmount
-        User.shared.campaign?.signaturesCollected = userTotalSignatures
-        User.shared.save()
+        userStore.addCollectedSignatures(addedSignaturesAmount)
+        let userTotalSignatures = userStore.user.campaign?.signaturesCollected ?? 0
 
         signaturesCollectedTextField.text = String(userTotalSignatures)
         newSignaturesCollected.text = ""
         
         let newCollectedAmount = (Int(signaturesTotalCollectedLabel.text ?? "") ?? 0) + addedSignaturesAmount
-        CampaignViewModel.shared.updateCollectedSignatures(campaignId: campaign.id, value: addedSignaturesAmount)
+        Task { await campaignStore.addCollectedSignatures(campaignID: campaign.id, amount: addedSignaturesAmount) }
         signaturesTotalCollectedLabel.text = String(newCollectedAmount)
 
         dismissKeyboard()
@@ -157,8 +158,8 @@ class SignUpUpdateViewController: UIViewController, Instantiatable {
     // MARK: Private methods
     private func showLocationView() {
 
-        let campaignLive = User.shared.isUserLocationCampaignIsLive()
-        let userCampaignLocationId = User.shared.locationId
+        let campaignLive = campaignStore.isLive(campaignID: userStore.user.campaign?.id)
+        let userCampaignLocationId = userStore.user.locationId
         let currentCampaignLocationNum = campaignLocations.firstIndex(where: { location -> Bool in
 
             return location.id == userCampaignLocationId
@@ -177,7 +178,7 @@ class SignUpUpdateViewController: UIViewController, Instantiatable {
             liveLocationView.isHidden = true
             chooseLocationView.isHidden = false
             
-            signaturesReqdTextField.text = String(User.shared.signaturesPledged)
+            signaturesReqdTextField.text = String(userStore.user.signaturesPledged)
             signaturesCollectedTextField.text = "0"
 
             if !userCampaignLocationId.isEmpty {
@@ -237,7 +238,7 @@ class SignUpUpdateViewController: UIViewController, Instantiatable {
     
     private func updateLiveLocationView() {
 
-        let campaign = campaigns.filter { $0.id == User.shared.campaign?.id }.first
+        let campaign = campaignStore.campaign(id: userStore.user.campaign?.id)
         signaturesRequiredLabel.text =  String( campaign?.signaturesRequired ?? 0)
         signaturesTotalCollectedLabel.text = String(campaign?.signaturesCollected ?? 0)
         deadlineLabel.text = "--"
@@ -272,13 +273,10 @@ class SignUpUpdateViewController: UIViewController, Instantiatable {
             
             let campaign = self.campaigns.filter({$0.locationId == self.campaignLocations[num].id}).first
             if let campaign = campaign {
-                User.shared.locationId = campaign.locationId
-                User.shared.campaign = UserCampaign(id: campaign.id, signaturesCollected: 0)
+                self.userStore.joinCampaign(campaign)
             } else {
-                User.shared.locationId = self.campaignLocations[num].id
+                self.userStore.selectLocation(id: self.campaignLocations[num].id)
             }
-
-            User.shared.save()
             
             self.liveLocationView.isHidden = true
             self.chooseLocationView.isHidden = false

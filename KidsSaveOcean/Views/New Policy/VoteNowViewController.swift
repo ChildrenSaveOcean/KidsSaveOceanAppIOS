@@ -52,7 +52,7 @@ class VoteNowViewController: UIViewController, Instantiatable {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
 
-        if User.shared.userType != .student {
+        if AppEnvironment.current.userStore.user.userType != .student {
             voteButton.isEnabled = false
             voteButton.alpha = 0.5
         }
@@ -65,8 +65,7 @@ class VoteNowViewController: UIViewController, Instantiatable {
         // Create OK button with action handler
         let ok = UIAlertAction(title: "OK", style: .default, handler: { (_) in
             if let selectedPolicy = self.selectedPolicy {
-                User.shared.hijackPolicySelected = selectedPolicy.id
-                User.shared.save()
+                AppEnvironment.current.userStore.selectHijackPolicy(id: selectedPolicy.id)
                 HijackPoliciesViewModel.shared.updateVotes(policy: selectedPolicy, value: selectedPolicy.votes + 1)
                 
             }
@@ -138,7 +137,7 @@ class VoteNowViewController: UIViewController, Instantiatable {
 
         pickerView.reloadAllComponents()
         
-        let userHijackPolicy = User.shared.hijackPolicySelected
+        let userHijackPolicy = AppEnvironment.current.userStore.user.hijackPolicySelected
         
         if !userHijackPolicy.isEmpty {
             let alertMessage = UIAlertController(title: "", message: "Explore proposals FateChanger youth are considering for citizen ballot initiatives", preferredStyle: .alert)
