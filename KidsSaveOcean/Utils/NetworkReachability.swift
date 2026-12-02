@@ -8,33 +8,27 @@
 
 import Foundation
 import Network
-import Combine
+import Observation
 
-// Observable network reachability monitor
-
+/// Network reachability monitor. Owned by `AppEnvironment`; SwiftUI reads it
+/// from `@Environment`, UIKit observes it with `trackObservation`.
+@Observable
 @MainActor
-class NetworkReachability: ObservableObject {
-    
-    static let shared = NetworkReachability()
+final class NetworkReachability {
 
-    @Published private(set) var isConnected: Bool = true
+    private(set) var isConnected: Bool = true
 
-    private let monitor = NWPathMonitor()
-    private let queue = DispatchQueue(label: "NetworkReachabilityMonitor")
+    @ObservationIgnored private let monitor = NWPathMonitor()
 
-    private init() {
-        startMonitoring()
-    }
-
-    private func startMonitoring() {
-
+    init() {
         monitor.pathUpdateHandler = { [weak self] path in
-            Task { @MainActor in
-                self?.isConnected = path.status == .satisfied
+            let isConnected = path.status == .satisfied
+            Task { @MainActor [weak self] in
+                guard let self, self.isConnected != isConnected else { return }
+                self.isConnected = isConnected
             }
         }
-
-        monitor.start(queue: queue)
+        monitor.start(queue: DispatchQueue(label: "NetworkReachabilityMonitor"))
     }
 
     deinit {

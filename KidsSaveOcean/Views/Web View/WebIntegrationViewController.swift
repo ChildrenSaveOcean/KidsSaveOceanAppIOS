@@ -8,14 +8,14 @@
 
 import UIKit
 import WebKit
-import Combine
 
 class WebIntegrationViewController: UIViewController {
 
     var hideNavigationBarByDefault: Bool { return webView.url?.host?.lowercased().hasPrefix(Configuration.serverPathBase) ?? false }
     var originalWebUrlString: String { return webUrlString }
 
-    private var cancellables = Set<AnyCancellable>()
+    private var reachability: NetworkReachability { AppEnvironment.current.reachability }
+    private var appliedConnection: Bool?
     private var canPopViewController: Bool {
         return (webView.canGoBack == true) || (navigationController?.viewControllers.first != self)
     }
@@ -25,7 +25,7 @@ class WebIntegrationViewController: UIViewController {
             
             if webUrlString.isEmpty { return }
 
-            if NetworkReachability.shared.isConnected {
+            if reachability.isConnected {
                 loadPage()
             }
         }
@@ -96,18 +96,17 @@ class WebIntegrationViewController: UIViewController {
 
     private func observeNetworkChanges() {
 
-        NetworkReachability.shared.$isConnected
-            .removeDuplicates()
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] isConnected in
+        trackObservation(self) { controller in
+            let isConnected = controller.reachability.isConnected
+            guard isConnected != controller.appliedConnection else { return }
+            controller.appliedConnection = isConnected
 
-                self?.showInternetConnectionStatus(is: isConnected)
+            controller.showInternetConnectionStatus(is: isConnected)
 
-                if isConnected {
-                    self?.loadPage()
-                }
+            if isConnected {
+                controller.loadPage()
             }
-            .store(in: &cancellables)
+        }
     }
 
     // swiftlint:disable block_based_kvo
@@ -172,9 +171,10 @@ class WebIntegrationViewController: UIViewController {
 
     private final func loadPage() {
 
-        let frame = navigationController?.navigationBar.frame ?? CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: 0)
+        let frame = navigationController?.navigationBar.frame ?? CGRect(x: 0, y: 0, width: view.bounds.width, height: 0)
         let y = max(frame.origin.y + frame.height, frame.height)
-        progressBarView.frame = CGRect(x: 0, y: y, width: UIScreen.main.bounds.width, height: 5)
+        progressBarView.frame = CGRect(x: 0, y: y, width: view.bounds.width, height: 5)
+        progressBarView.autoresizingMask = [.flexibleWidth]
         view.addSubview(progressBarView)
 
         webView.addObserver(self, forKeyPath: #keyPath(WKWebView.estimatedProgress), options: .new, context: nil)

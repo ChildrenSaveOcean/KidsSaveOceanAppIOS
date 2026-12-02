@@ -8,16 +8,13 @@
 
 import SwiftUI
 import WebKit
-import Combine
 
+/// `WKWebView` for SwiftUI. SwiftUI's own `WebView` needs iOS 26, so this
+/// stays while the deployment target is iOS 17.
 struct WebViewWrapper: UIViewRepresentable {
 
     let urlString: String
-    @Binding var canGoBack: Bool
-    @Binding var canGoForward: Bool
-    @Binding var estimatedProgress: Double
-
-    let navCommand: PassthroughSubject<WebNavigationCommand, Never>
+    let controller: WebController
 
     func makeUIView(context: Context) -> WKWebView {
 
@@ -27,71 +24,47 @@ struct WebViewWrapper: UIViewRepresentable {
         webView.scrollView.bounces = false
         webView.allowsBackForwardNavigationGestures = true
 
-        if let url = URL(string: urlString) {
-            webView.load(URLRequest(url: url))
-        }
-
-        webView.addObserver(context.coordinator, forKeyPath: "estimatedProgress", options: .new, context: nil)
-
-        context.coordinator.webView = webView
-        context.coordinator.subscribeToCommands(navCommand)
+        controller.attach(webView)
+        load(urlString, in: webView)
+        context.coordinator.loadedURLString = urlString
 
         return webView
     }
 
-    func updateUIView(_ uiView: WKWebView, context: Context) {}
+    func updateUIView(_ webView: WKWebView, context: Context) {
 
-    func makeCoordinator() -> Coordinator {
-        Coordinator(canGoBack: $canGoBack, canGoForward: $canGoForward, estimatedProgress: $estimatedProgress)
+        // A deep link (e.g. student resources) swaps the URL of a live tab.
+        guard context.coordinator.loadedURLString != urlString else { return }
+        context.coordinator.loadedURLString = urlString
+        load(urlString, in: webView)
     }
 
-    class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
+    func makeCoordinator() -> Coordinator {
+        Coordinator(controller: controller)
+    }
 
-        @Binding var canGoBack: Bool
-        @Binding var canGoForward: Bool
-        @Binding var estimatedProgress: Double
-
-        var cancellables = Set<AnyCancellable>()
-        weak var webView: WKWebView?
-
-        init(canGoBack: Binding<Bool>, canGoForward: Binding<Bool>, estimatedProgress: Binding<Double>) {
-            _canGoBack = canGoBack
-            _canGoForward = canGoForward
-            _estimatedProgress = estimatedProgress
+    private func load(_ urlString: String, in webView: WKWebView) {
+        if let url = URL(string: urlString) {
+            webView.load(URLRequest(url: url))
         }
+    }
 
-        func subscribeToCommands(_ publisher: PassthroughSubject<WebNavigationCommand, Never>) {
-            publisher
-                .sink { [weak self] command in
-                    guard let self = self, let webView = self.webView else { return }
-                    switch command {
-                    case .goBack:
-                        if webView.canGoBack { webView.goBack() }
-                    case .goForward:
-                        if webView.canGoForward { webView.goForward() }
-                    }
-                }
-                .store(in: &cancellables)
-        }
+    @MainActor
+    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
 
-        override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey: Any]?, context: UnsafeMutableRawPointer?) {
-            guard keyPath == "estimatedProgress", let webView = object as? WKWebView else { return }
+        let controller: WebController
+        var loadedURLString: String?
 
-            Task { @MainActor [weak self] in
-                self?.estimatedProgress = webView.estimatedProgress
-            }
+        init(controller: WebController) {
+            self.controller = controller
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-
-            canGoBack = webView.canGoBack
-            canGoForward = webView.canGoForward
+            controller.syncNavigationState()
         }
 
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
-
-            canGoBack = webView.canGoBack
-            canGoForward = webView.canGoForward
+            controller.syncNavigationState()
         }
     }
 }

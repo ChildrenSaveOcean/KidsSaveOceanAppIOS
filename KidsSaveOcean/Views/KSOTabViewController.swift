@@ -21,14 +21,12 @@ class KSOTabViewController: UITabBarController, Instantiatable {
 
         guard var viewControllers = self.viewControllers else { return }
 
-        let mediaVC = UIHostingController(rootView: MediaView())
+        let mediaVC = UIHostingController(environmentRootFor: MediaView())
         mediaVC.tabBarItem = UITabBarItem(title: "Media", image: UIImage(named: MediaView.tabIconImageName), tag: 1)
-        mediaVC.rootView = MediaView()
         viewControllers[1] = mediaVC
 
-        let resourcesVC = UIHostingController(rootView: ResourcesView())
+        let resourcesVC = UIHostingController(environmentRootFor: ResourcesView())
         resourcesVC.tabBarItem = UITabBarItem(title: "Resources", image: UIImage(named: ResourcesView.tabIconImageName), tag: 3)
-        resourcesVC.rootView = ResourcesView()
         viewControllers[3] = resourcesVC
 
         self.setViewControllers(viewControllers, animated: false)
@@ -64,8 +62,9 @@ extension UITabBarController {
     func switchToStudentResourcesScreen() {
         switchToResourcesScreen()
 
-        if let hostingVC = getSelectedTabMainViewController() as? UIHostingController<ResourcesView> {
-            hostingVC.rootView = ResourcesView(
+        // The SwiftUI tabs are hosted directly, not inside a navigation controller.
+        if let hostingVC = selectedViewController as? UIHostingController<AppEnvironmentRoot<ResourcesView>> {
+            hostingVC.rootView.content = ResourcesView(
                 urlString: Configuration.ServerPath.studentresources.string
             )
         }

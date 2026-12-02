@@ -10,10 +10,8 @@ import UIKit
 import FirebaseMessaging
 import Firebase
 
-@UIApplicationMain
+@main
 class AppDelegate: UIResponder, UIApplicationDelegate {
-
-    var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         FirebaseApp.configure()
@@ -27,13 +25,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             Task { @MainActor in AppEnvironment.current.loadAll() }
         }
         
-        // MARK: - Check if user already opened the tutorial screen
-        if UserDefaultsHelper.isOnBoardingHasBeenShown() {
-            window?.rootViewController = KSOTabViewController.instantiate()
-        } else {
-            window?.rootViewController = KSOStartPageViewController.instantiate()
-        }
-        
+        // The window and first screen are set up in `SceneDelegate`.
+
         // MARK: all about notifications here and below:
         Messaging.messaging().delegate = self
         NotificationController.shared.requestAuthorization()
@@ -47,26 +40,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return true
     }
     
-    func applicationDidBecomeActive(_ application: UIApplication) {
-        NotificationController.shared.processDeliveredNotifications()
-    }
-    
-    func applicationWillResignActive(_ application: UIApplication) {
-        flushUserSaves(application)
-    }
+    // Becoming active and resigning active are scene events: see `SceneDelegate`.
 
     func applicationWillTerminate(_ application: UIApplication) {
-        flushUserSaves(application)
-    }
-
-    /// Every user intent already saves; this just keeps the app alive until
-    /// any queued write has finished.
-    private func flushUserSaves(_ application: UIApplication) {
-        let taskID = application.beginBackgroundTask(withName: "FlushUserSaves")
-        Task { @MainActor in
-            await AppEnvironment.current.userStore.flush()
-            application.endBackgroundTask(taskID)
-        }
+        AppEnvironment.current.flushUserSaves()
     }
     
     func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {

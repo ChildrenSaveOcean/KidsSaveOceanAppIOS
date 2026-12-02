@@ -57,10 +57,15 @@ class NotificationController: NSObject {
         
         let secondString = userInfo[timeToLiveIDKey] as? String
         let expirationDate = getExpirationDate(from: secondString)
+
         if expirationDate != nil, secondString != nil, let seconds = Double(secondString!) {
+
             DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + seconds) {
-                self.refreshReferencedView()
-                UIApplication.shared.applicationIconBadgeNumber = self.notifications.count
+                // The main queue always runs on the main actor.
+                MainActor.assumeIsolated {
+                    self.refreshReferencedView()
+                    UIApplication.shared.applicationIconBadgeNumber = self.notifications.count
+                }
             }
         }
         
@@ -71,14 +76,14 @@ class NotificationController: NSObject {
         
         UserDefaultsHelper.saveNotifications([notification])
         removeDeliveredNotification(with: messageId)
-        refreshReferencedView()
+        Task { @MainActor in self.refreshReferencedView() }
         return notification
     }
     
+    @MainActor
     func refreshReferencedView() {
 
-        guard let window = UIApplication.shared.delegate?.window as? UIWindow,
-            let tabBarController = window.rootViewController as? KSOTabViewController else { return }
+        guard let tabBarController = rootTabBarController else { return }
 
         tabBarController.updateNotificationStatusOfSelectedViewController()
     }
@@ -97,9 +102,10 @@ class NotificationController: NSObject {
         }
     }
     
+    @MainActor
     func openTargetViewController(for notificationItem: NotificationItem) {
     
-        guard let tabBarController = UIApplication.shared.keyWindow?.rootViewController as? KSOTabViewController
+        guard let tabBarController = rootTabBarController
             else {
 
             // We can reach this point earlier then the tabVC is loaded. Let's save that the user tapped on the notificaiton card when it appeared.
@@ -122,10 +128,6 @@ class NotificationController: NSObject {
         default:
             break
         }
-        
-        if let window = UIApplication.shared.delegate?.window as? UIWindow {
-            window.rootViewController = tabBarController
-        }
     }
     
     func clearNotificationsWithTargets(_ targets: [NotificationTarget]) {
@@ -143,6 +145,14 @@ class NotificationController: NSObject {
     }
     
     // MARK: Private methods
+
+    /// The tab bar of the key window, if it is the root. Main-actor isolated;
+    /// the whole type becomes `@MainActor` in phase 8.
+    @MainActor
+    private var rootTabBarController: KSOTabViewController? {
+        Configuration.keyWindow?.rootViewController as? KSOTabViewController
+    }
+
     private func clearNotifications(_ notification: NotificationItem) {
 
         if let index = notifications.firstIndex(of: notification) {
@@ -183,8 +193,10 @@ extension NotificationController: UNUserNotificationCenterDelegate {
         let userInfo = response.notification.request.content.userInfo
         guard let notificationId = userInfo[messageIDKey] as? String else {return}
         guard let notificationItem = notifications.filter({$0.id == notificationId}).first ?? processNotification(with: userInfo) else {return}
-        openTargetViewController(for: notificationItem)
-        completionHandler()
+        Task { @MainActor in
+            self.openTargetViewController(for: notificationItem)
+            completionHandler()
+        }
     }
     
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {

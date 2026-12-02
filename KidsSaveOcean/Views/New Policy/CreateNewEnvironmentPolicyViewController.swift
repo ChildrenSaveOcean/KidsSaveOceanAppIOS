@@ -7,19 +7,30 @@
 //
 
 import UIKit
+import SwiftUI
 
 class CreateNewEnvironmentPolicyViewController: UIViewController, Instantiatable {
 
     @IBOutlet weak var tableView: UITableView!
 
-    var cellHeight: CGFloat = UIScreen.main.bounds.size.height < 736 ? 60 : 70
-    var trackTheHijackButtonHeight: CGFloat = UIScreen.main.bounds.size.height < 736 ? 95 : 104
+    /// Shorter rows on short windows. Uses the window, not the screen, so the
+    /// layout follows the display the app is actually on (e.g. iPhone Duo).
+    private var isShortWindow: Bool { (view.window?.bounds.height ?? view.bounds.height) < 736 }
+    var cellHeight: CGFloat { isShortWindow ? 60 : 70 }
+    var trackTheHijackButtonHeight: CGFloat { isShortWindow ? 95 : 104 }
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
         tableView.backgroundColor = .backgroundWhite
         navigationController?.setStatusBarColor(UIColor.clear)
+    }
+
+    override func viewWillTransition(to size: CGSize, with coordinator: any UIViewControllerTransitionCoordinator) {
+        super.viewWillTransition(to: size, with: coordinator)
+        coordinator.animate(alongsideTransition: nil) { [weak self] _ in
+            self?.tableView.reloadData()
+        }
     }
 }
 
@@ -95,7 +106,11 @@ extension CreateNewEnvironmentPolicyViewController: UITableViewDelegate, UITable
             taskViewController = Follow7StepsViewController.instantiate()
 
         case 2:
-            taskViewController = VoteNowViewController.instantiate()
+            let voteNow = UIHostingController(environmentRootFor: VoteNowView())
+            voteNow.rootView.content.onVoted = { [weak voteNow] in
+                voteNow?.navigationController?.popViewController(animated: true)
+            }
+            taskViewController = voteNow
 
         case 3:
             taskViewController = SignUpUpdateViewController.instantiate()

@@ -7,60 +7,46 @@
 //
 
 import SwiftUI
-import WebKit
-import Combine
 
 struct WebIntegrationView: View {
 
     let urlString: String
 
-    @State private var canGoBack = false
-    @State private var canGoForward = false
-    @State private var estimatedProgress: Double = 0
-    @State private var isConnected = true
-
-    // Combine publisher for web navigation commands
-    private let navCommand = PassthroughSubject<WebNavigationCommand, Never>()
+    @Environment(NetworkReachability.self) private var reachability
+    @State private var controller = WebController()
 
     var body: some View {
         VStack(spacing: 0) {
-            if !isConnected {
+            if !reachability.isConnected {
                 Image("No Internet")
                     .resizable()
                     .aspectRatio(contentMode: .fill)
             }
 
-            ProgressView(value: estimatedProgress)
+            ProgressView(value: controller.estimatedProgress)
                 .frame(height: 3)
-                .opacity(estimatedProgress < 1 ? 1 : 0)
+                .opacity(controller.estimatedProgress < 1 ? 1 : 0)
 
-            WebViewWrapper(
-                urlString: urlString,
-                canGoBack: $canGoBack,
-                canGoForward: $canGoForward,
-                estimatedProgress: $estimatedProgress,
-                navCommand: navCommand
-            )
+            WebViewWrapper(urlString: urlString, controller: controller)
         }
         .toolbar {
             ToolbarItemGroup(placement: .navigationBarLeading) {
-                Button(action: {
-                    navCommand.send(.goBack)
-                }) {
+                Button {
+                    controller.perform(.goBack)
+                } label: {
                     Image(systemName: "chevron.left")
-                }.disabled(!canGoBack)
+                }
+                .disabled(!controller.canGoBack)
             }
 
             ToolbarItemGroup(placement: .navigationBarTrailing) {
-                Button(action: {
-                    navCommand.send(.goForward)
-                }) {
+                Button {
+                    controller.perform(.goForward)
+                } label: {
                     Image(systemName: "chevron.right")
-                }.disabled(!canGoForward)
+                }
+                .disabled(!controller.canGoForward)
             }
-        }
-        .onReceive(NetworkReachability.shared.$isConnected) { isConnected in
-            self.isConnected = isConnected
         }
     }
 }

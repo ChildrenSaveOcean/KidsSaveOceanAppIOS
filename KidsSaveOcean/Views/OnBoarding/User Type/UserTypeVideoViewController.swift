@@ -64,7 +64,7 @@ class UserTypeVideoViewController: WebIntegrationViewController {
             }
 
             let tabBarController = KSOTabViewController.instantiate()
-            UIApplication.shared.keyWindow?.rootViewController = tabBarController
+            self.view.window?.rootViewController = tabBarController
             self.present(tabBarController, animated: true, completion: nil)
         }
         webView.addSubview(goButton)

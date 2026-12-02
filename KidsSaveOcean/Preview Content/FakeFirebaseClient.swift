@@ -1,14 +1,18 @@
 //
 //  FakeFirebaseClient.swift
-//  KidsSaveOceanUnitTests
+//  KidsSaveOcean
 //
 //  Created by Maria Soboleva on 7/03/2026.
 //  Copyright © 2026 KidsSaveOcean. All rights reserved.
 //
 
 import Foundation
-@testable import KidsSaveOcean
 
+#if DEBUG
+
+/// In-memory `FirebaseClientProtocol` backed by JSON `Data` per path.
+/// Used by unit tests and by SwiftUI previews (`AppEnvironment.preview()`).
+/// Debug builds only.
 actor FakeFirebaseClient: FirebaseClientProtocol {
 
     private var store: [String: Data]
@@ -94,3 +98,5 @@ actor FakeFirebaseClient: FirebaseClientProtocol {
         try? JSONSerialization.data(withJSONObject: value, options: .fragmentsAllowed)
     }
 }
+
+#endif

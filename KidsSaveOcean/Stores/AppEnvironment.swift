@@ -6,11 +6,12 @@
 //  Copyright © 2026 KidsSaveOcean. All rights reserved.
 //
 
-import Foundation
+import UIKit
 
 /// Composition root: owns the Firebase client and the stores.
-/// UIKit screens read `AppEnvironment.current` until the `@main App` (phase 7)
-/// owns this instance and passes stores down via `.environment`.
+/// UIKit screens read `AppEnvironment.current`; SwiftUI views get the stores
+/// from `@Environment`, injected with `.appEnvironment(_:)`. The `@main App`
+/// (phase 7) will own this instance and inject it once on the `WindowGroup`.
 @MainActor
 final class AppEnvironment {
 
@@ -22,14 +23,18 @@ final class AppEnvironment {
     let countriesStore: CountriesStore
     let policyStore: PolicyStore
     let locationStore: LocationStore
+    let reachability: NetworkReachability
 
-    init(client: FirebaseClientProtocol, locationStore: LocationStore = LocationStore()) {
+    init(client: FirebaseClientProtocol,
+         locationStore: LocationStore = LocationStore(),
+         reachability: NetworkReachability = NetworkReachability()) {
         self.client = client
         self.userStore = UserStore(client: client)
         self.campaignStore = CampaignStore(client: client)
         self.countriesStore = CountriesStore(client: client)
         self.policyStore = PolicyStore(client: client)
         self.locationStore = locationStore
+        self.reachability = reachability
     }
 
     /// Kicks off the initial one-shot loads.
@@ -38,5 +43,16 @@ final class AppEnvironment {
         Task { await campaignStore.load() }
         Task { await countriesStore.load() }
         Task { await policyStore.load() }
+    }
+
+    /// Every user intent already saves; this just keeps the app alive until
+    /// any queued write has finished.
+    func flushUserSaves() {
+        let application = UIApplication.shared
+        let taskID = application.beginBackgroundTask(withName: "FlushUserSaves")
+        Task {
+            await userStore.flush()
+            application.endBackgroundTask(taskID)
+        }
     }
 }
