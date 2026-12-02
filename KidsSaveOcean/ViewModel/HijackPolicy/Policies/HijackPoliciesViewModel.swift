@@ -37,7 +37,7 @@ class HijackPoliciesViewModel {
             shared.hijackPolicies = snapshotValue.compactMap({ (id, dictionary) in
 
                 guard let id = id as? String,
-                      let dictionary = dictionary as? Dictionary<String, Any> else {
+                      let dictionary = dictionary as? [String: Any] else {
                     return nil
                 }
 
@@ -62,7 +62,7 @@ class HijackPoliciesViewModel {
         let font = UIFont.proRegular15
         attrPolicyStr.addAttribute(NSAttributedString.Key.font, value: font, range: NSRange(location: 0, length: attrPolicyStr.length))
         
-        //let policyDescr = policy.description
+        // let policyDescr = policy.description
         let attrPolicyDescrStr = NSMutableAttributedString(string: policy)
         let boldFont = UIFont.proSemiBold15
         attrPolicyDescrStr.addAttribute(NSAttributedString.Key.font, value: boldFont, range: NSRange(location: 0, length: attrPolicyDescrStr.length))

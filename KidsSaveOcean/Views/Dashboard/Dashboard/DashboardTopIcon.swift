@@ -21,7 +21,7 @@ class DashboardTopIcon: UIButton {
         } else {
             setImage(#imageLiteral(resourceName: "dashboardIconRed"), for: .normal)
         }
-        //add halo
+        // add halo
         backgroundColor = .clear
         layer.shadowColor = UIColor.white.cgColor
         layer.shadowRadius = 15.0

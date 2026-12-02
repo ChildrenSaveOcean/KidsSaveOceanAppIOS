@@ -20,8 +20,6 @@ class CreateNewEnvironmentPolicyViewController: UIViewController, Instantiatable
 
         tableView.backgroundColor = .backgroundWhite
         navigationController?.setStatusBarColor(UIColor.clear)
-
-        //tableView.rowHeight = 50.0
     }
 }
 

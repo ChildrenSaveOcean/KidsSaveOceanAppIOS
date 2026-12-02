@@ -51,7 +51,7 @@ class CountriesService: NSObject {
             self.countriesContacts = snapshotValue.compactMap({ (code, dictionary) in
 
                 guard let code = code as? String,
-                      let dictionary = dictionary as? Dictionary<String, Any> else {
+                      let dictionary = dictionary as? [String: Any] else {
                     return nil
                 }
 

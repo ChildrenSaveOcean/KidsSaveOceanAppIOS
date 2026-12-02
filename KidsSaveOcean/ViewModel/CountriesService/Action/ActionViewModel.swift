@@ -27,7 +27,7 @@ class ActionViewModel {
         
         databaseReferenece.child("ACTIONS").observeSingleEvent(of: .value) { (snapshot) in
 
-            self.actions = (snapshot.value as? NSDictionary)?.allValues.compactMap{ Action(with: $0 as? Dictionary<String, Any> ) } ?? []
+            self.actions = (snapshot.value as? NSDictionary)?.allValues.compactMap { Action(with: $0 as? [String: Any] ) } ?? []
             
             completion?()
         }

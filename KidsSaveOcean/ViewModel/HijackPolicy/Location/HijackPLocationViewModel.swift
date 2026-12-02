@@ -28,7 +28,7 @@ class HijackPLocationViewModel {
             shared.hijackPLocations = snapshotValue.compactMap({ (id, dictionary) in
 
                 guard let id = id as? String,
-                      let dictionary = dictionary as? Dictionary<String, Any> else {
+                      let dictionary = dictionary as? [String: Any] else {
                     return nil
                 }
 

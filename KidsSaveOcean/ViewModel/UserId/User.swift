@@ -60,7 +60,7 @@ class User: Codable {
 
         databaseRef?.observeSingleEvent(of: .value) {  snapshot in
 
-            guard let dictionary = snapshot.value as? Dictionary<String, Any>,
+            guard let dictionary = snapshot.value as? [String: Any],
                 let userViewModel = User(with: dictionary) else {
                 return
             }
@@ -129,9 +129,9 @@ class User: Codable {
         }
     }
 
-    func save(_ completion: (() -> ())? = nil) {
+    func save(_ completion: (() -> Void)? = nil) {
 
-        let completionTasksStates = DashboardTask.allCases.map{ getTaskStatus($0) }
+        let completionTasksStates = DashboardTask.allCases.map { getTaskStatus($0) }
         UserDefaultsHelper.saveCompletionTasksStatus(completionTasksStates)
         UserDefaultsHelper.saveLetterNumber(lettersWritten)
 

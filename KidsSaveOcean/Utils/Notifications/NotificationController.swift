@@ -6,7 +6,6 @@
 //  Copyright © 2019 KidsSaveOcean. All rights reserved.
 //
 
-//import Foundation
 import UIKit
 import UserNotifications
 
@@ -171,7 +170,7 @@ class NotificationController: NSObject {
             liveSecondsInt > 0 {
             expDate = Date().addingTimeInterval(TimeInterval(liveSecondsInt))
         } else {
-            expDate = nil //Date().addingTimeInterval(TimeInterval(Int32.max))
+            expDate = nil // Date().addingTimeInterval(TimeInterval(Int32.max))
         }
         return expDate
     }

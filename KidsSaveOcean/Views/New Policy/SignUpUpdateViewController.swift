@@ -92,7 +92,7 @@ class SignUpUpdateViewController: UIViewController, Instantiatable {
         CampaignViewModel.fetchCampaigns()
     }
     
-    // MARK:- Action methods
+    // MARK: - Action methods
     @IBAction func signUpButtonClicked(_ sender: Any) {
         let locale = Locale.current
         guard let code = locale.regionCode else {
@@ -266,7 +266,7 @@ class SignUpUpdateViewController: UIViewController, Instantiatable {
         let dialogMessage = UIAlertController(title: "Are you sure you want to choose this location?", message: "", preferredStyle: .alert)
         
         // Create OK button with action handler
-        let ok = UIAlertAction(title: "OK", style: .default, handler: { (_) -> Void in
+        let ok = UIAlertAction(title: "OK", style: .default, handler: { (_) in
 
             let num = self.pickerView.selectedRow(inComponent: 0)
             
@@ -291,12 +291,12 @@ class SignUpUpdateViewController: UIViewController, Instantiatable {
         ok.setAppTextColor()
     
         // Create Cancel button with action handlder
-        let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (_) -> Void in
+        let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (_) in
            // self.alertMessageAboutWrongLocation()
         }
         cancel.setAppTextColor()
         
-        //Add OK and Cancel button to dialog message
+        // Add OK and Cancel button to dialog message
         dialogMessage.addAction(ok)
         dialogMessage.addAction(cancel)
         
@@ -319,7 +319,7 @@ class SignUpUpdateViewController: UIViewController, Instantiatable {
         self.chooseLocationButton.alpha = isOn ? 1 : 0.5
     }
     
-    // MARK:- Keyboard Delegate methods
+    // MARK: - Keyboard Delegate methods
     @objc func keyboardWillHide(aNotification: NSNotification) {
         let size = UIScreen.main.bounds.size
         UIView.animate(withDuration: 1.0) {

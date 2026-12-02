@@ -11,7 +11,7 @@ import MapKit
 
 class MapViewController: UIViewController, UITableViewDelegate, UITableViewDataSource, Instantiatable {
 
-    //# MARK: Var, lets and outlets
+    // # MARK: Var, lets and outlets
 
     var segmentControlDefaultIndex = 0
     @IBOutlet weak var map: MKMapView!
@@ -129,7 +129,7 @@ class MapViewController: UIViewController, UITableViewDelegate, UITableViewDataS
         UserDefaultsHelper.saveCountryLetterNumber(countriesData.count)
         
         self.map.reloadInputViews()
-        //showMaxLettersScoreRegion()
+        // showMaxLettersScoreRegion()
         self.tbvTop10.reloadData()
     }
 

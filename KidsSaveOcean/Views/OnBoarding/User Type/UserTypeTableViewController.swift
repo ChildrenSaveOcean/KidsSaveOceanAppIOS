@@ -74,12 +74,12 @@ class UserTypeTableViewController: UITableViewController {
                                         message: message,
                                         preferredStyle: .alert)
 
-    let tryAgainButton = UIAlertAction(title: "Cancel and Try again", style: .cancel) { (_:UIAlertAction) in
+    let tryAgainButton = UIAlertAction(title: "Cancel and Try again", style: .cancel) { (_: UIAlertAction) in
       //
     }
     tryAgainButton.setAppTextColor()
 
-    let goAheadButton = UIAlertAction(title: "GO AHEAD", style: .default) { (_:UIAlertAction) in
+    let goAheadButton = UIAlertAction(title: "GO AHEAD", style: .default) { (_: UIAlertAction) in
       self.gotoTabViewController()
     }
     goAheadButton.setAppTextColor()

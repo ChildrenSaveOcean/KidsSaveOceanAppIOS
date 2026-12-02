@@ -32,7 +32,7 @@ class CampaignViewModel {
             shared.campaigns = snapshotValue.compactMap({ (id, dictionary) in
 
                 guard let id = id as? String,
-                      let dictionary = dictionary as? Dictionary<String, Any> else {
+                      let dictionary = dictionary as? [String: Any] else {
                     return nil
                 }
 
@@ -48,7 +48,7 @@ class CampaignViewModel {
 
     func updateCollectedSignatures(campaignId: String, value: Int) {
 
-        let newCollectedSignaturesNumber = (self.campaigns.filter{$0.id == campaignId}.first?.signaturesCollected ?? 0) + value
+        let newCollectedSignaturesNumber = (self.campaigns.filter {$0.id == campaignId}.first?.signaturesCollected ?? 0) + value
         CampaignViewModel.databaseReferenece.child(campaignId).child("signatures_collected").setValue(newCollectedSignaturesNumber)
    }
 }

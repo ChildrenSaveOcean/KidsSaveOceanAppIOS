@@ -9,7 +9,7 @@
 import UIKit
 
 protocol NotificationProtocol {
-    
+
     var notificationTargets: [NotificationTarget] { get }
     
     func isNotificationActualForTarget(_ target: NotificationTarget) -> Bool
@@ -25,7 +25,7 @@ extension NotificationProtocol {
         return []
     }
     
-    func isNotificationActualForTarget (_ target: NotificationTarget) -> Bool {
+    func isNotificationActualForTarget(_ target: NotificationTarget) -> Bool {
         return NotificationController.shared.getNotificationStatusForTarget(target)
     }
     

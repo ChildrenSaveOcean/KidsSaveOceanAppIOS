@@ -96,7 +96,7 @@ final class CountryContactsViewController: UIViewController, Instantiatable {
         }
 
         if let selectedCountry = selectedCountry {
-            destination.selectedCountry = viewModel.contact(of: selectedCountry.code) //(of: selectedCountry.name)
+            destination.selectedCountry = viewModel.contact(of: selectedCountry.code) // (of: selectedCountry.name)
         }
     }
 }

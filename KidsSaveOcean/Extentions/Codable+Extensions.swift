@@ -10,7 +10,7 @@ import UIKit
 
 extension Decodable {
 
-    init?(with dictionary: Dictionary<String, Any>?) {
+    init?(with dictionary: [String: Any]?) {
 
         guard let dictionary = dictionary else {
             assertionFailure("\(Self.self) nil dictionary ")

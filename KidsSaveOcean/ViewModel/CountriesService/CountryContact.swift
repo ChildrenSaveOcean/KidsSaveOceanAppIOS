@@ -6,7 +6,6 @@
 //  Copyright © 2018 KidsSaveOcean. All rights reserved.
 //
 
-//import Foundation
 import MapKit
 
 class CountryContact: Codable {

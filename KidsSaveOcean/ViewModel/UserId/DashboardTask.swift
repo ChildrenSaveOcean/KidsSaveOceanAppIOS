@@ -9,7 +9,7 @@
 import Foundation
 
 enum DashboardTask: Int, CaseIterable {
-    case research, write_letter_about_plastic, write_letter_about_climate, share, local_politics, protest,  hijack_policy_selected, campaign
+    case research, write_letter_about_plastic, write_letter_about_climate, share, local_politics, protest, hijack_policy_selected, campaign
 
     var title: String {
         switch self {

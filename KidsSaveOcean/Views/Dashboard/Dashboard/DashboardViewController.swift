@@ -103,7 +103,7 @@ class DashboardViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
 
-        let firstIncompetedTask = taskScope.map{ userTasks.getTaskStatus($0) }.firstIndex(of: false) ?? 0
+        let firstIncompetedTask = taskScope.map { userTasks.getTaskStatus($0) }.firstIndex(of: false) ?? 0
         self.chooseTaskWithNum( firstIncompetedTask )
     }
 
@@ -151,7 +151,7 @@ class DashboardViewController: UIViewController {
 
         case 3:
             ShareKidsSaveOcean.share(target: self) {
-                //self.chooseTaskWithNum(3)
+                // self.chooseTaskWithNum(3)
             }
             
         case 4:

@@ -110,7 +110,6 @@ class WebIntegrationViewController: UIViewController {
             .store(in: &cancellables)
     }
 
-
     // swiftlint:disable block_based_kvo
     override func observeValue(forKeyPath keyPath: String?, of object: Any?, change: [NSKeyValueChangeKey: Any]?, context: UnsafeMutableRawPointer?) {
 

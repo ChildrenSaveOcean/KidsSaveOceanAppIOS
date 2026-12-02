@@ -19,7 +19,7 @@ enum NotificationTarget: String, CaseIterable, Codable {
     signatureCampaign = "SignatureCampaign"
     
     static func getTargetFromString(_ string: String?) -> Self {
-        return NotificationTarget.allCases.filter{ $0.rawValue == string }.first ?? .unknown
+        return NotificationTarget.allCases.filter { $0.rawValue == string }.first ?? .unknown
     }
     
 }

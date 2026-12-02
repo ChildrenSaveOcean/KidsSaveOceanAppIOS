@@ -29,7 +29,7 @@ final class KSOStartPageViewController: UIPageViewController {
         self.dataSource = self as UIPageViewControllerDataSource
         self.delegate   = self as UIPageViewControllerDelegate
 
-        //test if the user already click start
+        // test if the user already click start
         if let alreadyStart = UserDefaults.standard.bool(forKey: "AlreadyStart") {
             let vc: UIViewController = self.getViewController(withIdentifier: "tabbarStartScreen")
             setViewControllers([vc], direction: .forward, animated: true, completion: nil)
@@ -90,11 +90,6 @@ final class KSOStartPageViewController: UIPageViewController {
         } else if pageControl.currentPage == pages.count - 1 && scrollView.contentOffset.x > scrollView.bounds.size.width {
             scrollView.contentOffset = CGPoint(x: scrollView.bounds.size.width, y: 0)
         }
-    }
-
-    override func didReceiveMemoryWarning() {
-        super.didReceiveMemoryWarning()
-        // Dispose of any resources that can be recreated.
     }
 }
 

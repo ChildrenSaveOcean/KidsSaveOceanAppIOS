@@ -11,7 +11,7 @@ import FirebaseAuth
 
 class KSOAuthorization: NSObject {
 
-    class func anonymousAuthorization(completion:(() -> Void)?) {
+    class func anonymousAuthorization(completion: (() -> Void)?) {
 
         if Auth.auth().currentUser != nil { // already signed in anonymously
             print("already signed in anonymously, UID: \(Auth.auth().currentUser!.uid)")

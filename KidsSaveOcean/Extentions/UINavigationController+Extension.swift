@@ -20,7 +20,7 @@ extension UINavigationController {
         navigationBar.isTranslucent = true
         navigationBar.backgroundColor = .clear
 
-        navigationBar.tintColor = UIColor.kidsSaveOceanBlue //UIColor.init(named: "KidSaveOcean Blue")
+        navigationBar.tintColor = UIColor.kidsSaveOceanBlue
 
         navigationBar.standardAppearance.backgroundColor = .clear
         navigationBar.standardAppearance.backgroundEffect = .none
@@ -33,7 +33,7 @@ extension UINavigationController {
     }
 
     func setStatusBarColor(_ color: UIColor) {
-        self.view.subviews.filter{ $0.tag == statusBarTag }.first?.backgroundColor = color
+        self.view.subviews.filter { $0.tag == statusBarTag }.first?.backgroundColor = color
     }
 
 }

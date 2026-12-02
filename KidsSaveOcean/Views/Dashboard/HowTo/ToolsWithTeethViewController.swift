@@ -10,12 +10,6 @@ import UIKit
 
 class ToolsWithTeethViewController: UIViewController, Instantiatable {
 
-    override func viewDidLoad() {
-        super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
-    }
-
     @IBAction func showStudentsResources(_ sender: Any) {
         tabBarController?.switchToStudentResourcesScreen()
     }

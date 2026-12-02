@@ -19,7 +19,6 @@ class VoteNowViewController: UIViewController, Instantiatable {
     @IBOutlet weak var difficultyNumberLabel: UILabel!
     @IBOutlet weak var impactToDifficultyNumberLabel: UILabel!
     
-   
     @IBOutlet weak var blur: UIVisualEffectView!
     @IBOutlet weak var activityIndicator: UIActivityIndicatorView!
     
@@ -28,16 +27,16 @@ class VoteNowViewController: UIViewController, Instantiatable {
     var selectedPolicy: HijackPolicy?
     
     private var policyImpactDifficulties = [
-        "hijack_policy_01" : [7.2, 5.5, 1.3],
-        "hijack_policy_02" : [8.8, 6.0, 1.5],
-        "hijack_policy_03" : [6.8, 5.2, 1.3],
-        "hijack_policy_04" : [8.8, 7.8, 1.1],
-        "hijack_policy_05" : [8.0, 5.3, 1.5],
-        "hijack_policy_06" : [7.0, 6.0, 1.2],
-        "hijack_policy_07" : [8.5, 4.5, 1.9],
-        "hijack_policy_08" : [9.2, 5.3, 1.7],
-        "hijack_policy_09" : [7.2, 5.7, 1.3],
-        "hijack_policy_10" : [8.2, 6.0, 1.4]
+        "hijack_policy_01": [7.2, 5.5, 1.3],
+        "hijack_policy_02": [8.8, 6.0, 1.5],
+        "hijack_policy_03": [6.8, 5.2, 1.3],
+        "hijack_policy_04": [8.8, 7.8, 1.1],
+        "hijack_policy_05": [8.0, 5.3, 1.5],
+        "hijack_policy_06": [7.0, 6.0, 1.2],
+        "hijack_policy_07": [8.5, 4.5, 1.9],
+        "hijack_policy_08": [9.2, 5.3, 1.7],
+        "hijack_policy_09": [7.2, 5.7, 1.3],
+        "hijack_policy_10": [8.2, 6.0, 1.4]
     ]
     
     override func viewDidLoad() {
@@ -64,26 +63,26 @@ class VoteNowViewController: UIViewController, Instantiatable {
         let dialogMessage = UIAlertController(title: "Are you sure you want to vote for this policy?", message: "", preferredStyle: .alert)
         
         // Create OK button with action handler
-        let ok = UIAlertAction(title: "OK", style: .default, handler: { (_) -> Void in
+        let ok = UIAlertAction(title: "OK", style: .default, handler: { (_) in
             if let selectedPolicy = self.selectedPolicy {
                 User.shared.hijackPolicySelected = selectedPolicy.id
                 User.shared.save()
                 HijackPoliciesViewModel.shared.updateVotes(policy: selectedPolicy, value: selectedPolicy.votes + 1)
                 
             }
-            //self.pickerData = HijackPoliciesViewModel.shared().hidjackPolicies
+            // self.pickerData = HijackPoliciesViewModel.shared().hidjackPolicies
             self.dismiss(animated: false, completion: nil)
             self.navigationController?.popViewController(animated: true)
         })
         ok.setAppTextColor()
         
         // Create Cancel button with action handlder
-        let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (_) -> Void in
+        let cancel = UIAlertAction(title: "Cancel", style: .cancel) { (_) in
             self.dismiss(animated: false, completion: nil)
         }
         cancel.setAppTextColor()
         
-        //Add OK and Cancel button to dialog message
+        // Add OK and Cancel button to dialog message
         dialogMessage.addAction(ok)
         dialogMessage.addAction(cancel)
         
@@ -177,8 +176,7 @@ extension VoteNowViewController: UIPickerViewDelegate {
     func pickerView(_ pickerView: UIPickerView, viewForRow row: Int, forComponent component: Int, reusing view: UIView?) -> UIView {
 
         var label: UILabel
-        if let view = view as? UILabel { label = view }
-        else { label = UILabel() }
+        if let view = view as? UILabel { label = view } else { label = UILabel() }
 
         label.text = pickerData[row].description
         label.textAlignment = .center
