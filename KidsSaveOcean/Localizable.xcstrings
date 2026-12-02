@@ -1,6 +1,12 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Action Alert" : {
+
+    },
+    "Action Alert, new" : {
+
+    },
     "Add" : {
 
     },
@@ -25,7 +31,19 @@
     "Choose location" : {
 
     },
+    "Choose task" : {
+
+    },
     "Click Submit only after you’ve mailed it." : {
+
+    },
+    "Closes" : {
+
+    },
+    "Completed" : {
+
+    },
+    "Completed!" : {
 
     },
     "Congratulations! You're one of us now. A Fatechanger." : {
@@ -46,10 +64,25 @@
     "Explore proposals FateChanger youth are considering for citizen ballot initiatives" : {
 
     },
+    "FateChanger Action Alerts call you to support youth actions. Your unity is power." : {
+
+    },
     "Fatechangers click here" : {
 
     },
     "Got it" : {
+
+    },
+    "How the Dashboard works" : {
+
+    },
+    "How?" : {
+
+    },
+    "I did it!" : {
+
+    },
+    "Incomplete" : {
 
     },
     "Learn more" : {
@@ -73,6 +106,9 @@
     "none yet - still voting" : {
 
     },
+    "Not yet" : {
+
+    },
     "OK" : {
 
     },
@@ -80,6 +116,9 @@
 
     },
     "Policy chosen: " : {
+
+    },
+    "Radical Meter" : {
 
     },
     "Select the country you wrote to:" : {
@@ -112,6 +151,9 @@
 
     },
     "Summary of Policy" : {
+
+    },
+    "TASK:  " : {
 
     },
     "To tell my government how I feel" : {

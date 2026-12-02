@@ -22,9 +22,10 @@ class KSOTabViewController: UITabBarController, Instantiatable {
 
         guard var viewControllers = self.viewControllers else { return }
 
-        // Home and Map keep their storyboard navigation controllers (tab item,
+        // Home, Dashboard and Map keep their storyboard navigation controllers (tab item,
         // bar style); only the root screen is SwiftUI.
         (viewControllers[0] as? UINavigationController)?.setViewControllers([HomeHostingController()], animated: false)
+        (viewControllers[2] as? UINavigationController)?.setViewControllers([DashboardHostingController()], animated: false)
         (viewControllers[4] as? UINavigationController)?.setViewControllers([MapHostingController()], animated: false)
 
         let mediaVC = UIHostingController(environmentRootFor: MediaView())

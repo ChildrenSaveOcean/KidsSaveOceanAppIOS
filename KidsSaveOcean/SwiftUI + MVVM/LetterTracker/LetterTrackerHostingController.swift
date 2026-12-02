@@ -36,13 +36,7 @@ final class LetterTrackerHostingController: UIHostingController<AppEnvironmentRo
         guard let tabBarController else { return }
         tabBarController.refreshSelectedTab()
         tabBarController.switchToDashboardScreen()
-        guard let dashboard: DashboardViewController = tabBarController.getSelectedTabMainViewController() else { return }
-        // Same short delay as before, so the Dashboard has laid out its meter.
-        Task { @MainActor in
-            try? await Task.sleep(for: .milliseconds(10))
-            if dashboard.meterPointer != nil {
-                dashboard.switchTask2(self)
-            }
-        }
+        let dashboard: DashboardHostingController? = tabBarController.getSelectedTabMainViewController()
+        dashboard?.showTask(.write_letter_about_plastic)
     }
 }
