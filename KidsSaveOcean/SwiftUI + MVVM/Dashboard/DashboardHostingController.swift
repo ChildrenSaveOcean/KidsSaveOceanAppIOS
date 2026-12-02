@@ -105,11 +105,11 @@ final class DashboardHostingController: UIHostingController<AppEnvironmentRoot<D
     }
 
     private func openHelpVideo() {
-        navigationController?.pushViewController(DashboardHelpVideoViewController(), animated: true)
+        navigationController?.pushViewController(WebPageHostingController.dashboardHelpVideo(), animated: true)
     }
 
     private func openActionAlert() {
-        let alertViewController = AlertActionDashboardViewController()
+        let alertViewController = WebPageHostingController.actionAlert()
         present(alertViewController, animated: true) { [weak self] in
             self?.updateViews()
         }

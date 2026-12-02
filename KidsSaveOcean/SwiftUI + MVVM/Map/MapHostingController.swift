@@ -49,10 +49,7 @@ final class MapHostingController: UIHostingController<AppEnvironmentRoot<MapScre
     }
 
     private func open(_ action: Action) {
-        let webViewController = WebIntegrationViewController()
-        present(webViewController, animated: true) {
-            webViewController.webUrlString = action.link
-        }
+        present(WebPageHostingController(urlString: action.link, style: .presented), animated: true)
     }
 
     private func highScoreSeen() {

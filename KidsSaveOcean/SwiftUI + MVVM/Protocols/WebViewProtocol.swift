@@ -20,10 +20,10 @@ extension WebViewProtocol {
     var notificationTargets: [NotificationTarget] { [] }
 
     var body: some View {
-        WebIntegrationView(urlString: urlString) {
+        WebIntegrationView(urlString: urlString, onAppear: {
             guard !notificationTargets.isEmpty else { return }
             NotificationController.shared.clearNotificationsWithTargets(notificationTargets)
-        }
+        })
         .navigationBarHidden(true)
     }
 }

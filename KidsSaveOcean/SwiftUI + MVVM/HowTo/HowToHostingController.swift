@@ -36,7 +36,7 @@ final class HowToHostingController: UIHostingController<HowToView> {
         case .writeToWhere:
             navigationController?.pushViewController(CountryContactsHostingController(), animated: true)
         case .writeAboutWhat:
-            navigationController?.pushViewController(WriteAboutWhatViewController(), animated: true)
+            navigationController?.pushViewController(WebPageHostingController.writeAboutWhat(), animated: true)
         case .goldenRules:
             navigationController?.pushViewController(HowToHostingController(page: .goldenRules), animated: true)
         case .activistToolkit:

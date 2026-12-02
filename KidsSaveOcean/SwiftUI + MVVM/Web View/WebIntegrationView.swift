@@ -11,8 +11,13 @@ import SwiftUI
 struct WebIntegrationView: View {
 
     let urlString: String
+    /// Back and forward buttons in the navigation bar (when there is one).
+    var showsHistoryButtons = true
     /// Runs each time the view appears (e.g. to clear tab notifications).
     var onAppear: () -> Void = {}
+    /// Set by a pushed page: Back leaves the screen when the page has no
+    /// history of its own, and replaces the system back button.
+    var onExit: (() -> Void)?
 
     @Environment(NetworkReachability.self) private var reachability
     @State private var controller = WebController()
@@ -32,27 +37,38 @@ struct WebIntegrationView: View {
             WebViewWrapper(urlString: urlString, controller: controller)
         }
         .toolbar {
-            ToolbarItemGroup(placement: .navigationBarLeading) {
-                Button {
-                    controller.perform(.goBack)
-                } label: {
-                    Image(systemName: "chevron.left")
+            if showsHistoryButtons {
+                ToolbarItemGroup(placement: .navigationBarLeading) {
+                    Button(action: goBack) {
+                        Image(systemName: "chevron.left")
+                    }
+                    .disabled(!controller.canGoBack && onExit == nil)
+                    .accessibilityLabel("Back")
                 }
-                .disabled(!controller.canGoBack)
-            }
 
-            ToolbarItemGroup(placement: .navigationBarTrailing) {
-                Button {
-                    controller.perform(.goForward)
-                } label: {
-                    Image(systemName: "chevron.right")
+                ToolbarItemGroup(placement: .navigationBarTrailing) {
+                    Button {
+                        controller.perform(.goForward)
+                    } label: {
+                        Image(systemName: "chevron.right")
+                    }
+                    .disabled(!controller.canGoForward)
+                    .accessibilityLabel("Forward")
                 }
-                .disabled(!controller.canGoForward)
             }
         }
+        .navigationBarBackButtonHidden(showsHistoryButtons && onExit != nil)
         .onChange(of: reachability.isConnected) { _, isConnected in
             if isConnected { controller.retryFailedLoad() }
         }
         .onAppear(perform: onAppear)
+    }
+
+    private func goBack() {
+        if controller.canGoBack {
+            controller.perform(.goBack)
+        } else {
+            onExit?()
+        }
     }
 }

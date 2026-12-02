@@ -74,7 +74,7 @@ extension UITabBarController {
     
     func switchToActionAlertScreen() {
         self.selectedIndex = 2
-        let alertActionVC = AlertActionDashboardViewController()
+        let alertActionVC = WebPageHostingController.actionAlert()
         present(alertActionVC, animated: true) {
             self.updateNotificationStatusOfSelectedViewController()
         }
@@ -115,13 +115,10 @@ extension UITabBarController {
     func showLink(_ link: String, clear target: NotificationTarget?) {
         
         switchToHomeScreen()
-        let webViewController = ShowLinkWithClearNotificatinStatusViewController()
-        webViewController.webUrlString = link
+        let webViewController = WebPageHostingController(urlString: link, style: .pushed,
+                                                         clearing: target.map { [$0] } ?? [])
         guard let navigationController = getNavigationController() else {return}
         navigationController.pushViewController(webViewController, animated: true)
-        if target != nil {
-            webViewController.clearNotificationForTarget(target!)
-        }
     }
     
     func refreshSelectedTab() {
