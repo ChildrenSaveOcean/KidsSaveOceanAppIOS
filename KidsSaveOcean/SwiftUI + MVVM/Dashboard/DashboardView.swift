@@ -22,10 +22,10 @@ struct DashboardActions {
 struct DashboardView: View {
 
     let model: DashboardModel
-    let badges: NotificationBadges
     var actions = DashboardActions()
 
     @Environment(UserStore.self) private var userStore
+    @Environment(NotificationStore.self) private var notifications
 
     @State private var isShowingActionAlertInfo = false
     @State private var iconsFrame: CGRect = .zero
@@ -33,7 +33,7 @@ struct DashboardView: View {
     @State private var wheelFrame: CGRect = .zero
     @State private var viewportHeight: CGFloat = 0
 
-    private var isActionAlertLive: Bool { badges.isActive(.actionAlert) }
+    private var isActionAlertLive: Bool { notifications.isActive(.actionAlert) }
 
     var body: some View {
         ScrollView {
@@ -446,8 +446,7 @@ private struct DirectionLines: View {
 #Preview("Dashboard") {
     let env = AppEnvironment.preview()
     let model = DashboardModel(userStore: env.userStore)
-    let badges = NotificationBadges(isActual: { _ in false }, clearStored: { _ in })
-    return DashboardView(model: model, badges: badges)
+    return DashboardView(model: model)
         .appEnvironment(env)
         .onAppear { model.select(model.firstIncompleteIndex) }
 }

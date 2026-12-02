@@ -35,18 +35,18 @@ struct TabStack<Root: View>: View {
 struct HomeTab: View {
 
     @Environment(Router.self) private var router
-    @State private var badges = NotificationBadges()
+    @Environment(NotificationStore.self) private var notifications
 
     /// Seen as soon as Home shows them (the UIKit Home's targets).
     private static let clearedTargets: [NotificationTarget] = [.unknown, .signatureCampaign]
 
     var body: some View {
-        HomeView(badges: badges, onSelect: open)
-            .onAppear(perform: refreshBadges)
+        HomeView(onSelect: open)
+            .onAppear { notifications.removeExpired() }
             .onChange(of: router.notificationRefresh) {
                 guard router.tab == .home else { return }
-                NotificationController.shared.clearNotificationsWithTargets(Self.clearedTargets)
-                refreshBadges()
+                notifications.clear(Self.clearedTargets)
+                notifications.removeExpired()
             }
     }
 
@@ -60,10 +60,6 @@ struct HomeTab: View {
         case .shareLikeABoss: router.showLink(Configuration.ServerPath.sharelikeaboss.string, clearing: nil)
         }
     }
-
-    private func refreshBadges() {
-        badges.refresh(HomeItem.allBadgeTargets)
-    }
 }
 
 // MARK: - Dashboard
@@ -75,18 +71,18 @@ struct DashboardTab: View {
     let model: DashboardModel
 
     @Environment(Router.self) private var router
-    @State private var badges = NotificationBadges()
+    @Environment(NotificationStore.self) private var notifications
     @State private var isOnScreen = false
 
     var body: some View {
-        DashboardView(model: model, badges: badges, actions: DashboardActions(
+        DashboardView(model: model, actions: DashboardActions(
             howTo: open,
             openActionAlert: { router.presented = .actionAlert },
             openHelpVideo: { router.push(.web(.dashboardHelpVideo)) }
         ))
         .onAppear {
             isOnScreen = true
-            refreshBadges()
+            notifications.removeExpired()
             // Like the UIKit screen: the knob starts at the first task and
             // sweeps (with clicks) to the first one not done yet, once on screen.
             model.select(0)
@@ -102,7 +98,7 @@ struct DashboardTab: View {
             if isOnScreen { showRequestedTask() }
         }
         .onChange(of: router.notificationRefresh) {
-            if router.tab == .dashboard { refreshBadges() }
+            if router.tab == .dashboard { notifications.removeExpired() }
         }
     }
 
@@ -122,10 +118,6 @@ struct DashboardTab: View {
         case .activist: router.push(.howTo(.activist))
         }
     }
-
-    private func refreshBadges() {
-        badges.refresh([.actionAlert])
-    }
 }
 
 // MARK: - Map
@@ -135,6 +127,7 @@ struct DashboardTab: View {
 struct MapTab: View {
 
     @Environment(Router.self) private var router
+    @Environment(NotificationStore.self) private var notifications
     @State private var state = MapScreenState()
 
     var body: some View {
@@ -142,25 +135,18 @@ struct MapTab: View {
             state: state,
             onEnterLetter: { router.push(.letterTracker) },
             onOpenAction: { router.presented = .actionPage($0.link) },
-            onHighScoreSeen: {
-                NotificationController.shared.clearNotificationsWithTargets([.newHighScore])
-                refreshBadges()
-            }
+            onHighScoreSeen: { notifications.clear([.newHighScore]) }
         )
         .onAppear {
             state.segment = router.mapSegment
-            refreshBadges()
+            notifications.removeExpired()
         }
         .onChange(of: router.mapSegmentRequest) {
             state.segment = router.mapSegment
         }
         .onChange(of: router.notificationRefresh) {
-            if router.tab == .map { refreshBadges() }
+            if router.tab == .map { notifications.removeExpired() }
         }
-    }
-
-    private func refreshBadges() {
-        state.badges.refresh([.newHighScore])
     }
 }
 
@@ -172,9 +158,6 @@ struct PresentedPageView: View {
     let page: PresentedPage
 
     var body: some View {
-        WebIntegrationView(urlString: page.urlString, showsHistoryButtons: false, onAppear: {
-            guard !page.clearedTargets.isEmpty else { return }
-            NotificationController.shared.clearNotificationsWithTargets(page.clearedTargets)
-        })
+        WebIntegrationView(urlString: page.urlString, showsHistoryButtons: false, clearing: page.clearedTargets)
     }
 }

@@ -14,6 +14,9 @@ import Firebase
 /// `FateChangerApp` attaches this delegate with `@UIApplicationDelegateAdaptor`.
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
+    /// The notification center's delegate (it holds the delegate weakly).
+    private(set) var notificationBridge: NotificationCenterBridge?
+
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         FirebaseApp.configure()
         AppEnvironment.current = AppEnvironment(client: FirebaseClient())
@@ -30,13 +33,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
         // MARK: all about notifications here and below:
         Messaging.messaging().delegate = self
-        NotificationController.shared.requestAuthorization()
-        
+        notificationBridge = NotificationCenterBridge(store: AppEnvironment.current.notificationStore)
+        notificationBridge?.start()
+
         application.registerForRemoteNotifications()
-        
-        // MARK: - Get notification if application was terminated
-        let notificationInfo = launchOptions?[UIApplication.LaunchOptionsKey.remoteNotification] as? [AnyHashable: Any]
-        NotificationController.shared.processNotification(with: notificationInfo)
+
+        // A notification the app was launched for.
+        if let userInfo = launchOptions?[.remoteNotification] as? [AnyHashable: Any],
+           let payload = NotificationPayload(userInfo: userInfo) {
+            AppEnvironment.current.notificationStore.receive(payload)
+        }
 
         return true
     }
@@ -48,7 +54,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
     
     func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
-        NotificationController.shared.processNotification(with: userInfo)
+        if let payload = NotificationPayload(userInfo: userInfo) {
+            AppEnvironment.current.notificationStore.receive(payload)
+        }
         completionHandler(UIBackgroundFetchResult.newData)
     }
     

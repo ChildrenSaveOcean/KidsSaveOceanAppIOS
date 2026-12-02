@@ -13,17 +13,38 @@ import Foundation
 extension AppEnvironment {
 
     /// An environment backed by `FakeFirebaseClient` with sample data, for
-    /// SwiftUI previews. Pass `seed` to change or add Firebase nodes.
+    /// SwiftUI previews. Pass `seed` to change or add Firebase nodes, and
+    /// `notifications` for the targets that show a badge.
     static func preview(
         seed: [String: Any] = PreviewData.firebase,
         uid: String = PreviewData.uid,
-        load: Bool = true
+        load: Bool = true,
+        notifications: [NotificationTarget] = []
     ) -> AppEnvironment {
 
         let store = seed.compactMapValues { try? JSONSerialization.data(withJSONObject: $0, options: [.fragmentsAllowed]) }
-        let env = AppEnvironment(client: FakeFirebaseClient(store: store, uid: uid))
+        let env = AppEnvironment(
+            client: FakeFirebaseClient(store: store, uid: uid),
+            notificationStore: .inMemory(notifications)
+        )
         if load { env.loadAll() }
         return env
+    }
+}
+
+extension NotificationStore {
+
+    /// A store that keeps nothing outside memory, starting with one current
+    /// notification for each of `targets`.
+    static func inMemory(_ targets: [NotificationTarget] = []) -> NotificationStore {
+        NotificationStore(
+            load: { targets.map { NotificationItem(id: "preview-\($0.rawValue)", target: $0, link: nil, expirationDate: nil) } },
+            save: { _ in },
+            setBadge: { _ in },
+            removeDelivered: { _ in },
+            savePendingTap: { _ in },
+            takePendingTap: { nil }
+        )
     }
 }
 

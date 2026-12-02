@@ -21,5 +21,6 @@ extension View {
             .environment(env.policyStore)
             .environment(env.locationStore)
             .environment(env.reachability)
+            .environment(env.notificationStore)
     }
 }

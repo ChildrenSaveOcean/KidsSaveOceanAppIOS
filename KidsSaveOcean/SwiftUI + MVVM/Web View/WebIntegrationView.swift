@@ -13,13 +13,14 @@ struct WebIntegrationView: View {
     let urlString: String
     /// Back and forward buttons in the navigation bar (when there is one).
     var showsHistoryButtons = true
-    /// Runs each time the view appears (e.g. to clear tab notifications).
-    var onAppear: () -> Void = {}
+    /// Notifications seen when the page appears (their badges go away).
+    var clearing: [NotificationTarget] = []
     /// Set by a pushed page: Back leaves the screen when the page has no
     /// history of its own, and replaces the system back button.
     var onExit: (() -> Void)?
 
     @Environment(NetworkReachability.self) private var reachability
+    @Environment(NotificationStore.self) private var notifications
     @State private var controller = WebController()
 
     var body: some View {
@@ -61,7 +62,7 @@ struct WebIntegrationView: View {
         .onChange(of: reachability.isConnected) { _, isConnected in
             if isConnected { controller.retryFailedLoad() }
         }
-        .onAppear(perform: onAppear)
+        .onAppear { notifications.clear(clearing) }
     }
 
     private func goBack() {

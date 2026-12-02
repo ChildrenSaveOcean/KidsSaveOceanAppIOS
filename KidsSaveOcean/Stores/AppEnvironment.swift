@@ -24,10 +24,12 @@ final class AppEnvironment {
     let policyStore: PolicyStore
     let locationStore: LocationStore
     let reachability: NetworkReachability
+    let notificationStore: NotificationStore
 
     init(client: FirebaseClientProtocol,
          locationStore: LocationStore = LocationStore(),
-         reachability: NetworkReachability = NetworkReachability()) {
+         reachability: NetworkReachability = NetworkReachability(),
+         notificationStore: NotificationStore = NotificationStore()) {
         self.client = client
         self.userStore = UserStore(client: client)
         self.campaignStore = CampaignStore(client: client)
@@ -35,6 +37,7 @@ final class AppEnvironment {
         self.policyStore = PolicyStore(client: client)
         self.locationStore = locationStore
         self.reachability = reachability
+        self.notificationStore = notificationStore
     }
 
     /// Kicks off the initial one-shot loads.

@@ -77,15 +77,16 @@ enum HomeItem: Int, CaseIterable, Identifiable {
 /// Taps go out through `onSelect`; the Home tab root routes them.
 struct HomeView: View {
 
-    let badges: NotificationBadges
     var onSelect: @MainActor (HomeItem) -> Void = { _ in }
+
+    @Environment(NotificationStore.self) private var notifications
 
     var body: some View {
         ScrollView {
             LazyVStack(spacing: 16) {
                 ForEach(HomeItem.allCases) { item in
                     Button { onSelect(item) } label: {
-                        HomeCard(item: item, showsBadge: item.badgeTargets.contains(where: badges.isActive))
+                        HomeCard(item: item, showsBadge: item.badgeTargets.contains(where: notifications.isActive))
                     }
                     .buttonStyle(.plain)
                 }
@@ -154,9 +155,8 @@ private struct HomeCard: View {
 #if DEBUG
 
 #Preview("Home, high score badge") {
-    let badges = NotificationBadges(isActual: { $0 == .newHighScore }, clearStored: { _ in })
-    badges.refresh(HomeItem.allBadgeTargets)
-    return HomeView(badges: badges)
+    HomeView()
+        .appEnvironment(.preview(notifications: [.newHighScore]))
 }
 
 #endif

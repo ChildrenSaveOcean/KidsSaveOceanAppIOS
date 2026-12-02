@@ -55,7 +55,7 @@ struct RouteDestination: View {
             WebIntegrationView(
                 urlString: page.urlString,
                 showsHistoryButtons: page.showsHistoryButtons,
-                onAppear: { clearNotifications(page.clearedTargets) },
+                clearing: page.clearedTargets,
                 onExit: page.showsHistoryButtons ? { router.pop() } : nil
             )
             .toolbarBackground(Color.white, for: .navigationBar)
@@ -93,11 +93,6 @@ struct RouteDestination: View {
         case .multiplyImpact: router.push(.multiplyImpact)
         case .trackTheHijack: router.push(.trackTheHijack)
         }
-    }
-
-    private func clearNotifications(_ targets: [NotificationTarget]) {
-        guard !targets.isEmpty else { return }
-        NotificationController.shared.clearNotificationsWithTargets(targets)
     }
 }
 

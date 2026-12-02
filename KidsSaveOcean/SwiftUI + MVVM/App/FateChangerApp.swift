@@ -20,7 +20,7 @@ struct FateChangerApp: App {
         WindowGroup {
             // `AppDelegate` creates the environment at launch, before the
             // window's content is built.
-            RootView(env: AppEnvironment.current)
+            RootView(env: AppEnvironment.current, notificationBridge: appDelegate.notificationBridge)
         }
     }
 }
@@ -30,14 +30,16 @@ struct FateChangerApp: App {
 struct RootView: View {
 
     let env: AppEnvironment
+    let notificationBridge: NotificationCenterBridge?
 
     @State private var router = Router()
     @State private var launch: LaunchState
     @State private var onboarding: OnboardingModel
     @Environment(\.scenePhase) private var scenePhase
 
-    init(env: AppEnvironment) {
+    init(env: AppEnvironment, notificationBridge: NotificationCenterBridge?) {
         self.env = env
+        self.notificationBridge = notificationBridge
         let launch = LaunchState(showsOnboarding: !UserDefaultsHelper.isOnBoardingHasBeenShown())
         _launch = State(initialValue: launch)
         _onboarding = State(initialValue: OnboardingModel(userStore: env.userStore) {
@@ -60,22 +62,17 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .active:
-                NotificationController.shared.processDeliveredNotifications()
-                openSavedNotification()
-                router.refreshSelectedTab()
+                Task {
+                    await notificationBridge?.receiveDelivered()
+                    env.notificationStore.openPendingTap()
+                    router.refreshSelectedTab()
+                }
             case .inactive:
                 env.flushUserSaves()
             default:
                 break
             }
         }
-    }
-
-    /// A notification tapped before the tabs existed is saved and opened
-    /// once they are on screen (the UIKit Home did this).
-    private func openSavedNotification() {
-        guard !launch.showsOnboarding, let item = UserDefaultsHelper.forceShowingNotificationItem else { return }
-        router.open(item)
     }
 }
 
@@ -94,6 +91,7 @@ final class LaunchState {
 struct MainTabView: View {
 
     @Environment(Router.self) private var router
+    @Environment(NotificationStore.self) private var notifications
     @State private var dashboardModel: DashboardModel
 
     init(env: AppEnvironment) {
@@ -130,10 +128,8 @@ struct MainTabView: View {
             PresentedPageView(page: page)
         }
         .onAppear {
-            NotificationController.shared.router = router
-            if let item = UserDefaultsHelper.forceShowingNotificationItem {
-                router.open(item)
-            }
+            notifications.router = router
+            notifications.openPendingTap()
         }
     }
 }

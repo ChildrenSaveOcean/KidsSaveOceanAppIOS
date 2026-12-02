@@ -14,18 +14,13 @@ enum MapSegment: Hashable {
     case top10
 }
 
-/// State the Map tab root shares with `MapScreenView`: the segment a deep link
-/// asked for and the high-score badge.
+/// State the Map tab root shares with `MapScreenView`: the segment a deep
+/// link asked for.
 @Observable
 @MainActor
 final class MapScreenState {
 
     var segment: MapSegment = .map
-    let badges: NotificationBadges
-
-    init(badges: NotificationBadges = NotificationBadges()) {
-        self.badges = badges
-    }
 }
 
 /// The Map tab: totals, "Enter your letter", and the countries that received
@@ -41,6 +36,7 @@ struct MapScreenView: View {
     var onHighScoreSeen: @MainActor () -> Void = {}
 
     @Environment(CountriesStore.self) private var countriesStore
+    @Environment(NotificationStore.self) private var notifications
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     @State private var isBlinkingTopRow = false
@@ -75,7 +71,7 @@ struct MapScreenView: View {
         .onChange(of: countriesStore.loadState, initial: true) { saveTotalsIfLoaded() }
         .onChange(of: LetterTotals.current(in: countriesStore)) { saveTotalsIfLoaded() }
         .onChange(of: showsList, initial: true) { blinkTopRowIfNeeded() }
-        .onChange(of: state.badges.isActive(.newHighScore)) { blinkTopRowIfNeeded() }
+        .onChange(of: notifications.isActive(.newHighScore)) { blinkTopRowIfNeeded() }
         .onChange(of: leaderboard) { blinkTopRowIfNeeded() }
     }
 
@@ -112,7 +108,7 @@ struct MapScreenView: View {
     /// is pending and the list is on screen, then marks it seen.
     private func blinkTopRowIfNeeded() {
 
-        guard showsList, state.badges.isActive(.newHighScore), !leaderboard.isEmpty, !isBlinkingTopRow else { return }
+        guard showsList, notifications.isActive(.newHighScore), !leaderboard.isEmpty, !isBlinkingTopRow else { return }
         withAnimation(.easeInOut(duration: 0.2).repeatCount(9, autoreverses: true)) {
             isBlinkingTopRow = true
         } completion: {
@@ -280,11 +276,10 @@ private struct TopTenList: View {
 }
 
 #Preview("Top 10, new high score") {
-    let state = MapScreenState(badges: NotificationBadges(isActual: { _ in true }, clearStored: { _ in }))
+    let state = MapScreenState()
     state.segment = .top10
-    state.badges.refresh([.newHighScore])
     return MapScreenView(state: state)
-        .appEnvironment(.preview(seed: MapPreviewData.seed))
+        .appEnvironment(.preview(seed: MapPreviewData.seed, notifications: [.newHighScore]))
 }
 
 /// A few countries with letters for the Map previews.

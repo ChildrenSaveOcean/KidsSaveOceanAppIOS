@@ -8,39 +8,38 @@
 
 import Foundation
 
-class NotificationItem: NSObject, NSCoding, Codable {
+/// A received push notification the app still shows a badge for. Stored as
+/// JSON in `UserDefaults` with the same keys the old class used.
+struct NotificationItem: Codable, Sendable, Hashable {
 
     enum CodingKeys: String, CodingKey {
         case target, expirationDate, link, id
     }
 
-    var target: NotificationTarget = .unknown
-    var expirationDate: Date?
-    var link: String?
     var id: String
-    
+    var target: NotificationTarget
+    var link: String?
+    var expirationDate: Date?
+
     init(id: String, target: NotificationTarget, link: String?, expirationDate: Date?) {
         self.id = id
         self.target = target
         self.link = link
         self.expirationDate = expirationDate
     }
-    
-    required convenience init?(coder decoder: NSCoder) {
 
-        guard let id = decoder.decodeObject(forKey: "id") as? String else { return nil }
-        guard let targetString = decoder.decodeObject(forKey: "target") as? String else { return nil }
-        let target = NotificationTarget.getTargetFromString(targetString)
-        let link = decoder.decodeObject(forKey: "link") as? String
-        let expirationDate = decoder.decodeObject(forKey: "expirationDate") as? Date
-        self.init(id: id, target: target, link: link, expirationDate: expirationDate)
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        // A target a newer build sent is kept as `.unknown`, not dropped.
+        target = NotificationTarget.getTargetFromString(try container.decodeIfPresent(String.self, forKey: .target))
+        link = try container.decodeIfPresent(String.self, forKey: .link)
+        expirationDate = try container.decodeIfPresent(Date.self, forKey: .expirationDate)
     }
-    
-    func encode(with aCoder: NSCoder) {
 
-        aCoder.encode(self.id, forKey: "id")
-        aCoder.encode(self.expirationDate, forKey: "expirationDate")
-        aCoder.encode(self.link, forKey: "link")
-        aCoder.encode(self.target, forKey: "target")
+    /// Whether the notification still counts at `date` (no expiry: always).
+    func isCurrent(at date: Date) -> Bool {
+        guard let expirationDate else { return true }
+        return date < expirationDate
     }
 }
