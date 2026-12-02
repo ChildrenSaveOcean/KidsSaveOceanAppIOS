@@ -1,151 +1,195 @@
-#!/Library/Frameworks/Python.framework/Versions/3.10/bin/python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 
-#  This script sends the notification to Firebase for our applications.
-# The Firebase console notification composer is not good for iOS notifications because there is no opportunity to send two very important parameters:
-# - content_available (for manipulating with notification in the background mode of the app) and
-# - time_to_live (for limiting some notification by time).
+# Sends a push notification to the KidsSaveOcean (FateChanger) apps through the
+# Firebase Cloud Messaging HTTP v1 API.
 #
-# Also important parameter in it is target for detecting the notification type in the app.
+# The Firebase console composer can't set what the iOS app relies on:
+# - content-available, so the app records the notification in the background,
+# - time to live, so the app drops the badge when the notification expires,
+# - target, which tells the app which screen the notification is about.
 #
-# - For security reasons, I deleted the api_access_key value.
-#   It can be gotten from Firebase -> Project -> Project settings -> Cloud Messaging -> Legacy server key
+# Credentials: a Firebase service account JSON (Firebase -> Project settings ->
+# Service accounts -> Generate new private key). The project to send to is the
+# one in that file, so pass the test or the production file with --credentials.
+# Never commit these files (.gitignore has kids-save-ocean-*.json).
+# Without --credentials the script uses $GOOGLE_APPLICATION_CREDENTIALS, or the
+# only kids-save-ocean-*.json next to this script.
 #
-# - Help call:
-#  ./send_push_notification.py --help
+# Every iOS device subscribes to the topic "all" (messaging.subscribe(toTopic:)),
+# so --broadcast reaches every installed app. --device sends to one FCM token.
 #
-#- Example usage:
-#  ./send_push_notification.py --target 1 --title ‘Action Alert’ --text ‘Alert Alert Notification’ --broadcast 1
+# Requirements: Python 3.9+, `pip3 install requests google-auth`.
 #
-# - For sending notification for all devices I’m subscribing each iOS device, which is registered in the system, to topic “all” (messaging.subscribe(toTopic: "all"))
-#   But also it possible to send notification for one devices where you test. (edited)
+# Examples:
+#   ./send_push_notification.py --target ActionAlert --title 'Action Alert' --text 'Write today' --broadcast
+#   ./send_push_notification.py --target 3 --title 'Hello, ocean!' --text 'New high score' --time_to_live 1d --device <token>
+#   ./send_push_notification.py ... --dry-run          # print the message, send nothing
+#   ./send_push_notification.py ... --validate-only    # FCM checks the message, delivers nothing
 
 import argparse
+import glob
 import json
-import requests
-import re
-import time
 import os
-import google.auth.transport.requests
-from google.oauth2 import service_account
+import re
+import sys
+import time
 
-# Firebase config
-PROJECT_ID = "kids-save-ocean-test" # TODO: Remove -test
-SERVICE_ACCOUNT_FILE = "kids-save-ocean-test-9c958999e2db.json" # TODO: Add production json
+# The app's NotificationTarget raw values; the index is the old numeric code.
+TARGETS = ["PolicyChange", "ActionAlert", "NewsAndMedia", "NewHighScore", "SignatureCampaign"]
+TIME_UNITS = {"w": 604800, "d": 86400, "h": 3600, "m": 60, "s": 1}
+MAX_TIME_TO_LIVE = 28 * 86400  # FCM keeps a message at most 4 weeks.
 SCOPES = ["https://www.googleapis.com/auth/firebase.messaging"]
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# ------------------ OAuth Helper ------------------
-def get_access_token():
-    credentials = service_account.Credentials.from_service_account_file(
-        SERVICE_ACCOUNT_FILE, scopes=SCOPES
+
+def parse_target(value):
+    """A target name (ActionAlert) or its old number (1)."""
+    if value.isdigit() and int(value) < len(TARGETS):
+        return TARGETS[int(value)]
+    for name in TARGETS:
+        if name.lower() == value.lower():
+            return name
+    choices = ", ".join(f"{name} ({index})" for index, name in enumerate(TARGETS))
+    raise argparse.ArgumentTypeError(f"unknown target '{value}', use one of: {choices}")
+
+
+def parse_time_to_live(value):
+    """'4d', '2w', '1h30m', '90s' or plain seconds, at most 4 weeks."""
+    text = value.strip().lower()
+    if text.isdigit():
+        seconds = int(text)
+    else:
+        parts = re.findall(r"(\d+)\s*([wdhms])", text)
+        if not parts or re.sub(r"\d+\s*[wdhms]", "", text).strip():
+            raise argparse.ArgumentTypeError(f"can't read time to live '{value}', use e.g. 4d, 2w, 1h30m, 5m, 30s")
+        seconds = sum(int(number) * TIME_UNITS[unit] for number, unit in parts)
+    if not 0 < seconds <= MAX_TIME_TO_LIVE:
+        raise argparse.ArgumentTypeError("time to live must be more than 0 and at most 4w (28d)")
+    return seconds
+
+
+def parse_arguments():
+    parser = argparse.ArgumentParser(
+        description="Sends a push notification to the Kids Save Ocean apps.",
+        epilog="Example: ./send_push_notification.py --target ActionAlert --title 'Hello, ocean!' "
+               "--text 'Exciting news!' --time_to_live 1d --broadcast",
     )
-    request = google.auth.transport.requests.Request()
-    credentials.refresh(request)
-    return credentials.token
+    parser.add_argument("--target", required=True, type=parse_target,
+                        help="What the notification is about: " +
+                             ", ".join(f"{name} ({index})" for index, name in enumerate(TARGETS)))
+    parser.add_argument("--title", required=True, help="Notification title")
+    parser.add_argument("--text", required=True, help="Notification body")
+    parser.add_argument("--link", help="URL the app opens for this notification (PolicyChange, NewsAndMedia)")
+    parser.add_argument("--time_to_live", type=parse_time_to_live,
+                        help="How long the notification stays current: 4d, 2w, 1h30m, 5m, 30s (at most 4w)")
 
-# ------------------ Argument Parser ------------------
-parser = argparse.ArgumentParser(
-    description='''<<< Script for sending push notification for project Kids Save Ocean >>>''',
-    epilog="""Usage: ./send_push_notification.py --target 3 --title 'Hello, ocean!' --text 'Exciting news!' --time_to_live '1d' --broadcast 1"""
-)
+    recipient = parser.add_mutually_exclusive_group(required=True)
+    recipient.add_argument("--broadcast", nargs="?", const=True, default=False,
+                           help="Send to every installed app (topic 'all')")
+    recipient.add_argument("--device", help="FCM registration token of one device")
 
-parser.add_argument('--target', type=int, help='Target is a final code word for processing notification in the mobile application.Target can be \
-                    PolicyChange (0), ActionAlert (1), NewsAndMedia (2), NewHighScore (3), SignatureCompaign (4)')
+    parser.add_argument("--credentials", help="Service account JSON; its project is the one the notification goes to")
+    parser.add_argument("--dry-run", action="store_true", help="Print the message and send nothing")
+    parser.add_argument("--validate-only", action="store_true", help="Ask FCM to check the message without delivering it")
+    parser.add_argument("--yes", action="store_true", help="Don't ask before broadcasting")
+    return parser.parse_args()
 
-parser.add_argument('--title', type=str, help='Title is a title of notification message, will be shown on the top of the notification badge')
-parser.add_argument('--text', type=str, help='Notification message body')
-parser.add_argument('--device', nargs='?', help='Optional parameter. Put here the device token for sending the notification directly to this device')
-parser.add_argument('--time_to_live', nargs='?', help='Optional parameter, print 4d or 2w or 1h or 30s or 5m (min) of actual time the notification. The maximum is 4w or 28d')
-parser.add_argument('--broadcast', nargs='?', help='Optional parameter, just call it with any argument for sending notification for all registered deiveces.')
-parser.add_argument('--link', nargs='?', help='Optional parameter, type URL link which is supposed to be open by user.')
 
-args = parser.parse_args()
+def build_message(args, now=None):
+    """The FCM v1 message. The app reads data.target, data.link and
+    data.time_to_live; FCM adds gcm.message_id, which the app uses to skip repeats."""
+    now = int(time.time()) if now is None else now
+    data = {"target": args.target}
+    if args.link:
+        data["link"] = args.link
+    if args.time_to_live:
+        data["time_to_live"] = str(args.time_to_live)
 
-# Target mapping
-targets = [ "PolicyChange", "ActionAlert", "NewsAndMedia", "NewHighScore", "SignatureCampaign" ]
-time_units = {"w": 604800, "d": 86400, "h": 3600, "m": 60, "s": 1}
+    apns_headers = {"apns-priority": "10"}  # 10 = show the alert now; 5 lets iOS delay it.
+    android = {"priority": "normal"}
+    if args.time_to_live:
+        apns_headers["apns-expiration"] = str(now + args.time_to_live)  # APNs drops it after this UNIX time.
+        android["ttl"] = f"{args.time_to_live}s"
 
-# ------------------ TTL Calculation ------------------
-time_to_live = 0
-if args.time_to_live:
-    time_to_live_parsed = re.findall(r"(\d+)([a-zA-Z])", args.time_to_live)
-    if time_to_live_parsed:
-        number, unit = time_to_live_parsed[0]
-        if unit in time_units:
-            time_to_live = int(number) * time_units[unit]
-
-# ------------------ Determine Recipient ------------------
-if args.broadcast:
-    recipient = "/topics/all"
-elif args.device:
-    recipient = args.device
-else:
-    raise ValueError("No recipient specified. Use --device or --broadcast.")
-
-# ------------------ Construct Message ------------------
-message = {
-    "message": {
-        "notification": {
-            "title": args.title or "",
-            "body": args.text or ""
-        },
-        "data": {
-            "target": targets[args.target] if args.target is not None and args.target < len(targets) else "Unknown"
-        },
-        "android": {
-            "priority": "normal",
-            "ttl": f"{time_to_live}s" if time_to_live > 0 else None
-        },
+    message = {
+        "notification": {"title": args.title, "body": args.text},
+        "data": data,
+        "android": android,
         "apns": {
-            "headers": {
-                "apns-priority": "5",
-                # APNs drops the notification after this UNIX time.
-                "apns-expiration": str(int(time.time()) + time_to_live) if time_to_live > 0 else None
-            },
-            "payload": {
-                "aps": {
-                    "content-available": 1,
-                    "badge": 1,
-                    "sound": "default"
-                }
-            }
-        }
+            "headers": apns_headers,
+            "payload": {"aps": {
+                "content-available": 1,  # Lets the app record it while in the background.
+                "badge": 1,              # The app sets the real count once it runs.
+                "sound": "default",
+            }},
+        },
     }
-}
+    if args.broadcast:
+        message["topic"] = "all"
+    else:
+        message["token"] = args.device
+    return message
 
-# Set token or topic based on recipient
-if recipient.startswith("/topics/"):
-    message["message"]["topic"] = recipient.split("/topics/")[-1]
-else:
-    message["message"]["token"] = recipient
 
-# The app expires in-app notifications using this duration (seconds).
-if time_to_live > 0:
-    message["message"]["data"]["time_to_live"] = str(time_to_live)
+def credentials_file(args):
+    if args.credentials:
+        return args.credentials
+    if os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"):
+        return os.environ["GOOGLE_APPLICATION_CREDENTIALS"]
+    files = sorted(glob.glob(os.path.join(SCRIPT_DIR, "kids-save-ocean-*.json")))
+    if len(files) == 1:
+        return files[0]
+    found = ", ".join(os.path.basename(f) for f in files) or "none"
+    sys.exit(f"Pass the service account JSON with --credentials (kids-save-ocean-*.json found: {found}).")
 
-# Add optional link
-if args.link:
-    message["message"]["data"]["link"] = args.link
 
-# Clean None values (Firebase doesn’t like them)
-def remove_none(d):
-    if isinstance(d, dict):
-        return {k: remove_none(v) for k, v in d.items() if v is not None}
-    return d
+def send(args, path):
+    import requests
+    import google.auth.transport.requests
+    from google.oauth2 import service_account
 
-message = remove_none(message)
+    with open(path) as file:
+        project_id = json.load(file)["project_id"]
+    credentials = service_account.Credentials.from_service_account_file(path, scopes=SCOPES)
+    credentials.refresh(google.auth.transport.requests.Request())
 
-# ------------------ Send Request ------------------
-access_token = get_access_token()
-url = f"https://fcm.googleapis.com/v1/projects/{PROJECT_ID}/messages:send"
-headers = {
-    "Authorization": f"Bearer {access_token}",
-    "Content-Type": "application/json; UTF-8"
-}
+    # Built only now, after the prompt and sign-in, so the time spent there
+    # doesn't eat into the APNs expiration.
+    body = {"message": build_message(args)}
+    if args.validate_only:
+        body["validate_only"] = True
+    response = requests.post(
+        f"https://fcm.googleapis.com/v1/projects/{project_id}/messages:send",
+        headers={"Authorization": f"Bearer {credentials.token}", "Content-Type": "application/json; UTF-8"},
+        json=body,
+        timeout=30,
+    )
+    print(f"Project: {project_id}")
+    print("Response Code:", response.status_code)
+    print("Response Body:")
+    print(response.text)
+    return response.ok
 
-response = requests.post(url, headers=headers, json=message)
 
-# ------------------ Print Response ------------------
-print("Response Code:", response.status_code)
-print("Response Body:")
-print(response.text)
+def main():
+    args = parse_arguments()
+
+    if args.dry_run:
+        print(json.dumps({"message": build_message(args)}, indent=2, ensure_ascii=False))
+        return
+
+    path = credentials_file(args)
+    if args.broadcast and not args.validate_only and not args.yes:
+        with open(path) as file:
+            project_id = json.load(file)["project_id"]
+        answer = input(f"Send '{args.title}' to every device in {project_id}? [y/N] ")
+        if answer.strip().lower() not in ("y", "yes"):
+            sys.exit("Not sent.")
+
+    if not send(args, path):
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
