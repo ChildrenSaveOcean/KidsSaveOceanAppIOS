@@ -13,9 +13,9 @@ import SwiftUI
 /// and hands them to a `SignUpModel` that owns the drafts.
 struct SignUpUpdateView: View {
 
-    /// Called for "Learn more"; the UIKit host pushes the process video.
+    /// Called for "Learn more"; the router pushes the process video.
     var onLearnMore: @MainActor () -> Void = {}
-    /// Called for "Share"; the UIKit host presents the share sheet.
+    /// Called for "Share"; the route presents the share sheet.
     var onShare: @MainActor () -> Void = {}
 
     @Environment(UserStore.self) private var userStore

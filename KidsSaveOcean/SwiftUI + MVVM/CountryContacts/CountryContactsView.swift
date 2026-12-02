@@ -48,7 +48,7 @@ enum RegionList {
 struct CountryContactsView: View {
 
     /// Called with the chosen country's contact (nil when there is none);
-    /// the UIKit host pushes the details screen.
+    /// the router pushes the details screen.
     var onSubmit: @MainActor (CountryContact?) -> Void = { _ in }
 
     @Environment(CountriesStore.self) private var countriesStore

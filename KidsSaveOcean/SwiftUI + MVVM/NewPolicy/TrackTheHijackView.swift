@@ -41,7 +41,7 @@ struct LiveCampaignStatus: Equatable {
 /// `TrackTheHijackLiveCampaignViewController`.
 struct TrackTheHijackView: View {
 
-    /// Set by the UIKit host: the share sheet and Sign Up & Update.
+    /// Set by the route: the share sheet and Sign Up & Update.
     var onSpread: @MainActor () -> Void = {}
     var onUpdate: @MainActor () -> Void = {}
 

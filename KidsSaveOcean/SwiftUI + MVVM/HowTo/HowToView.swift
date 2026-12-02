@@ -78,7 +78,7 @@ enum HowToPage: Hashable {
 struct HowToView: View {
 
     let page: HowToPage
-    /// Set by the UIKit host, which owns the navigation.
+    /// Set by the route, which owns the navigation.
     var onAction: @MainActor (HowToPage.Action) -> Void = { _ in }
 
     @State private var viewportHeight: CGFloat = 0
@@ -132,7 +132,10 @@ struct HowToView: View {
             }
         }
         .scrollBounceBehavior(.basedOnSize)
-        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewportHeight = $0 }
+        // The whole screen's height (tab bar included), like the storyboard.
+        .onGeometryChange(for: CGFloat.self) {
+            $0.size.height + $0.safeAreaInsets.top + $0.safeAreaInsets.bottom
+        } action: { viewportHeight = $0 }
         // The cover runs up under the status bar and the transparent
         // navigation bar with its back button, like the UIKit screens.
         .ignoresSafeArea(edges: .top)

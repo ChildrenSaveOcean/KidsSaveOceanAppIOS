@@ -74,8 +74,7 @@ enum HomeItem: Int, CaseIterable, Identifiable {
 }
 
 /// The Home tab: a column of picture cards that lead to the app's sections.
-/// Navigation stays with the UIKit host until the app has a SwiftUI router
-/// (phase 7), so taps go out through `onSelect`.
+/// Taps go out through `onSelect`; the Home tab root routes them.
 struct HomeView: View {
 
     let badges: NotificationBadges

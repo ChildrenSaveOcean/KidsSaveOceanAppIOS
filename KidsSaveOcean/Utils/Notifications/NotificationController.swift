@@ -82,12 +82,13 @@ class NotificationController: NSObject {
         return notification
     }
     
+    /// The app's router once the tabs are on screen; deep links and badge
+    /// refreshes go through it.
+    @MainActor weak var router: Router?
+
     @MainActor
     func refreshReferencedView() {
-
-        guard let tabBarController = rootTabBarController else { return }
-
-        tabBarController.updateNotificationStatusOfSelectedViewController()
+        router?.refreshSelectedTab()
     }
     
     func processDeliveredNotifications() {
@@ -107,29 +108,13 @@ class NotificationController: NSObject {
     @MainActor
     func openTargetViewController(for notificationItem: NotificationItem) {
     
-        guard let tabBarController = rootTabBarController
-            else {
-
-            // We can reach this point earlier then the tabVC is loaded. Let's save that the user tapped on the notificaiton card when it appeared.
+        guard let router else {
+            // The tabs aren't on screen yet (launch, onboarding): save the
+            // tapped notification; the tabs open it when they appear.
             UserDefaultsHelper.forceShowingNotificationItem = notificationItem
             return
         }
-        
-        switch notificationItem.target {
-        case .policyChange:
-            guard let link = notificationItem.link else { break }
-            tabBarController.showLink(link, clear: notificationItem.target)
-        case .actionAlert:
-            tabBarController.switchToActionAlertScreen()
-        case .newsAndMedia:
-            tabBarController.switchToNewsAndMediaScreen()
-        case .newHighScore:
-            tabBarController.switchToHighScoreScreen()
-        case .signatureCampaign:
-            break // placeholder for the future actions
-        default:
-            break
-        }
+        router.open(notificationItem)
     }
     
     func clearNotificationsWithTargets(_ targets: [NotificationTarget]) {
@@ -147,13 +132,6 @@ class NotificationController: NSObject {
     }
     
     // MARK: Private methods
-
-    /// The tab bar of the key window, if it is the root. Main-actor isolated;
-    /// the whole type becomes `@MainActor` in phase 8.
-    @MainActor
-    private var rootTabBarController: KSOTabViewController? {
-        Configuration.keyWindow?.rootViewController as? KSOTabViewController
-    }
 
     private func clearNotifications(_ notification: NotificationItem) {
 

@@ -12,7 +12,7 @@ import SwiftUI
 /// `UserStore` from the environment and calls their intents directly.
 struct VoteNowView: View {
 
-    /// Called after a vote is cast; the UIKit host pops the screen.
+    /// Called after a vote is cast; the router pops the screen.
     var onVoted: @MainActor () -> Void = {}
 
     @Environment(PolicyStore.self) private var policyStore

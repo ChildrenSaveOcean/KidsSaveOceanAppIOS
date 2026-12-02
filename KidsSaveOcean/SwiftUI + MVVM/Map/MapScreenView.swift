@@ -14,7 +14,7 @@ enum MapSegment: Hashable {
     case top10
 }
 
-/// State the UIKit host shares with `MapScreenView`: the segment a deep link
+/// State the Map tab root shares with `MapScreenView`: the segment a deep link
 /// asked for and the high-score badge.
 @Observable
 @MainActor

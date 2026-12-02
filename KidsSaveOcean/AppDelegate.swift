@@ -10,7 +10,8 @@ import UIKit
 import FirebaseMessaging
 import Firebase
 
-@main
+/// App-wide setup (Firebase, the stores, push). The window is SwiftUI:
+/// `FateChangerApp` attaches this delegate with `@UIApplicationDelegateAdaptor`.
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
@@ -25,7 +26,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             Task { @MainActor in AppEnvironment.current.loadAll() }
         }
         
-        // The window and first screen are set up in `SceneDelegate`.
+        // The window and first screen are set up in `FateChangerApp`.
 
         // MARK: all about notifications here and below:
         Messaging.messaging().delegate = self
@@ -40,7 +41,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return true
     }
     
-    // Becoming active and resigning active are scene events: see `SceneDelegate`.
+    // Becoming active and resigning active are scene events: see `RootView`.
 
     func applicationWillTerminate(_ application: UIApplication) {
         AppEnvironment.current.flushUserSaves()

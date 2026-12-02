@@ -46,7 +46,7 @@ enum NewPolicyItem: CaseIterable, Hashable {
 /// host opens the rows. Replaces `CreateNewEnvironmentPolicyViewController`.
 struct NewPolicyView: View {
 
-    /// Set by the UIKit host, which owns the navigation.
+    /// Set by the tab root, which owns the navigation.
     var onOpen: @MainActor (NewPolicyItem) -> Void = { _ in }
 
     var body: some View {

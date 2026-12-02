@@ -12,7 +12,7 @@ import SwiftUI
 /// and record it. Replaces `LetterTrackerViewController`.
 struct LetterTrackerView: View {
 
-    /// Called after the letter is recorded; the UIKit host opens the Dashboard.
+    /// Called after the letter is recorded; the router opens the Dashboard.
     var onFinished: @MainActor () -> Void = {}
 
     @Environment(CountriesStore.self) private var countriesStore

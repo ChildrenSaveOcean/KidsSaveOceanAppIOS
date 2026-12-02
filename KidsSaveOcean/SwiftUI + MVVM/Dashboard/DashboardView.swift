@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-/// What the Dashboard asks its UIKit host to do.
+/// What the Dashboard asks its tab root to do.
 struct DashboardActions {
     var howTo: @MainActor (DashboardModel.HowTo) -> Void = { _ in }
     var openActionAlert: @MainActor () -> Void = {}
@@ -69,9 +69,14 @@ struct DashboardView: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewportHeight = $0 }
         .overlay(alignment: .bottomTrailing) { helpButton }
         .background {
-            Image("IPHONE X background")
-                .resizable()
-                .scaledToFill()
+            // Fills the whole screen, under the tab bar too.
+            Color.clear
+                .overlay {
+                    Image("IPHONE X background")
+                        .resizable()
+                        .scaledToFill()
+                }
+                .clipped()
                 .ignoresSafeArea()
                 .accessibilityHidden(true)
         }
