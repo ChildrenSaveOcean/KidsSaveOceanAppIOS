@@ -56,4 +56,81 @@ struct CampaignStoreTests {
         let data = try #require(await client.rawValue(at: "CAMPAIGNS/camp_live/signatures_collected"))
         #expect(try JSONDecoder().decode(Int.self, from: data) == 35)
     }
+
+    @Test("first load is loading while its request is in flight")
+    func firstLoadShowsLoading() async {
+
+        let client = GatedFirebaseClient(base: seededClient())
+        let store = CampaignStore(client: client)
+        await client.hold()
+
+        let load = Task { await store.load() }
+        await client.waitForReads(at: "CAMPAIGNS")
+        #expect(store.loadState == .loading)
+
+        await client.release()
+        await load.value
+        #expect(store.loadState == .loaded)
+    }
+
+    @Test("reload keeps the loaded state and data while its request is in flight")
+    func reloadStaysLoaded() async {
+
+        let client = GatedFirebaseClient(base: seededClient())
+        let store = CampaignStore(client: client)
+        await store.load()
+        await client.hold()
+
+        let reload = Task { await store.load() }
+        await client.waitForReads(at: "CAMPAIGNS", count: 2)
+        #expect(store.loadState == .loaded)
+        #expect(store.campaigns.count == 2)
+
+        await client.release()
+        await reload.value
+        #expect(store.loadState == .loaded)
+        #expect(await client.readCount(at: "CAMPAIGNS") == 2)
+    }
+
+    @Test("a failed reload keeps the loaded state and the old data")
+    func failedReloadKeepsData() async {
+
+        let client = GatedFirebaseClient(base: seededClient())
+        let store = CampaignStore(client: client)
+        await store.load()
+        await client.failReads()
+
+        await store.load()
+
+        #expect(store.loadState == .loaded)
+        #expect(store.campaigns.count == 2)
+    }
+
+    @Test("concurrent loads share one request and all callers get its data")
+    func concurrentLoadsShareRequest() async {
+
+        let client = GatedFirebaseClient(base: seededClient())
+        let store = CampaignStore(client: client)
+        await client.hold()
+
+        let first = Task { await store.load(); return store.campaigns.count }
+        await client.waitForReads(at: "CAMPAIGNS")
+        let second = Task { await store.load(); return store.campaigns.count }
+        await Task.yield()   // let `second` reach the shared in-flight load
+
+        #expect(store.campaigns.isEmpty)
+        await client.release()
+        #expect(await first.value == 2)
+        #expect(await second.value == 2)
+        #expect(await client.readCount(at: "CAMPAIGNS") == 1)
+    }
+
+    @Test("LoadState.combined is failed if any failed, loaded only when all loaded")
+    func combinedLoadState() {
+
+        #expect(LoadState.combined(.loaded, .loaded) == .loaded)
+        #expect(LoadState.combined(.loaded, .loading) == .loading)
+        #expect(LoadState.combined(.idle, .loaded) == .loading)
+        #expect(LoadState.combined(.loading, .failed("x")) == .failed("x"))
+    }
 }

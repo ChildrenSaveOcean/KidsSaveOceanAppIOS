@@ -90,15 +90,55 @@ struct CountriesStoreTests {
         #expect(store.countries.count == 3)
     }
 
-    @Test("a second load while one is running waits for its data")
-    func concurrentLoadWaits() async {
+    @Test("a refresh keeps the loaded state and data while its request is in flight")
+    func refreshInFlightStaysLoaded() async {
 
-        let store = CountriesStore(client: seededClient())
-        let first = Task { await store.load() }
-        await Task.yield()   // let the first load start and suspend
+        let client = GatedFirebaseClient(base: seededClient())
+        let store = CountriesStore(client: client)
+        await store.load()
+        await client.hold()
+
+        let refresh = Task { await store.load() }
+        await client.waitForReads(at: "COUNTRIES", count: 2)
+        #expect(store.loadState == .loaded)
+        #expect(store.countries.count == 3)
+
+        await client.release()
+        await refresh.value
+        #expect(store.loadState == .loaded)
+    }
+
+    @Test("a failed refresh keeps the loaded state and the old data")
+    func failedRefreshKeepsData() async {
+
+        let client = GatedFirebaseClient(base: seededClient())
+        let store = CountriesStore(client: client)
+        await store.load()
+        await client.failReads()
 
         await store.load()
+
+        #expect(store.loadState == .loaded)
         #expect(store.countries.count == 3)
-        await first.value
+    }
+
+    @Test("concurrent loads share one request and all callers get its data")
+    func concurrentLoadsShareRequest() async {
+
+        let client = GatedFirebaseClient(base: seededClient())
+        let store = CountriesStore(client: client)
+        await client.hold()
+
+        let first = Task { await store.load(); return store.countries.count }
+        await client.waitForReads(at: "COUNTRIES")
+        #expect(store.loadState == .loading)
+        let second = Task { await store.load(); return store.countries.count }
+        await Task.yield()   // let `second` reach the shared in-flight load
+
+        await client.release()
+        #expect(await first.value == 3)
+        #expect(await second.value == 3)
+        #expect(await client.readCount(at: "COUNTRIES") == 1)
+        #expect(await client.readCount(at: "ACTIONS") == 1)
     }
 }

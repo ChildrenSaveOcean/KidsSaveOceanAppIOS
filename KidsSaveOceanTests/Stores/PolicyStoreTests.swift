@@ -63,4 +63,57 @@ struct PolicyStoreTests {
         let data = try #require(await client.rawValue(at: "HIJACK_POLICIES/hijack_policy_02/votes"))
         #expect(try JSONDecoder().decode(Int.self, from: data) == 5)
     }
+
+    @Test("reload keeps the loaded state and data while its request is in flight")
+    func reloadStaysLoaded() async {
+
+        let client = GatedFirebaseClient(base: seededClient())
+        let store = PolicyStore(client: client)
+        await store.load()
+        await client.hold()
+
+        let reload = Task { await store.load() }
+        await client.waitForReads(at: "HIJACK_POLICIES", count: 2)
+        #expect(store.loadState == .loaded)
+        #expect(store.policies.count == 2)
+
+        await client.release()
+        await reload.value
+        #expect(store.loadState == .loaded)
+    }
+
+    @Test("a failed reload keeps the loaded state and the old data")
+    func failedReloadKeepsData() async {
+
+        let client = GatedFirebaseClient(base: seededClient())
+        let store = PolicyStore(client: client)
+        await store.load()
+        await client.failReads()
+
+        await store.load()
+
+        #expect(store.loadState == .loaded)
+        #expect(store.policies.count == 2)
+        #expect(store.locations.count == 2)
+    }
+
+    @Test("concurrent loads share one request and all callers get its data")
+    func concurrentLoadsShareRequest() async {
+
+        let client = GatedFirebaseClient(base: seededClient())
+        let store = PolicyStore(client: client)
+        await client.hold()
+
+        let first = Task { await store.load(); return store.policies.count }
+        await client.waitForReads(at: "HIJACK_POLICIES")
+        #expect(store.loadState == .loading)
+        let second = Task { await store.load(); return store.policies.count }
+        await Task.yield()   // let `second` reach the shared in-flight load
+
+        await client.release()
+        #expect(await first.value == 2)
+        #expect(await second.value == 2)
+        #expect(await client.readCount(at: "HIJACK_POLICIES") == 1)
+        #expect(await client.readCount(at: "HIJACK_POLICY_LOCATIONS") == 1)
+    }
 }

@@ -49,7 +49,7 @@ class TrackTheHijackLiveCampaignViewController: UIViewController, Instantiatable
     }
     
     @IBAction func updateAction(_ sender: Any) {
-        let signUpViewController = SignUpUpdateViewController.instantiate()
+        let signUpViewController = SignUpUpdateView.makeHostingController()
         self.navigationController?.pushViewController(signUpViewController, animated: true)
     }
     

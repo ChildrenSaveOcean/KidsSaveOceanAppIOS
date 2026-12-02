@@ -17,3 +17,15 @@ enum LoadState: Equatable, Sendable {
 
     var isLoaded: Bool { self == .loaded }
 }
+
+extension LoadState {
+
+    /// One state for a screen that needs several stores: failed if any
+    /// failed, loaded only when all are loaded, otherwise loading.
+    static func combined(_ states: LoadState...) -> LoadState {
+        if let failed = states.first(where: { if case .failed = $0 { true } else { false } }) {
+            return failed
+        }
+        return states.allSatisfy(\.isLoaded) ? .loaded : .loading
+    }
+}

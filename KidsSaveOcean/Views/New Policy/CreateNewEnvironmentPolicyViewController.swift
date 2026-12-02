@@ -113,7 +113,7 @@ extension CreateNewEnvironmentPolicyViewController: UITableViewDelegate, UITable
             taskViewController = voteNow
 
         case 3:
-            taskViewController = SignUpUpdateViewController.instantiate()
+            taskViewController = SignUpUpdateView.makeHostingController()
 
         case 4:
             taskViewController = MultiplympactViewController.instantiate()

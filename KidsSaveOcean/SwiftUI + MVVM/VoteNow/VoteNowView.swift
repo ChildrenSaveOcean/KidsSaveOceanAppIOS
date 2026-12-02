@@ -38,13 +38,7 @@ struct VoteNowView: View {
         // button stays pinned below the content.
         ScrollView {
             VStack(spacing: 0) {
-                Image("votebg")
-                    .resizable()
-                    .scaledToFill()
-                    .frame(height: 150)
-                    .frame(maxWidth: .infinity)
-                    .clipped()
-                    .accessibilityHidden(true)
+                HeaderImage(name: "votebg", height: 150)
 
                 content
                     .readableWidth()

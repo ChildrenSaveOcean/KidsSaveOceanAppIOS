@@ -20,23 +20,38 @@ final class CampaignStore {
     private(set) var lastWriteError: String?
 
     @ObservationIgnored private let repository: CampaignRepository
+    @ObservationIgnored private var inFlightLoad: Task<Void, Never>?
     @ObservationIgnored private let logger = Logger(subsystem: "KidsSaveOcean", category: "CampaignStore")
 
     init(client: FirebaseClientProtocol) {
         self.repository = CampaignRepository(client: client)
     }
 
+    /// Fetches campaigns. A reload keeps the loaded state (and the old data
+    /// if it fails), so screens don't flash a loading overlay; concurrent
+    /// callers wait for the load already running.
     func load() async {
 
-        guard loadState != .loading else { return }
-        loadState = .loading
+        if let inFlightLoad {
+            await inFlightLoad.value
+            return
+        }
+        let task = Task { await fetch() }
+        inFlightLoad = task
+        await task.value
+        inFlightLoad = nil
+    }
+
+    private func fetch() async {
+
+        if !loadState.isLoaded { loadState = .loading }
 
         do {
             campaigns = try await repository.fetchCampaigns()
             loadState = .loaded
         } catch {
             logger.error("Loading campaigns failed: \(String(describing: error), privacy: .public)")
-            loadState = .failed(String(describing: error))
+            if !loadState.isLoaded { loadState = .failed(String(describing: error)) }
         }
     }
 
