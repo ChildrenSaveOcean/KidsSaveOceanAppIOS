@@ -22,6 +22,9 @@ final class WebController {
 
     @ObservationIgnored private weak var webView: WKWebView?
     @ObservationIgnored private var progressObservation: NSKeyValueObservation?
+    /// The last request that failed (e.g. while offline), to retry later.
+    @ObservationIgnored private var failedURL: URL?
+    @ObservationIgnored private var requestedURL: URL?
 
     func attach(_ webView: WKWebView) {
 
@@ -30,6 +33,31 @@ final class WebController {
             let progress = change.newValue ?? 0
             Task { @MainActor [weak self] in self?.estimatedProgress = progress }
         }
+        syncNavigationState()
+    }
+
+    func load(_ urlString: String) {
+
+        guard let url = URL(string: urlString) else { return }
+        requestedURL = url
+        failedURL = nil
+        webView?.load(URLRequest(url: url))
+    }
+
+    /// Loads the failed page again; does nothing if nothing failed.
+    func retryFailedLoad() {
+
+        guard let url = failedURL ?? (webView?.url == nil ? requestedURL : nil) else { return }
+        failedURL = nil
+        webView?.load(URLRequest(url: url))
+    }
+
+    func navigationFailed(_ error: Error) {
+        failedURL = (error as NSError).userInfo[NSURLErrorFailingURLErrorKey] as? URL ?? webView?.url ?? requestedURL
+    }
+
+    func navigationFinished() {
+        failedURL = nil
         syncNavigationState()
     }
 

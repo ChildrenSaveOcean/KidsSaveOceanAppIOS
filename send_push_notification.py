@@ -24,6 +24,7 @@ import argparse
 import json
 import requests
 import re
+import time
 import os
 import google.auth.transport.requests
 from google.oauth2 import service_account
@@ -97,7 +98,9 @@ message = {
         },
         "apns": {
             "headers": {
-                "apns-priority": "5"
+                "apns-priority": "5",
+                # APNs drops the notification after this UNIX time.
+                "apns-expiration": str(int(time.time()) + time_to_live) if time_to_live > 0 else None
             },
             "payload": {
                 "aps": {
@@ -115,6 +118,10 @@ if recipient.startswith("/topics/"):
     message["message"]["topic"] = recipient.split("/topics/")[-1]
 else:
     message["message"]["token"] = recipient
+
+# The app expires in-app notifications using this duration (seconds).
+if time_to_live > 0:
+    message["message"]["data"]["time_to_live"] = str(time_to_live)
 
 # Add optional link
 if args.link:

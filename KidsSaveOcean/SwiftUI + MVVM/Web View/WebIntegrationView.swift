@@ -11,6 +11,8 @@ import SwiftUI
 struct WebIntegrationView: View {
 
     let urlString: String
+    /// Runs each time the view appears (e.g. to clear tab notifications).
+    var onAppear: () -> Void = {}
 
     @Environment(NetworkReachability.self) private var reachability
     @State private var controller = WebController()
@@ -48,5 +50,9 @@ struct WebIntegrationView: View {
                 .disabled(!controller.canGoForward)
             }
         }
+        .onChange(of: reachability.isConnected) { _, isConnected in
+            if isConnected { controller.retryFailedLoad() }
+        }
+        .onAppear(perform: onAppear)
     }
 }

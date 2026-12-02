@@ -89,4 +89,16 @@ struct CountriesStoreTests {
         #expect(store.loadState == .loaded)
         #expect(store.countries.count == 3)
     }
+
+    @Test("a second load while one is running waits for its data")
+    func concurrentLoadWaits() async {
+
+        let store = CountriesStore(client: seededClient())
+        let first = Task { await store.load() }
+        await Task.yield()   // let the first load start and suspend
+
+        await store.load()
+        #expect(store.countries.count == 3)
+        await first.value
+    }
 }

@@ -25,7 +25,7 @@ struct WebViewWrapper: UIViewRepresentable {
         webView.allowsBackForwardNavigationGestures = true
 
         controller.attach(webView)
-        load(urlString, in: webView)
+        controller.load(urlString)
         context.coordinator.loadedURLString = urlString
 
         return webView
@@ -36,17 +36,11 @@ struct WebViewWrapper: UIViewRepresentable {
         // A deep link (e.g. student resources) swaps the URL of a live tab.
         guard context.coordinator.loadedURLString != urlString else { return }
         context.coordinator.loadedURLString = urlString
-        load(urlString, in: webView)
+        controller.load(urlString)
     }
 
     func makeCoordinator() -> Coordinator {
         Coordinator(controller: controller)
-    }
-
-    private func load(_ urlString: String, in webView: WKWebView) {
-        if let url = URL(string: urlString) {
-            webView.load(URLRequest(url: url))
-        }
     }
 
     @MainActor
@@ -60,7 +54,24 @@ struct WebViewWrapper: UIViewRepresentable {
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-            controller.syncNavigationState()
+            controller.navigationFinished()
+        }
+
+        func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: any Error) {
+            controller.navigationFailed(error)
+        }
+
+        func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: any Error) {
+            controller.navigationFailed(error)
+        }
+
+        /// Links with `target="_blank"` open in this web view, like the UIKit version.
+        func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                     for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+            if navigationAction.targetFrame == nil {
+                webView.load(navigationAction.request)
+            }
+            return nil
         }
 
         func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {

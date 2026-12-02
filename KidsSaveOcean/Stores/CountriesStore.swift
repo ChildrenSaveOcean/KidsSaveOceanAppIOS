@@ -23,7 +23,7 @@ final class CountriesStore {
     private(set) var lastWriteError: String?
 
     @ObservationIgnored private let repository: CountriesRepository
-    @ObservationIgnored private var isFetching = false
+    @ObservationIgnored private var inFlightLoad: Task<Void, Never>?
     @ObservationIgnored private let logger = Logger(subsystem: "KidsSaveOcean", category: "CountriesStore")
 
     init(client: FirebaseClientProtocol) {
@@ -35,9 +35,20 @@ final class CountriesStore {
     /// if it fails.
     func load() async {
 
-        guard !isFetching else { return }
-        isFetching = true
-        defer { isFetching = false }
+        // Concurrent callers wait for the load already running instead of
+        // returning before its data arrives.
+        if let inFlightLoad {
+            await inFlightLoad.value
+            return
+        }
+        let task = Task { await fetch() }
+        inFlightLoad = task
+        await task.value
+        inFlightLoad = nil
+    }
+
+    private func fetch() async {
+
         if !loadState.isLoaded { loadState = .loading }
 
         do {

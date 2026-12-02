@@ -14,6 +14,8 @@ class NotificationController: NSObject {
     let gcmMessageIDKey = "gcm.message_id"
     let googleNotificationNameIDKey = "google.c.a.c_l"
     let timeToLiveIDKey = "gcm.notification.time_to_live"
+    /// Data key the FCM HTTP v1 script sends (`gcm.*` keys are reserved there).
+    let timeToLiveDataKey = "time_to_live"
     let messageIDKey = "gcm.message_id"
     
     static var shared: NotificationController = {
@@ -55,7 +57,7 @@ class NotificationController: NSObject {
         
         let link = userInfo["link"] as? String ?? ""
         
-        let secondString = userInfo[timeToLiveIDKey] as? String
+        let secondString = (userInfo[timeToLiveDataKey] ?? userInfo[timeToLiveIDKey]) as? String
         let expirationDate = getExpirationDate(from: secondString)
 
         if expirationDate != nil, secondString != nil, let seconds = Double(secondString!) {

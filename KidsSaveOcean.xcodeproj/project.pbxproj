@@ -160,6 +160,7 @@
 		E89B0CAFB768318421F86A8A /* UserRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03310B187198345AB601C481 /* UserRepositoryTests.swift */; };
 		F6240B32CCA79BDC473432C4 /* HijackPolicy+Impact.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7490360F64AD31E6F79AD9AF /* HijackPolicy+Impact.swift */; };
 		F6F1AC1281E199CC2A69761D /* AppEnvironment+Preview.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9101519C940BBD87FA5AAC5 /* AppEnvironment+Preview.swift */; };
+		FD71215BD2D31189885ABBC3 /* UserDefaultsHelperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E2E001483B0057B5615EBD6 /* UserDefaultsHelperTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -279,6 +280,7 @@
 		1B6E55098F3421206A7E0D65 /* VoteNowView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VoteNowView.swift; sourceTree = "<group>"; };
 		1D6FCFF55F380701DC505AFE /* ConfigurationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ConfigurationTests.swift; sourceTree = "<group>"; };
 		1DB4EC75E4E18A4EF52EF7EA /* CampaignStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CampaignStoreTests.swift; sourceTree = "<group>"; };
+		1E2E001483B0057B5615EBD6 /* UserDefaultsHelperTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UserDefaultsHelperTests.swift; sourceTree = "<group>"; };
 		27BD97C702AD319554143F03 /* CampaignStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CampaignStore.swift; sourceTree = "<group>"; };
 		2ACD3ACE40117459CE1F59C3 /* WebController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WebController.swift; sourceTree = "<group>"; };
 		2E9BD31A6C24915143FEAE3F /* ObservationTracking+UIKit.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "ObservationTracking+UIKit.swift"; sourceTree = "<group>"; };
@@ -791,6 +793,7 @@
 			children = (
 				EF3420BE2E7C7F12592F5375 /* NotificationTargetTests.swift */,
 				1D6FCFF55F380701DC505AFE /* ConfigurationTests.swift */,
+				1E2E001483B0057B5615EBD6 /* UserDefaultsHelperTests.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -1269,6 +1272,7 @@
 				1E7FB57F5EE329255A755F60 /* CountriesStoreTests.swift in Sources */,
 				907ED4B080D872B08ABAF993 /* PolicyStoreTests.swift in Sources */,
 				8BC03EC802071A80FFF928F7 /* HijackPolicyImpactTests.swift in Sources */,
+				FD71215BD2D31189885ABBC3 /* UserDefaultsHelperTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

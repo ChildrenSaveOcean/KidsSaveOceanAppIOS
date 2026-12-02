@@ -88,14 +88,17 @@ class UserDefaultsHelper {
          UserDefaults.standard.set(value, forKey: letterNumberKey)
     }
 
+    /// A notification the user tapped before the tab bar existed. Reading it
+    /// clears it. Stored as JSON `Data`: `UserDefaults` can't hold the object.
     class var forceShowingNotificationItem: NotificationItem? {
         get {
-            let notificationItem = UserDefaults.standard.value(forKey: forceShowingNotificationKey) as? NotificationItem
-            UserDefaults.standard.set(nil, forKey: forceShowingNotificationKey)
-            return notificationItem
+            let data = UserDefaults.standard.data(forKey: forceShowingNotificationKey)
+            UserDefaults.standard.removeObject(forKey: forceShowingNotificationKey)
+            return data.flatMap { try? JSONDecoder().decode(NotificationItem.self, from: $0) }
         }
         set {
-            UserDefaults.standard.set(newValue, forKey: forceShowingNotificationKey)
+            let data = newValue.flatMap { try? JSONEncoder().encode($0) }
+            UserDefaults.standard.set(data, forKey: forceShowingNotificationKey)
         }
     }
 }
