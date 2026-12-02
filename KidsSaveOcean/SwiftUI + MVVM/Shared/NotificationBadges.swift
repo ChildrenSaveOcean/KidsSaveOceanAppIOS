@@ -60,7 +60,7 @@ final class NotificationBadges {
 struct NotificationBadgeDot: View {
 
     var body: some View {
-        Text("1")
+        Text(verbatim: "1")
             .font(.system(size: 13, weight: .regular))
             .foregroundStyle(.white)
             .frame(width: 20, height: 20)

@@ -1,6 +1,96 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Add" : {
+
+    },
+    "Always keep your planned and collected signatures updated below" : {
+
+    },
+    "Are you certain you've stamped and mailed it?" : {
+
+    },
+    "Are you sure this is your location?" : {
+
+    },
+    "Are you sure you want to choose this location?" : {
+
+    },
+    "Are you sure you want to vote for this policy?" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Choose location" : {
+
+    },
+    "Click Submit only after you’ve mailed it." : {
+
+    },
+    "Congratulations! You're one of us now. A Fatechanger." : {
+
+    },
+    "Couldn't load. Check your connection and try again." : {
+
+    },
+    "Country" : {
+
+    },
+    "Enter a Letter in the Tracker" : {
+
+    },
+    "Enter your letter" : {
+
+    },
+    "Explore proposals FateChanger youth are considering for citizen ballot initiatives" : {
+
+    },
+    "Fatechangers click here" : {
+
+    },
+    "Got it" : {
+
+    },
+    "Learn more" : {
+
+    },
+    "Live campaign" : {
+
+    },
+    "Location" : {
+
+    },
+    "New" : {
+
+    },
+    "NO" : {
+
+    },
+    "No, not yet" : {
+
+    },
+    "none yet - still voting" : {
+
+    },
+    "OK" : {
+
+    },
+    "Policy" : {
+
+    },
+    "Policy chosen: " : {
+
+    },
+    "Select the country you wrote to:" : {
+
+    },
+    "Select Your Country" : {
+
+    },
+    "Share" : {
+
+    },
     "shareAppDescription" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11,6 +101,57 @@
           }
         }
       }
+    },
+    "Sign Up & always Update" : {
+
+    },
+    "Stamp, mail it off, and then enter it in the Fatechanger Map’s Tracker." : {
+
+    },
+    "Submit" : {
+
+    },
+    "Summary of Policy" : {
+
+    },
+    "To tell my government how I feel" : {
+
+    },
+    "Try Again" : {
+
+    },
+    "Update" : {
+
+    },
+    "VOTE" : {
+
+    },
+    "Which environmental policy do you feel youth should try to get passed?" : {
+
+    },
+    "Who do I write a letter to?" : {
+
+    },
+    "Write a letter to:" : {
+
+    },
+    "Written a letter, stamped, and mailed it off? You’re awesome. You’ve got fire in your belly and stood up to change fate." : {
+
+    },
+    "YES" : {
+
+    },
+    "Yes, I've already mailed it!" : {
+
+    },
+    "Your Letter Has Been Recorded" : {
+
+    },
+    "Your location is currently not live, but you can already fill out your planned signatures below." : {
+
+    },
+    "Your Policy Control Center" : {
+
     }
   },
   "version" : "1.0"

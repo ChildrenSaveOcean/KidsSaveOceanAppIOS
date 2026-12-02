@@ -352,7 +352,7 @@ private struct SignatureTextField: View {
     @Environment(\.isEnabled) private var isEnabled
 
     var body: some View {
-        TextField(title, text: $text, prompt: Text(""))
+        TextField(title, text: $text, prompt: Text(verbatim: ""))
             .keyboardType(.numberPad)
             .font(.custom("SFProText-Regular", size: 14, relativeTo: .body))
             .foregroundStyle(.black)
