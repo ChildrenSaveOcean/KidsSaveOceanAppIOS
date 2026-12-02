@@ -19,15 +19,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         FirebaseApp.configure()
         AppEnvironment.current = AppEnvironment(client: FirebaseClient())
 
-        LocationService.shared.autorizeLocation(completionHandler: nil)
+        AppEnvironment.current.locationStore.requestAuthorization()
         
         KSOAuthorization.anonymousAuthorization {
             // Loads start after sign-in so the stores never race it with a
             // second anonymous sign-in.
             Task { @MainActor in AppEnvironment.current.loadAll() }
-            CountriesService.shared.setup()
-            HijackPLocationViewModel.fetchPolicyLocations()
-            HijackPoliciesViewModel.fetchPolicies()
         }
         
         // MARK: - Check if user already opened the tutorial screen

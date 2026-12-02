@@ -21,14 +21,15 @@ final class CountryContactsViewController: UIViewController, Instantiatable {
 
     private var selectedCountry: CountryContact?
 
-    private lazy var viewModel = CountryContactsViewModel(databaseReferenece: Database.database().reference())
+    private lazy var viewModel = CountryContactsViewModel()
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
         viewModel.fetchCountries()
         setupViewElements()
-        selectedCountry = CountriesService.shared.getUserCountry()
+        let environment = AppEnvironment.current!
+        selectedCountry = environment.countriesStore.userCountry(near: environment.locationStore.currentLocation)
     }
 
     override func viewDidAppear(_ animated: Bool) {

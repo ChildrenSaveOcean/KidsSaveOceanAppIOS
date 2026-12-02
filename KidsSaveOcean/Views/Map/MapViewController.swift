@@ -33,16 +33,15 @@ class MapViewController: UIViewController, UITableViewDelegate, UITableViewDataS
         }
     }
 
+    private var isObservingCountries = false
+
     var _countriesData: [CountryContact]?
     var countriesData: [CountryContact] {
         get {
             if _countriesData != nil {
                 return _countriesData!
             } else {
-                _countriesData = CountriesService.shared
-                    .countriesContacts
-                    .filter({$0.lettersWritten > 0})
-                    .sorted { $0.lettersWritten > $1.lettersWritten }
+                _countriesData = AppEnvironment.current.countriesStore.leaderboard
 
                 return _countriesData!
             }
@@ -62,7 +61,7 @@ class MapViewController: UIViewController, UITableViewDelegate, UITableViewDataS
         segmentControl.layer.borderWidth = 1.0
         segmentControl.layer.borderColor = UIColor.kidsSaveOceanBlue.cgColor
         
-        NotificationCenter.default.addObserver(self, selector: #selector(reloadScores), name: .countriesHasBeenLoaded, object: nil)
+        trackObservation(self) { $0.countriesDidChange() }
 
         map.delegate = self
         map.register(KSOCustomMapPin.self,
@@ -111,7 +110,7 @@ class MapViewController: UIViewController, UITableViewDelegate, UITableViewDataS
      }
     
     func reloadMap() {
-        if CountriesService.shared.contryContactsHasBeenLoaded {
+        if AppEnvironment.current.countriesStore.loadState.isLoaded {
             activityIndicator.isHidden = true
             activityIndicator.stopAnimating()
         } else {
@@ -155,6 +154,18 @@ class MapViewController: UIViewController, UITableViewDelegate, UITableViewDataS
 
         let region = MKCoordinateRegion(center: coordinates, span: map.region.span)
         map.setRegion(region, animated: true)
+    }
+
+    /// Runs under observation tracking; skips the first (initial) pass
+    /// because `viewWillAppear` draws the map anyway.
+    private func countriesDidChange() {
+        let store = AppEnvironment.current.countriesStore
+        _ = (store.countries, store.loadState)
+        guard isObservingCountries else {
+            isObservingCountries = true
+            return
+        }
+        reloadScores()
     }
 
     @objc private func reloadScores() {

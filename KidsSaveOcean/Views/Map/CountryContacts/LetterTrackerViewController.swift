@@ -13,7 +13,8 @@ final class LetterTrackerViewController: UIViewController {
     @IBOutlet weak var submitButton: UIButton!
     @IBOutlet weak var pickerView: UIPickerView!
 
-    private lazy var countriesData = CountriesService.shared.countriesContacts.sorted(by: {$0.name < $1.name})
+    private var countriesStore: CountriesStore { AppEnvironment.current.countriesStore }
+    private lazy var countriesData = countriesStore.countries.sorted(by: {$0.name < $1.name})
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -24,7 +25,7 @@ final class LetterTrackerViewController: UIViewController {
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
 
-        if let nearestCountry = CountriesService.shared.getUserCountry(),
+        if let nearestCountry = countriesStore.userCountry(near: AppEnvironment.current.locationStore.currentLocation),
             let indextOfCountry = countriesData.firstIndex(where: { (country) -> Bool in
                 country.name == nearestCountry.name
             }) {
@@ -81,7 +82,7 @@ final class LetterTrackerViewController: UIViewController {
 
         let selectedCountryNum = pickerView.selectedRow(inComponent: 0)
         let selectedCountry = countriesData[selectedCountryNum]
-        CountriesService.shared.increaseLettersWrittenForCountry(selectedCountry)
+        Task { await countriesStore.recordLetter(forCountry: selectedCountry.code) }
         
         let viewAlert = UIAlertController(title: "Your Letter Has Been Recorded", message: "Congratulations! You're one of us now. A Fatechanger.", preferredStyle: .alert)
         let action = UIAlertAction(title: "Fatechangers click here", style: .default, handler: { _ in

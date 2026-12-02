@@ -19,16 +19,24 @@ final class AppEnvironment {
     let client: FirebaseClientProtocol
     let userStore: UserStore
     let campaignStore: CampaignStore
+    let countriesStore: CountriesStore
+    let policyStore: PolicyStore
+    let locationStore: LocationStore
 
-    init(client: FirebaseClientProtocol) {
+    init(client: FirebaseClientProtocol, locationStore: LocationStore = LocationStore()) {
         self.client = client
         self.userStore = UserStore(client: client)
         self.campaignStore = CampaignStore(client: client)
+        self.countriesStore = CountriesStore(client: client)
+        self.policyStore = PolicyStore(client: client)
+        self.locationStore = locationStore
     }
 
     /// Kicks off the initial one-shot loads.
     func loadAll() {
         Task { await userStore.load() }
         Task { await campaignStore.load() }
+        Task { await countriesStore.load() }
+        Task { await policyStore.load() }
     }
 }

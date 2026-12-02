@@ -7,18 +7,13 @@
 //
 
 import UIKit
-import FirebaseDatabase
 import MapKit
 
+@MainActor
 final class CountryContactsViewModel: NSObject {
 
-    private let databaseReferenece: DatabaseReference
     private(set) var countriesContacts = [CountryContact]()
     var allCountries: [CountryContact]?
-
-    init(databaseReferenece: DatabaseReference) {
-        self.databaseReferenece = databaseReferenece
-    }
 
     func fetchCountries() {
         if let allCountries = allCountries, allCountries.count > 0 {
@@ -37,19 +32,22 @@ final class CountryContactsViewModel: NSObject {
         })
     }
 
-    func fetchContacts(from service: CountriesService = CountriesService.shared, _ completion: (() -> Void)?) {
+    func fetchContacts(from store: CountriesStore? = nil, _ completion: (() -> Void)?) {
 
-        if service.countriesContacts.count > 0 {
-            countriesContacts = service.countriesContacts
+        let store = store ?? AppEnvironment.current.countriesStore
+
+        if !store.countries.isEmpty {
+            countriesContacts = store.countries
             completion?()
 
             return
         }
 
-        service.fetchContacts(databaseReferenece: databaseReferenece, { [weak self] in
-            self?.countriesContacts = service.countriesContacts
+        Task {
+            await store.load()
+            countriesContacts = store.countries
             completion?()
-        })
+        }
     }
 
     func contact(of countryCode: String) -> CountryContact? {

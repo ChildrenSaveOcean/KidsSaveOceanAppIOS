@@ -43,7 +43,7 @@ class SignUpUpdateViewController: UIViewController, Instantiatable {
     private var userStore: UserStore { AppEnvironment.current.userStore }
     private var campaignStore: CampaignStore { AppEnvironment.current.campaignStore }
     private var campaigns: [Campaign] { campaignStore.campaigns }
-    private lazy var campaignLocations = HijackPLocationViewModel.shared.hijackPLocations.sorted { $0.location < $1.location }
+    private var campaignLocations: [HijackLocation] { AppEnvironment.current.policyStore.sortedLocations }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -63,7 +63,7 @@ class SignUpUpdateViewController: UIViewController, Instantiatable {
         }
         
         let policy = "none yet - still voting"
-        policyLabel.attributedText = HijackPoliciesViewModel.shared.getPolicyAttrString(for: policy)
+        policyLabel.attributedText = .policyChosen(policy)
         
         unliveLocationMessageLabel.isHidden = true
         liveCampaingStateLabel.text = ""

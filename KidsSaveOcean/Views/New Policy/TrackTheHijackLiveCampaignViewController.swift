@@ -27,11 +27,12 @@ class TrackTheHijackLiveCampaignViewController: UIViewController, Instantiatable
               let campaign = campaignStore.campaign(id: userCampaign.id), campaign.live
             else { return }
 
-        if let policy = HijackPoliciesViewModel.shared.hijackPolicies.filter({$0.id == campaign.hijackPolicy}).first {
-            policyChosenLabel.attributedText = HijackPoliciesViewModel.shared.getPolicyAttrString(for: policy.description)
+        let policyStore = AppEnvironment.current.policyStore
+        if let policy = policyStore.policy(id: campaign.hijackPolicy) {
+            policyChosenLabel.attributedText = .policyChosen(policy.description)
         }
 
-        let location = HijackPLocationViewModel.shared.hijackPLocations.filter { $0.id == campaign.locationId }.first?.location ?? ""
+        let location = policyStore.location(id: campaign.locationId)?.location ?? ""
         campaignLocation.text = "Campaign location: " + location
         
         signatureRequiredLabel.text = "Signatures required: " + String( campaign.signaturesRequired)

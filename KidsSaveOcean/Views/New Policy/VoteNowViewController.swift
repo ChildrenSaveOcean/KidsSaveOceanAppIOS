@@ -25,6 +25,9 @@ class VoteNowViewController: UIViewController, Instantiatable {
     var pickerData = [HijackPolicy]()
     
     var selectedPolicy: HijackPolicy?
+
+    private var policyStore: PolicyStore { AppEnvironment.current.policyStore }
+    private var appliedLoadState: LoadState?
     
     private var policyImpactDifficulties = [
         "hijack_policy_01": [7.2, 5.5, 1.3],
@@ -45,8 +48,7 @@ class VoteNowViewController: UIViewController, Instantiatable {
                 self.pickerViewHeightConstraint.constant *= 2.1
         }
         
-        NotificationCenter.default.addObserver(self, selector: #selector(self.setPolicyLoadingState), name: .policiesHaveBeenLoaded, object: nil)
-        setPolicyLoadingState()
+        trackObservation(self) { $0.setPolicyLoadingState() }
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -66,10 +68,9 @@ class VoteNowViewController: UIViewController, Instantiatable {
         let ok = UIAlertAction(title: "OK", style: .default, handler: { (_) in
             if let selectedPolicy = self.selectedPolicy {
                 AppEnvironment.current.userStore.selectHijackPolicy(id: selectedPolicy.id)
-                HijackPoliciesViewModel.shared.updateVotes(policy: selectedPolicy, value: selectedPolicy.votes + 1)
+                Task { await self.policyStore.vote(forPolicy: selectedPolicy.id) }
                 
             }
-            // self.pickerData = HijackPoliciesViewModel.shared().hidjackPolicies
             self.dismiss(animated: false, completion: nil)
             self.navigationController?.popViewController(animated: true)
         })
@@ -112,9 +113,15 @@ class VoteNowViewController: UIViewController, Instantiatable {
         impactToDifficultyNumberLabel.text = String(policyNumbers[2])
     }
     
-    @objc private func setPolicyLoadingState() {
+    /// Runs under observation tracking: re-applied when the load state changes
+    /// (later vote updates re-run it too, but are skipped here).
+    private func setPolicyLoadingState() {
 
-        if !HijackPoliciesViewModel.shared.policiesHaveBeenLoaded {
+        let loadState = policyStore.loadState
+        guard loadState != appliedLoadState else { return }
+        appliedLoadState = loadState
+
+        if !loadState.isLoaded {
             blur.frame = view.bounds
             blur.autoresizingMask = [.flexibleWidth, .flexibleHeight]
             blur.alpha = 0.7
@@ -122,7 +129,7 @@ class VoteNowViewController: UIViewController, Instantiatable {
             activityIndicator.startAnimating()
             
         } else {
-            pickerData = HijackPoliciesViewModel.shared.hijackPolicies.sorted {$0.id < $1.id}
+            pickerData = policyStore.sortedPolicies
             
             blur.frame = .zero
             blur.alpha = 0.0

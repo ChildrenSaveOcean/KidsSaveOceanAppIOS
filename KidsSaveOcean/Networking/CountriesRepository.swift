@@ -29,7 +29,7 @@ struct CountriesRepository: Sendable {
     }
 
     /// Countries with their matching action merged in — the pairing that
-    /// `CountriesService.setup()` did across two callbacks, now one call.
+    /// old `CountriesService.setup()` did across two callbacks, now one call.
     func fetchCountriesWithActions() async throws -> [CountryContact] {
 
         async let countriesTask = fetchCountries()

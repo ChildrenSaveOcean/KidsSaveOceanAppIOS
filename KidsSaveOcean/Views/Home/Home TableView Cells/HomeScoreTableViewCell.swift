@@ -37,7 +37,7 @@ class HomeScoreTableViewCell: UITableViewCell, HomeTableViewCellProtocol, Notifi
   }
     
     func configure(with viewModel: AnyObject?) {
-        let scores = CountriesService.shared.countriesContacts.filter({$0.lettersWritten > 0}).sorted { $0.lettersWritten > $1.lettersWritten}
+        let scores = AppEnvironment.current.countriesStore.leaderboard
         
         if scores.count > 0 {
             country1NumLabel.text = "1"

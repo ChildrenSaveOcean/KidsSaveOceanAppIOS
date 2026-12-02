@@ -13,6 +13,7 @@ final class HomeTableViewController: UITableViewController {
 
   private let homeCellIdenteficator = "homeViewCellIdentificator"
   private let scoreCellIdenteficator = "scoreViewCellIdentificator"
+  private var isObservingScores = false
 
   override func viewDidLoad() {
     super.viewDidLoad()
@@ -32,7 +33,7 @@ final class HomeTableViewController: UITableViewController {
     self.tableView.register(UINib(nibName: "HomeTableViewCell", bundle: nil), forCellReuseIdentifier: homeCellIdenteficator)
     self.tableView.register(UINib(nibName: "HomeScoreTableViewCell", bundle: nil), forCellReuseIdentifier: scoreCellIdenteficator)
 
-    NotificationCenter.default.addObserver(self, selector: #selector(reloadScores), name: .countriesHasBeenLoaded, object: nil)
+    trackObservation(self) { $0.countriesDidChange() }
   }
 
   override func viewWillDisappear(_ animated: Bool) {
@@ -167,6 +168,16 @@ final class HomeTableViewController: UITableViewController {
     viewH.backgroundColor = .backgroundGray
     return viewH
   }
+
+    /// Runs under observation tracking; skips the first (initial) pass.
+    private func countriesDidChange() {
+        _ = AppEnvironment.current.countriesStore.countries
+        guard isObservingScores else {
+            isObservingScores = true
+            return
+        }
+        reloadScores()
+    }
 
     @objc private func reloadScores() {
         tableView.reloadRows(at: [IndexPath(row: 4, section: 0)], with: UITableView.RowAnimation.none)
