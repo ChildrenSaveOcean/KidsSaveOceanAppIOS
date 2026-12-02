@@ -96,7 +96,7 @@ extension UITabBarController {
     
     func switchToCountryContactsScreen() {
         guard let navigationController = getNavigationController() else {return}
-        navigationController.pushViewController(CountryContactsViewController.instantiate(), animated: true)
+        navigationController.pushViewController(CountryContactsHostingController(), animated: true)
     }
     
     func switchToMapScreen() {

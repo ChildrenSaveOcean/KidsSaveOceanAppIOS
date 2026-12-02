@@ -45,7 +45,7 @@ final class MapHostingController: UIHostingController<AppEnvironmentRoot<MapScre
     }
 
     private func enterLetter() {
-        navigationController?.pushViewController(LetterTrackerViewController.instantiate(), animated: true)
+        navigationController?.pushViewController(LetterTrackerHostingController(), animated: true)
     }
 
     private func open(_ action: Action) {

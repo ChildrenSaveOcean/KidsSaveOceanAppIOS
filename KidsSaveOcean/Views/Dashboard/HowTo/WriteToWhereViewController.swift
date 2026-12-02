@@ -17,7 +17,7 @@ class WriteToWhereViewController: UIViewController, Instantiatable {
     }
 
     @IBAction func writeToWhereAction(_ sender: Any) {
-        navigationController?.pushViewController(CountryContactsViewController.instantiate(), animated: true)
+        navigationController?.pushViewController(CountryContactsHostingController(), animated: true)
     }
 
     @IBAction func writeAboutWhatAction(_ sender: Any) {
