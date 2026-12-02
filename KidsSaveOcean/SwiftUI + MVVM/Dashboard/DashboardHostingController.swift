@@ -89,13 +89,13 @@ final class DashboardHostingController: UIHostingController<AppEnvironmentRoot<D
         case .studentResources:
             tabBarController?.switchToStudentResourcesScreen()
         case .writeToWhere:
-            push(WriteToWhereViewController.instantiate())
+            push(HowToHostingController(page: .writeLetter))
         case .share:
             ShareKidsSaveOcean.share(target: self)
         case .policyToolkit:
             push(CreateNewEnvironmentPolicyViewController.instantiate())
         case .activist:
-            push(ActivistViewContoller.instantiate())
+            push(HowToHostingController(page: .activist))
         }
     }
 

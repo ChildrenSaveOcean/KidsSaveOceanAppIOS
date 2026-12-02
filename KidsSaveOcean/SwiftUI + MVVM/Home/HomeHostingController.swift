@@ -66,7 +66,7 @@ final class HomeHostingController: UIHostingController<AppEnvironmentRoot<HomeVi
         case .news:
             tabBarController?.switchToNewsAndMediaScreen()
         case .letters:
-            push(WriteToWhereViewController.instantiate())
+            push(HowToHostingController(page: .writeLetter))
         case .policy:
             push(CreateNewEnvironmentPolicyViewController.instantiate())
         case .dashboard:
@@ -76,12 +76,6 @@ final class HomeHostingController: UIHostingController<AppEnvironmentRoot<HomeVi
         case .shareLikeABoss:
             tabBarController?.showLink(Configuration.ServerPath.sharelikeaboss.string, clear: nil)
         }
-    }
-
-    /// Opens the policy toolkit on top of Home (used by the Dashboard's
-    /// "Policy" how-to screen).
-    func openPolicyToolkit() {
-        push(CreateNewEnvironmentPolicyViewController.instantiate())
     }
 
     private func push(_ viewController: UIViewController) {
