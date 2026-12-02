@@ -12,10 +12,7 @@ import UIKit
 /// A web page opened from another screen: presented (the Action Alert, an
 /// action's page from the map) or pushed (a notification link, "Write about
 /// what?", the Dashboard help video, the Hijack Policy video). Replaces the
-/// `WebIntegrationViewController` subclasses `AlertActionDashboardViewController`,
-/// `ShowLinkWithClearNotificatinStatusViewController`,
-/// `WriteAboutWhatViewController`, `DashboardHelpVideoViewController` and
-/// `HijackPolicyVideoViewController`.
+/// UIKit `WebIntegrationViewController` and its subclasses.
 final class WebPageHostingController: UIHostingController<AppEnvironmentRoot<WebIntegrationView>> {
 
     enum Style {

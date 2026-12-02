@@ -22,7 +22,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let window = UIWindow(windowScene: windowScene)
         window.rootViewController = UserDefaultsHelper.isOnBoardingHasBeenShown()
             ? KSOTabViewController.instantiate()
-            : KSOStartPageViewController.instantiate()
+            : OnboardingHostingController()
         window.makeKeyAndVisible()
         self.window = window
         // A tapped notification still reaches `NotificationController` through
