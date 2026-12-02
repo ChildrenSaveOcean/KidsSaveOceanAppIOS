@@ -28,17 +28,12 @@ final class UserStore {
 
     @ObservationIgnored private let repository: UserRepository
     @ObservationIgnored private let client: FirebaseClientProtocol
-    @ObservationIgnored private let persistLocally: @MainActor (User) -> Void
     @ObservationIgnored private var pendingSave: Task<Void, Never>?
     @ObservationIgnored private let logger = Logger(subsystem: "KidsSaveOcean", category: "UserStore")
 
-    init(
-        client: FirebaseClientProtocol,
-        persistLocally: @escaping @MainActor (User) -> Void = { UserStore.mirrorToUserDefaults($0) }
-    ) {
+    init(client: FirebaseClientProtocol) {
         self.client = client
         self.repository = UserRepository(client: client)
-        self.persistLocally = persistLocally
     }
 
     // MARK: Loading
@@ -144,7 +139,6 @@ final class UserStore {
     /// finished, so an empty `User()` never overwrites real data.
     private func save() async {
 
-        persistLocally(user)
         guard loadState.isLoaded else { return }
 
         do {
@@ -155,10 +149,5 @@ final class UserStore {
             logger.error("Saving user failed: \(String(describing: error), privacy: .public)")
             lastSaveError = String(describing: error)
         }
-    }
-
-    static func mirrorToUserDefaults(_ user: User) {
-        UserDefaultsHelper.saveCompletionTasksStatus(DashboardTask.allCases.map { user.getTaskStatus($0) })
-        UserDefaultsHelper.saveLetterNumber(user.lettersWritten)
     }
 }

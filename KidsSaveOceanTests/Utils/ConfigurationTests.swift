@@ -17,8 +17,8 @@ struct ConfigurationTests {
 
         #expect(Configuration.ServerPath.studentresources.string
                 == "https://pederhill.wixsite.com/kids-save-ocean/studentresources")
-        #expect(Configuration.ServerPath.change_fate.string
-                == "https://pederhill.wixsite.com/kids-save-ocean/change-fate")
+        #expect(Configuration.ServerPath.fatechanger_resources.string
+                == "https://pederhill.wixsite.com/kids-save-ocean/fatechanger-resources")
         #expect(Configuration.ServerPath.action_alert.string
                 == "https://pederhill.wixsite.com/kids-save-ocean/action-alert")
     }

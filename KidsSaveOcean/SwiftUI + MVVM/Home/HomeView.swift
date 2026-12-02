@@ -66,11 +66,6 @@ enum HomeItem: Int, CaseIterable, Identifiable {
         case .letters, .policy, .shareLikeABoss: []
         }
     }
-
-    /// Every target any Home card badges.
-    static var allBadgeTargets: [NotificationTarget] {
-        allCases.flatMap(\.badgeTargets)
-    }
 }
 
 /// The Home tab: a column of picture cards that lead to the app's sections.
@@ -97,7 +92,7 @@ struct HomeView: View {
         }
         .scrollIndicators(.hidden)
         .scrollBounceBehavior(.basedOnSize)
-        .background(Color(uiColor: .backgroundGray).ignoresSafeArea())
+        .background(Color.backgroundGray.ignoresSafeArea())
         .environment(\.colorScheme, .light)
     }
 }
@@ -124,7 +119,7 @@ private struct HomeCard: View {
                     .font(.title2)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .foregroundStyle(item.hasDarkText ? Color.black : Color(uiColor: .backgroundWhite))
+            .foregroundStyle(item.hasDarkText ? Color.black : Color.white)
             .dynamicTypeSize(...DynamicTypeSize.accessibility3)
             .padding(.top, 18)
             .padding(.leading, 16)

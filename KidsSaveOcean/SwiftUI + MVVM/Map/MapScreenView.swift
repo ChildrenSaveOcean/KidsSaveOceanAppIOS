@@ -227,7 +227,7 @@ private struct TopTenList: View {
 
     /// One random dot colour per place, kept for the life of the list like
     /// the UIKit cells did.
-    @State private var dotColors: [Color] = (0..<10).map { _ in Color(uiColor: .random) }
+    @State private var dotColors: [Color] = (0..<10).map { _ in Color.random() }
 
     var body: some View {
         ScrollView {

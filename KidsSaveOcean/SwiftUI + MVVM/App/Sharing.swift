@@ -20,10 +20,17 @@ enum Sharing {
     }
 
     private static func topViewController() -> UIViewController? {
-        var top = Configuration.keyWindow?.rootViewController
+        var top = keyWindow?.rootViewController
         while let presented = top?.presentedViewController {
             top = presented
         }
         return top
+    }
+
+    private static var keyWindow: UIWindow? {
+        UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows)
+            .first(where: \.isKeyWindow)
     }
 }

@@ -119,7 +119,7 @@ private struct LetterTrackerScreen: View {
         } message: {
             Text("Congratulations! You're one of us now. A Fatechanger.")
         }
-        .tint(Color(uiColor: .kidsSaveOceanBlue))
+        .tint(Color.kidsSaveOceanBlue)
     }
 
     private func isPresenting(_ step: LetterTrackerModel.Step) -> Binding<Bool> {

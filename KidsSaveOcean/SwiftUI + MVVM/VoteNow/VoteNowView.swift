@@ -73,7 +73,7 @@ struct VoteNowView: View {
         } message: {
             Text("Explore proposals FateChanger youth are considering for citizen ballot initiatives")
         }
-        .tint(Color(uiColor: .kidsSaveOceanBlue))
+        .tint(Color.kidsSaveOceanBlue)
     }
 
     private var content: some View {

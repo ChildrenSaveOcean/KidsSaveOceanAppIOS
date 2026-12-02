@@ -11,7 +11,7 @@ import Network
 import Observation
 
 /// Network reachability monitor. Owned by `AppEnvironment`; SwiftUI reads it
-/// from `@Environment`, UIKit observes it with `trackObservation`.
+/// from `@Environment`.
 @Observable
 @MainActor
 final class NetworkReachability {

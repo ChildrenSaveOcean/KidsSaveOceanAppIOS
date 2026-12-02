@@ -33,7 +33,6 @@ struct User: Codable, Sendable {
     var research: Bool = false
     var protest: Bool = false
     var share: Bool = false
-    var startCampaign: Bool = false
     var writeLetterAboutClimate: Bool = false
     var writeLetterAboutPlastic: Bool = false
     var lettersWritten: Int = 0
@@ -63,9 +62,6 @@ struct User: Codable, Sendable {
             
         case .write_letter_about_climate:
             self.writeLetterAboutClimate = value
-            
-        default:
-            break
         }
     }
 
@@ -88,17 +84,6 @@ struct User: Codable, Sendable {
             
         case .write_letter_about_climate:
             return self.writeLetterAboutClimate
-            
-        default:
-            return false
         }
-    }
-
-    static func getDashboardTasks() -> [DashboardTask] {
-       return DashboardTask.allCases
-    }
-
-    static func getDashboardTaskTitles() -> [String] {
-       return DashboardTask.allCases.map { $0.title }
     }
 }

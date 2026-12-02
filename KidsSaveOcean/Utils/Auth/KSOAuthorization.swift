@@ -6,7 +6,7 @@
 //  Copyright © 2019 KidsSaveOcean. All rights reserved.
 //
 
-import UIKit
+import Foundation
 import FirebaseAuth
 
 class KSOAuthorization: NSObject {

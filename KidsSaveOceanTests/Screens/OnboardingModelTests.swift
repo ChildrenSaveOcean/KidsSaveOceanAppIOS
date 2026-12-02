@@ -23,7 +23,7 @@ struct OnboardingModelTests {
         let client = FakeFirebaseClient(store: [
             "USERS/test-uid": Fixtures.data(Fixtures.userDict())
         ])
-        let store = UserStore(client: client, persistLocally: { _ in })
+        let store = UserStore(client: client)
         await store.load()
         let calls = Calls()
         let model = OnboardingModel(userStore: store,

@@ -175,6 +175,5 @@ struct NotificationStoreTests {
         #expect(HomeItem.dashboard.badgeTargets == [.actionAlert])
         #expect(HomeItem.map.badgeTargets == [.newHighScore])
         #expect(HomeItem.letters.badgeTargets.isEmpty)
-        #expect(Set(HomeItem.allBadgeTargets) == [.newsAndMedia, .policyChange, .actionAlert, .newHighScore])
     }
 }

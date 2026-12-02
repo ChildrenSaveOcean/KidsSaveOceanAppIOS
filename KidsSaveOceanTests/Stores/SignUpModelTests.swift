@@ -38,7 +38,7 @@ struct SignUpModelTests {
                 "camp_or": Fixtures.campaignDict(overrides: ["location_id": "loc_or", "live": false])
             ])
         ])
-        let userStore = UserStore(client: client, persistLocally: { _ in })
+        let userStore = UserStore(client: client)
         let campaignStore = CampaignStore(client: client)
         let policyStore = PolicyStore(client: client)
         await userStore.load()

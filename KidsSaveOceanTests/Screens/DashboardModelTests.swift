@@ -19,7 +19,7 @@ struct DashboardModelTests {
         let client = FakeFirebaseClient(store: [
             "USERS/test-uid": Fixtures.data(Fixtures.userDict(overrides: overrides))
         ])
-        let store = UserStore(client: client, persistLocally: { _ in })
+        let store = UserStore(client: client)
         if load { await store.load() }
         return store
     }

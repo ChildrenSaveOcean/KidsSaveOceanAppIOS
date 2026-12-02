@@ -15,7 +15,7 @@ import Foundation
 struct UserStoreTests {
 
     private func makeStore(_ client: FakeFirebaseClient) -> UserStore {
-        UserStore(client: client, persistLocally: { _ in })
+        UserStore(client: client)
     }
 
     private func savedUser(_ client: FakeFirebaseClient, uid: String = "test-uid") async throws -> User {
@@ -75,12 +75,10 @@ struct UserStoreTests {
     func saveBeforeLoadIsLocalOnly() async {
 
         let client = FakeFirebaseClient()
-        var mirrored = 0
-        let store = UserStore(client: client, persistLocally: { _ in mirrored += 1 })
+        let store = UserStore(client: client)
 
         await store.incrementLettersWritten().value
 
-        #expect(mirrored == 1)
         #expect(await client.rawValue(at: "USERS/test-uid") == nil)
     }
 

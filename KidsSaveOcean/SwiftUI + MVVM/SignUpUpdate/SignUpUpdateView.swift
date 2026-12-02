@@ -110,7 +110,7 @@ private struct SignUpUpdateScreen: View {
             Button("Cancel", role: .cancel) {}
             Button("OK") { model.confirmChooseLocation() }
         }
-        .tint(Color(uiColor: .kidsSaveOceanBlue))
+        .tint(Color.kidsSaveOceanBlue)
     }
 
     private var content: some View {

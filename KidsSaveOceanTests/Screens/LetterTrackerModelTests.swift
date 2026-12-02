@@ -40,7 +40,7 @@ struct LetterTrackerModelTests {
             "ACTIONS": Fixtures.data(["a1": Fixtures.actionDict()])
         ])
         let countriesStore = CountriesStore(client: client)
-        let userStore = UserStore(client: client, persistLocally: { _ in })
+        let userStore = UserStore(client: client)
         if load {
             await countriesStore.load()
             await userStore.load()

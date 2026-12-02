@@ -67,8 +67,6 @@ struct UserTests {
         #expect(dict["hijack_policy_selected"] as? String == "hijack_policy_07")
         #expect(dict["signatures_pledged"] as? Int == 3)
         #expect(dict["location_id"] as? String == "loc_9")
-        // startCampaign is intentionally not part of CodingKeys.
-        #expect(dict["startCampaign"] == nil)
     }
 }
 
@@ -93,16 +91,6 @@ struct UserTaskStatusTests {
         #expect(user.getTaskStatus(task) == true)
         user.setTaskStatus(task: task, value: false)
         #expect(user.getTaskStatus(task) == false)
-    }
-
-    @Test("Unmapped tasks always report false")
-    func unmappedTasksAreFalse() {
-
-        var user = User()
-        #expect(user.getTaskStatus(.hijack_policy_selected) == false)
-        #expect(user.getTaskStatus(.campaign) == false)
-        user.setTaskStatus(task: .campaign, value: true)
-        #expect(user.getTaskStatus(.campaign) == false)
     }
 }
 

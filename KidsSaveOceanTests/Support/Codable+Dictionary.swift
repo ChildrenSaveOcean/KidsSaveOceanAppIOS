@@ -1,12 +1,14 @@
 //
-//  Codable+Extentsions.swift
-//  KidsSaveOcean
+//  Codable+Dictionary.swift
+//  KidsSaveOceanUnitTests
 //
 //  Created by Maria Soboleva on 12/14/21.
 //  Copyright © 2021 KidsSaveOcean. All rights reserved.
 //
 
-import UIKit
+import Foundation
+
+// Dictionary round trips for the model tests (the app itself no longer uses them).
 
 extension Decodable {
 

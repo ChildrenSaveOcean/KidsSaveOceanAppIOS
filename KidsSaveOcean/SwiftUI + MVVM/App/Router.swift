@@ -143,8 +143,6 @@ final class Router {
 
     // MARK: Deep links (the old `UITabBarController` helpers)
 
-    func showHome() { tab = .home }
-
     func showNewsAndMedia() { tab = .media }
 
     func showDashboard() { tab = .dashboard }
@@ -154,8 +152,6 @@ final class Router {
         presented = .actionAlert
         refreshSelectedTab()
     }
-
-    func showResources() { tab = .resources }
 
     func showStudentResources() {
         resourcesURL = Configuration.ServerPath.studentresources.string
