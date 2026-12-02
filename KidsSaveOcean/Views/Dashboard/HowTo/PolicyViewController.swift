@@ -12,11 +12,9 @@ class PolicyViewController: UIViewController, Instantiatable {
 
     @IBAction func policyToolkitAction(_ sender: Any) {
         tabBarController?.switchToHomeScreen()
-        guard let homeViewController = tabBarController?.getSelectedTabMainViewController() as? HomeTableViewController else { return }
-        
-        let taskViewController = CreateNewEnvironmentPolicyViewController.instantiate()
-        taskViewController.title = ""
-        homeViewController.navigationController?.pushViewController(taskViewController, animated: true)
+        guard let homeViewController = tabBarController?.getSelectedTabMainViewController() as? HomeHostingController else { return }
+
+        homeViewController.openPolicyToolkit()
         navigationController?.popViewController(animated: false)
     }
 

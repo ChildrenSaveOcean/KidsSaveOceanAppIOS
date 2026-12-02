@@ -8,7 +8,7 @@
 
 import UIKit
 
-final class LetterTrackerViewController: UIViewController {
+final class LetterTrackerViewController: UIViewController, @MainActor Instantiatable {
 
     @IBOutlet weak var submitButton: UIButton!
     @IBOutlet weak var pickerView: UIPickerView!

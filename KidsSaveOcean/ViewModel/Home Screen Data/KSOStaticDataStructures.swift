@@ -23,22 +23,6 @@ struct BaseViewData: Codable {
     lazy var image = UIImage(named: image_name)
 }
 
-struct BaseTableViewData: Codable {
-
-    enum CodingKeys: String, CodingKey {
-        case image_name, title, subTitle
-    }
-
-    let image_name: String?
-    let title: String
-    let subTitle: String
-
-    var image: UIImage? {
-        guard let name = image_name else { return nil }
-        return UIImage(named: name)
-    }
-}
-
 class KSOStaticDataStructures: NSObject {
 
 }

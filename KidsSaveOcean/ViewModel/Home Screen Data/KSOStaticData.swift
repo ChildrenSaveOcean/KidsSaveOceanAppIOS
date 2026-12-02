@@ -27,33 +27,6 @@ let UserTypeViewData: KSODataArray = [["image_name": "Skater",
                                      "description": "Not a student or teacher? Your support is the\nbedrock of Fatechanger. Learn more.",
                                      "action": "aWbPiPh_gaU"]]
 
-///// Perhaps we will get it later dynamically from web-services from backend.
-let HomeViewData: KSODataArray = [["image_name": "theWavEs",
-                                   "title": "Activism News - Keep Updated!",
-                                   "subTitle": "CORONA ENDANGERS CLIMATE PROGRESS",
-                                   "action": ""],
-                                    ["image_name": "homePic2",
-                                     "title": "Write Letters, Multiply Impact",
-                                     "subTitle": "DEMAND PROTECTION OF OUR PLANET",
-                                     "action": ""],
-                                    ["image_name": "Imagery",
-                                     "title": "Create New Environmental Policy",
-                                     "subTitle": "PLASTIC & CLIMATE EMERGENCIES",
-                                     "action": ""],
-                                    ["image_name": "dashboardCopyForHomeScreenPic",
-                                     "title": "Your Activist Dashboard",
-                                     "subTitle": "LIGHT IT UP",
-                                     "action": ""],
-                                    ["image_name": "mapForCampaign",
-                                     "title": "Letter Campaigns, Initiatives, Activism",
-                                     "subTitle": "WATCH YOUTH IMPACT SPREAD",
-                                     "action": ""],
-                                    ["image_name": "Share_like_a_boss",
-                                    "title": "Tips to share like a Boss",
-                                    "subTitle": "CALL OUT TO THE PACK",
-                                    "action": ""
-                                    ]]
-
 let KSONewsViewData: KSODataArray = [["image_name": "Map",
                                      "title": "Letter Writing Campaign",
                                      "subTitle": "UPDATES",

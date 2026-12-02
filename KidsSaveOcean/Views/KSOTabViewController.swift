@@ -13,13 +13,19 @@ class KSOTabViewController: UITabBarController, Instantiatable {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+
+        delegate = self
         replaceTabsWithSwiftUIViews()
     }
 
     private func replaceTabsWithSwiftUIViews() {
 
         guard var viewControllers = self.viewControllers else { return }
+
+        // Home and Map keep their storyboard navigation controllers (tab item,
+        // bar style); only the root screen is SwiftUI.
+        (viewControllers[0] as? UINavigationController)?.setViewControllers([HomeHostingController()], animated: false)
+        (viewControllers[4] as? UINavigationController)?.setViewControllers([MapHostingController()], animated: false)
 
         let mediaVC = UIHostingController(environmentRootFor: MediaView())
         mediaVC.tabBarItem = UITabBarItem(title: "Media", image: UIImage(named: MediaView.tabIconImageName), tag: 1)
@@ -30,6 +36,24 @@ class KSOTabViewController: UITabBarController, Instantiatable {
         viewControllers[3] = resourcesVC
 
         self.setViewControllers(viewControllers, animated: false)
+    }
+}
+
+extension KSOTabViewController: UITabBarControllerDelegate {
+
+    // Moved from `HomeTableViewController`, which used to be the delegate.
+
+    func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {
+        if tabBarController.selectedViewController == viewController,
+            let webViewController = tabBarController.getSelectedTabMainViewController() as? WebIntegrationViewController {
+            webViewController.refreshView()
+        }
+        return true
+    }
+
+    func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
+        tabBarController.refreshSelectedTab()
+        tabBarController.updateNotificationStatusOfSelectedViewController()
     }
 }
 
@@ -76,11 +100,11 @@ extension UITabBarController {
     }
     
     func switchToMapScreen() {
-        getMapViewController()?.segmentControlDefaultIndex = 0
+        getMapHostingController()?.defaultSegment = .map
     }
-    
+
     func switchToHighScoreScreen() {
-        getMapViewController()?.segmentControlDefaultIndex = 1
+        getMapHostingController()?.defaultSegment = .top10
     }
     
     func getSelectedTabMainViewController<T: UIViewController>() -> T? {
@@ -113,7 +137,7 @@ extension UITabBarController {
         return self.selectedViewController as? UINavigationController
     }
     
-    private func getMapViewController() -> MapViewController? {
+    private func getMapHostingController() -> MapHostingController? {
         self.selectedIndex = 4
         return getSelectedTabMainViewController()
     }

@@ -23,17 +23,6 @@ extension UIImage {
         self.init(cgImage: cgImage)
     }
 
-    var inverted: UIImage {
-
-        let ciImage = CIImage(image: self)
-        var iImage = self
-        if let filter = CIFilter(name: "CIColorInvert") {
-            filter.setValue(ciImage, forKey: kCIInputImageKey)
-            iImage = UIImage(ciImage: filter.outputImage!)
-        }
-        return iImage
-    }
-
     func scaleToSize(_ newSize: CGSize) -> UIImage {
 
         let minimumSize = newSize.width

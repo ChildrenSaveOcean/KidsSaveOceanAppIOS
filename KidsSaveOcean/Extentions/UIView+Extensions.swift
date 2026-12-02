@@ -79,35 +79,4 @@ extension UIView {
         circleView.restorationIdentifier = notificationBadgeId
         self.addSubview(circleView)
     }
-
-    func blinkOpacity(times: Float) {
-        let animation = CABasicAnimation(keyPath: "opacity")
-        animation.duration = 0.2
-        animation.fromValue = 1
-        animation.toValue =  0.2
-        animation.timingFunction = CAMediaTimingFunction(name: CAMediaTimingFunctionName.easeInEaseOut)
-        animation.autoreverses = true
-        animation.repeatCount = times
-        layer.add(animation, forKey: nil)
-    }
-    
-    func blinkBackColor(times: Float) {
-        let animation = CABasicAnimation(keyPath: "backgroundColor")
-        let startColor = backgroundColor?.cgColor ?? UIColor.clear.cgColor
-        animation.fromValue = startColor
-        animation.toValue = UIColor.kidsSaveOceanBlue.cgColor
-        animation.duration = 0.2
-        animation.repeatCount = times
-        layer.add(animation, forKey: "colourAnimation")
-        layer.backgroundColor = startColor
-    }
-
-    func captureView(in rect: CGRect) -> UIImage? {
-
-        UIGraphicsBeginImageContextWithOptions(rect.size, false, 0)
-        let newRect = CGRect(x: -rect.origin.x, y: -rect.origin.y, width: bounds.size.width, height: bounds.size.height)
-        self.drawHierarchy(in: newRect, afterScreenUpdates: true)
-        let image = UIGraphicsGetImageFromCurrentImageContext()
-        return image
-    }
 }
