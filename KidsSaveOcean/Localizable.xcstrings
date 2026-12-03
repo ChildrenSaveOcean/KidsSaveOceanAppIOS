@@ -1,7 +1,7 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "1) Only if your parents say it’s okay  2) Only if it’s legal in your country\n3) Always and only peacefully\n4) Communicate a clear message & demands\n5) Use personal stories to get your message across\n6) Make signs, borrow a bullhorn\n7) 3 weeks before: notify other schools, environmental groups and kidssaveocean.com\n8) 3 days before: notify the press & remind others\n9) If there’s any trouble, leave immediately\n10) Stand up for what you believe in. Though you may be shy, have steel determination" : {
+    "1) Only if your parents say it’s okay\n2) Only if it’s legal in your country\n3) Always and only peacefully\n4) Communicate a clear message & demands\n5) Use personal stories to get your message across\n6) Make signs, borrow a bullhorn\n7) 3 weeks before: notify other schools, environmental groups and kidssaveocean.com\n8) 3 days before: notify the press & remind others\n9) If there’s any trouble, leave immediately\n10) Stand up for what you believe in. Though you may be shy, have steel determination" : {
 
     },
     "7 Steps, Change the World, Repeat" : {
@@ -379,6 +379,9 @@
 
     },
     "Yes, I've already mailed it!" : {
+
+    },
+    "You’ll be notified when and where to mail your signature papers." : {
 
     },
     "Your collected signatures: %@" : {

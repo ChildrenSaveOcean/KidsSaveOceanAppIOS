@@ -104,6 +104,17 @@ extension View {
         toolbarBackground(.hidden, for: .navigationBar)
     }
 
+    /// No frosted band where content scrolls under the navigation bar
+    /// (iOS 26 and later), for pictures that run up under a see-through bar.
+    @ViewBuilder
+    func hidesTopScrollEdgeEffect() -> some View {
+        if #available(iOS 26, *) {
+            scrollEdgeEffectHidden(true, for: .top)
+        } else {
+            self
+        }
+    }
+
     /// The UIKit screens' title: SF Pro Text 20 in the given color.
     func navigationBarTitle(_ title: LocalizedStringKey, color: Color) -> some View {
         self

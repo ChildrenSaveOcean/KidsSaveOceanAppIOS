@@ -68,7 +68,7 @@ struct VoteNowView: View {
             Button("Cancel", role: .cancel) {}
             Button("OK", action: vote)
         }
-        .alert("", isPresented: $isShowingAlreadyVoted) {
+        .alert(Text(verbatim: ""), isPresented: $isShowingAlreadyVoted) {
             Button("Got it", role: .cancel) {}
         } message: {
             Text("Explore proposals FateChanger youth are considering for citizen ballot initiatives")

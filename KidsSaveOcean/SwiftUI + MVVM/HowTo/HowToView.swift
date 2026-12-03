@@ -161,7 +161,8 @@ struct HowToView: View {
             description("Grownups have trouble changing. If you deeply feel the world must change faster to save the ocean and its creatures, multiply your activist impact by protesting.", size: 15)
         case .goldenRules:
             Text("""
-                1) Only if your parents say it’s okay  2) Only if it’s legal in your country
+                1) Only if your parents say it’s okay
+                2) Only if it’s legal in your country
                 3) Always and only peacefully
                 4) Communicate a clear message & demands
                 5) Use personal stories to get your message across

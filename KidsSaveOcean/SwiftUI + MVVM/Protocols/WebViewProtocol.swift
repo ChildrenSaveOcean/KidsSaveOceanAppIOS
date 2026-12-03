@@ -8,6 +8,7 @@
 
 import SwiftUI
 
+@MainActor
 protocol WebViewProtocol {
     var urlString: String { get set }
     /// Notifications cleared when the tab appears; none by default.

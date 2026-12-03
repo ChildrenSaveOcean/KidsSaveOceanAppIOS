@@ -124,9 +124,9 @@ struct MainTabView: View {
                 .tabItem { Label { Text("Map") } icon: { Image("MapTabItem") } }
                 .tag(AppTab.map)
         }
-        .sheet(item: $router.presented, onDismiss: { router.refreshSelectedTab() }) { page in
+        .sheet(item: $router.presented, onDismiss: { router.refreshSelectedTab() }, content: { page in
             PresentedPageView(page: page)
-        }
+        })
         .onAppear {
             notifications.router = router
             notifications.openPendingTap()

@@ -9,26 +9,29 @@
 import UIKit
 import LinkPresentation
 
-@MainActor
-class ShareKidsSaveOcean: NSObject, @preconcurrency UIActivityItemSource {
+/// The share sheet's item: the App Store link, the app name as the subject,
+/// and a link preview with the app icon. Holds only `Sendable` values, so the
+/// share sheet can call it from any thread.
+final class ShareKidsSaveOcean: NSObject, UIActivityItemSource, Sendable {
 
-    private let iconImage = UIImage(imageLiteralResourceName: "iconToShare")
     private let appName = Configuration.appName
     private let appUrl = Configuration.appStoreUrl
+    /// The icon for the link preview, drawn for the presenting screen.
+    private let iconURL: URL?
 
-    static func share(target: UIViewController, text: String? = nil, origin: CGPoint? = nil, completion: (() -> Void)? = nil) {
+    private init(iconURL: URL?) {
+        self.iconURL = iconURL
+    }
+
+    @MainActor
+    static func share(target: UIViewController, text: String? = nil) {
 
         let text = text ?? "shareAppDescription".localized()
-        let objectsToShare = [text, ShareKidsSaveOcean()] as [Any]
-        let activityVC = UIActivityViewController(activityItems: objectsToShare, applicationActivities: nil)
+        let item = ShareKidsSaveOcean(iconURL: previewIconURL(for: target.traitCollection))
+        let activityVC = UIActivityViewController(activityItems: [text, item], applicationActivities: nil)
+        activityVC.popoverPresentationController?.sourceItem = target.view
 
-        if #available(iOS 16.0, *) {
-            activityVC.popoverPresentationController?.sourceItem = target.view
-        }
-
-        target.present(activityVC, animated: true) {
-            completion?()
-        }
+        target.present(activityVC, animated: true)
     }
 
     func activityViewControllerPlaceholderItem(_ activityViewController: UIActivityViewController) -> Any {
@@ -40,27 +43,34 @@ class ShareKidsSaveOcean: NSObject, @preconcurrency UIActivityItemSource {
     }
 
     func activityViewController(_ activityViewController: UIActivityViewController, subjectForActivityType activityType: UIActivity.ActivityType?) -> String {
-         return appName
-     }
+        return appName
+    }
 
-     func activityViewControllerLinkMetadata(_ activityViewController: UIActivityViewController) -> LPLinkMetadata? {
+    func activityViewControllerLinkMetadata(_ activityViewController: UIActivityViewController) -> LPLinkMetadata? {
 
-         let metadata = LPLinkMetadata()
-         metadata.title = appName
-         metadata.originalURL = appUrl
-         metadata.url = appUrl
+        let metadata = LPLinkMetadata()
+        metadata.title = appName
+        metadata.originalURL = appUrl
+        metadata.url = appUrl
 
-         if let tmpImageUrl = urlForPreviewScaledImage(iconImage) {
-             metadata.iconProvider = NSItemProvider(contentsOf: tmpImageUrl)
-         }
+        if let iconURL {
+            metadata.iconProvider = NSItemProvider(contentsOf: iconURL)
+        }
 
-         return metadata
-     }
+        return metadata
+    }
 
-    private func urlForPreviewScaledImage(_ image: UIImage) -> URL? {
+    /// Writes the app icon, scaled for `traits` (display scale, dark mode),
+    /// to a temporary PNG for the link preview.
+    @MainActor
+    private static func previewIconURL(for traits: UITraitCollection) -> URL? {
 
         let tmpUrl = FileManager.default.temporaryDirectory.appendingPathComponent("tmpScaledIcon.png")
-        let scaledImage = image.scaleToSize(CGSize(width: 40, height: 40))
+        let scaledImage = UIImage(imageLiteralResourceName: "iconToShare").scaleToSize(
+            CGSize(width: 40, height: 40),
+            displayScale: traits.displayScale,
+            isDark: traits.userInterfaceStyle == .dark
+        )
 
         guard let data = scaledImage.pngData() else { return nil }
 
@@ -77,10 +87,9 @@ class ShareKidsSaveOcean: NSObject, @preconcurrency UIActivityItemSource {
 
 // MARK: - Icon scaling
 
-@MainActor
 private extension UIImage {
 
-    func scaleToSize(_ newSize: CGSize) -> UIImage {
+    func scaleToSize(_ newSize: CGSize, displayScale: CGFloat, isDark: Bool) -> UIImage {
 
         let minimumSize = newSize.width
 
@@ -90,8 +99,7 @@ private extension UIImage {
 
         let imageWidth = size.width
         let imageHeight = size.height
-        let deviceScale = UIScreen.main.scale
-        let resizeFactor = minimumSize * deviceScale  / (imageWidth * scale)
+        let resizeFactor = minimumSize * displayScale / (imageWidth * scale)
 
         let size = resizeFactor > 1.0
             ? CGSize(width: imageWidth * resizeFactor, height: imageHeight * resizeFactor)
@@ -99,7 +107,7 @@ private extension UIImage {
 
         return UIGraphicsImageRenderer(size: size, format: format).image { context in
             let size = context.format.bounds.size
-            let backgroundColor: UIColor = UITraitCollection.current.userInterfaceStyle == .dark ? .black : .white
+            let backgroundColor: UIColor = isDark ? .black : .white
             backgroundColor.setFill()
             context.fill(CGRect(x: 0, y: 0, width: size.width, height: size.height))
             draw(in: CGRect(origin: .zero, size: size))

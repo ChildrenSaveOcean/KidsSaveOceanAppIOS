@@ -141,7 +141,8 @@ struct CountryContactsView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         // The whales run up under the transparent navigation bar and its
-        // white title, like the UIKit screen.
+        // white title, like the UIKit screen, with no frosted band over them.
+        .hidesTopScrollEdgeEffect()
         .ignoresSafeArea(edges: showsHeader ? .top : [])
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if showsSubmit {
@@ -215,16 +216,18 @@ struct CountryContactsView: View {
 /// A couple of country contacts for the previews.
 enum CountryContactsPreviewData {
 
-    nonisolated(unsafe) static let seed: [String: Any] = PreviewData.firebase.merging([
-        FirebasePath.countries: [
-            "US": ["country_name": "United States", "latitude": 38.9, "longitude": -77.04,
-                   "country_address": "The White House\n1600 Pennsylvania Avenue NW\nWASHINGTON, DC 20500",
-                   "letters_written_to_country": 3],
-            "AT": ["country_name": "Austria", "latitude": 48.21, "longitude": 16.37,
-                   "country_address": "Bundeskanzleramt\nBallhausplatz 2\n1010 Wien",
-                   "letters_written_to_country": 3]
-        ]
-    ]) { _, new in new }
+    static var seed: [String: Any] {
+        PreviewData.firebase.merging([
+            FirebasePath.countries: [
+                "US": ["country_name": "United States", "latitude": 38.9, "longitude": -77.04,
+                       "country_address": "The White House\n1600 Pennsylvania Avenue NW\nWASHINGTON, DC 20500",
+                       "letters_written_to_country": 3],
+                "AT": ["country_name": "Austria", "latitude": 48.21, "longitude": 16.37,
+                       "country_address": "Bundeskanzleramt\nBallhausplatz 2\n1010 Wien",
+                       "letters_written_to_country": 3]
+            ]
+        ]) { _, new in new }
+    }
 }
 
 #endif

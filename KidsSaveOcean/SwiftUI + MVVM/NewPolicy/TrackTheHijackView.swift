@@ -241,23 +241,25 @@ struct PolicyButtonStyle: ButtonStyle {
 /// A live campaign for previews and for checking the live page by hand.
 enum TrackTheHijackPreviewData {
 
-    nonisolated(unsafe) static let liveSeed: [String: Any] = PreviewData.firebase.merging([
-        "\(FirebasePath.users)/\(PreviewData.uid)": PreviewData.user.merging([
-            "location_id": "loc_ca",
-            "signatures_pledged": 40,
-            "campaign": ["campaign_id": "camp_ca", "signatures_collected": 12]
-        ]) { _, new in new },
-        FirebasePath.hijackPolicyLocations: ["loc_ca": ["location": "California"]],
-        FirebasePath.campaigns: [
-            "camp_ca": [
-                "hijack_policy": "hijack_policy_02",
-                "signatures_collected": 230,
-                "signatures_required": 1000,
+    static var liveSeed: [String: Any] {
+        PreviewData.firebase.merging([
+            "\(FirebasePath.users)/\(PreviewData.uid)": PreviewData.user.merging([
                 "location_id": "loc_ca",
-                "live": true
+                "signatures_pledged": 40,
+                "campaign": ["campaign_id": "camp_ca", "signatures_collected": 12]
+            ]) { _, new in new },
+            FirebasePath.hijackPolicyLocations: ["loc_ca": ["location": "California"]],
+            FirebasePath.campaigns: [
+                "camp_ca": [
+                    "hijack_policy": "hijack_policy_02",
+                    "signatures_collected": 230,
+                    "signatures_required": 1000,
+                    "location_id": "loc_ca",
+                    "live": true
+                ]
             ]
-        ]
-    ]) { _, new in new }
+        ]) { _, new in new }
+    }
 }
 
 #Preview("Not live") {

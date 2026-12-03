@@ -96,7 +96,7 @@ struct DashboardView: View {
         .environment(\.colorScheme, .light)
     }
 
-    private static let space = "dashboard"
+    private nonisolated static let space = "dashboard"
 
     // MARK: Pieces
 
@@ -403,7 +403,7 @@ private struct ArcPosition: ViewModifier, Animatable {
     let center: CGPoint
     let radius: CGFloat
 
-    var animatableData: CGFloat {
+    nonisolated var animatableData: CGFloat {
         get { angle }
         set { angle = newValue }
     }

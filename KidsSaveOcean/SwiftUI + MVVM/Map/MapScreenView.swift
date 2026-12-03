@@ -287,15 +287,17 @@ private struct TopTenList: View {
 /// A few countries with letters for the Map previews.
 private enum MapPreviewData {
 
-    nonisolated(unsafe) static let seed: [String: Any] = PreviewData.firebase.merging([
-        FirebasePath.countries: [
-            "AE": country("United Arab Emirates", lat: 24.45, lon: 54.38, letters: 13),
-            "AT": country("Austria", lat: 48.21, lon: 16.37, letters: 3),
-            "US": country("United States", lat: 38.9, lon: -77.04, letters: 3),
-            "MX": country("Mexico", lat: 19.43, lon: -99.13, letters: 2),
-            "FR": country("France", lat: 48.86, lon: 2.35, letters: 0)
-        ]
-    ]) { _, new in new }
+    static var seed: [String: Any] {
+        PreviewData.firebase.merging([
+            FirebasePath.countries: [
+                "AE": country("United Arab Emirates", lat: 24.45, lon: 54.38, letters: 13),
+                "AT": country("Austria", lat: 48.21, lon: 16.37, letters: 3),
+                "US": country("United States", lat: 38.9, lon: -77.04, letters: 3),
+                "MX": country("Mexico", lat: 19.43, lon: -99.13, letters: 2),
+                "FR": country("France", lat: 48.86, lon: 2.35, letters: 0)
+            ]
+        ]) { _, new in new }
+    }
 
     static func country(_ name: String, lat: Double, lon: Double, letters: Int) -> [String: Any] {
         ["country_name": name, "country_address": "", "latitude": lat, "longitude": lon,
