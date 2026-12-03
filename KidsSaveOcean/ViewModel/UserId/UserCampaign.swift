@@ -8,7 +8,7 @@
 
 import Foundation
 
-struct UserCampaign: Codable {
+struct UserCampaign: Codable, Sendable, Equatable {
 
     enum CodingKeys: String, CodingKey {
         case id = "campaign_id"

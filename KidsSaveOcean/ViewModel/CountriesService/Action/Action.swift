@@ -8,10 +8,16 @@
 
 import Foundation
 
-struct Action: Codable {
+struct Action: Codable, Sendable, Equatable {
 
-    let action_description: String
-    let action_link: String
-    let action_location: String
+    enum CodingKeys: String, CodingKey {
+        case description = "action_description"
+        case link = "action_link"
+        case location = "action_location"
+    }
+
+    let description: String
+    let link: String
+    /// Country code the action belongs to.
+    let location: String
 }
-

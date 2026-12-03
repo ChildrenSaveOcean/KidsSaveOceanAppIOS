@@ -6,9 +6,9 @@
 //  Copyright © 2019 KidsSaveOcean. All rights reserved.
 //
 
-import UIKit
+import Foundation
 
-enum UserType: Int, Codable { // we can get from from Firebase, bit it will stay here temporary
+enum UserType: Int, Codable, Sendable { // we can get from from Firebase, bit it will stay here temporary
 
     case student, teacher, other
 }

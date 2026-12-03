@@ -1,8 +1,15 @@
-# ignore Pods
-FateChangerAppIOS/Pods/
 .DS_Store
 *xcuserdatad/UserInterfaceState.xcuserstate*
 */UserInterfaceState.xcuserstate
 *xcuserdatad/
-KidsSaveOcean/GoogleService-Info.plist 
+
+# Secrets (must never be committed)
+GoogleService-Info.plist
+KidsSaveOcean/GoogleService-Info.plist
+kids-save-ocean-*.json
+
+# AI assistant files (kept under .github/info, never committed)
+CLAUDE.md
+AGENTS.md
+.github/info/
 

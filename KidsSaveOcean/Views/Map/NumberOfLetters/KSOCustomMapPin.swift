@@ -6,7 +6,7 @@
 //  Copyright © 2018 KidsSaveOcean. All rights reserved.
 //
 
-import Foundation
+import SwiftUI
 import MapKit
 
 class KSOCustomMapPin: MKMarkerAnnotationView {
@@ -17,8 +17,8 @@ class KSOCustomMapPin: MKMarkerAnnotationView {
 
             canShowCallout = true
             calloutOffset = CGPoint(x: -5, y: 5)
-            glyphText = String(annotation.getNumberOfLetters() )
-            markerTintColor = UIColor.kidsSaveOceanBlue
+            glyphText = String(annotation.numberOfLetters)
+            markerTintColor = UIColor(Color.kidsSaveOceanBlue)
             
             guard let action = annotation.action else {
                 rightCalloutAccessoryView = UIButton(type: .roundedRect)
@@ -27,9 +27,9 @@ class KSOCustomMapPin: MKMarkerAnnotationView {
             }
             
             rightCalloutAccessoryView = UIButton(type: .detailDisclosure)
-            let subtitleText = (annotation.subtitle ?? "") + "\n" + action.action_description
+            let subtitleText = (annotation.subtitle ?? "") + "\n" + action.description
             let subtitleLabel = UILabel()
-            subtitleLabel.font = UIFont.proRegular11
+            subtitleLabel.font = UIFont(name: "SFProText-Regular", size: 11) ?? .systemFont(ofSize: 11)
             subtitleLabel.textColor = .gray
             subtitleLabel.translatesAutoresizingMaskIntoConstraints = false
 

@@ -10,58 +10,53 @@ import UIKit
 import FirebaseMessaging
 import Firebase
 
-@UIApplicationMain
+/// App-wide setup (Firebase, the stores, push). The window is SwiftUI:
+/// `FateChangerApp` attaches this delegate with `@UIApplicationDelegateAdaptor`.
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
-    var window: UIWindow?
+    /// The notification center's delegate (it holds the delegate weakly).
+    private(set) var notificationBridge: NotificationCenterBridge?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         FirebaseApp.configure()
+        AppEnvironment.current = AppEnvironment(client: FirebaseClient())
 
-        LocationService.shared.autorizeLocation(completionHandler: nil)
+        AppEnvironment.current.locationStore.requestAuthorization()
         
         KSOAuthorization.anonymousAuthorization {
-            User.fetchUserFBData()
-            CountriesService.shared.setup()
-            HijackPLocationViewModel.fetchPolicyLocations()
-            HijackPoliciesViewModel.fetchPolicies()
-            CampaignViewModel.fetchCampaigns()
+            // Loads start after sign-in so the stores never race it with a
+            // second anonymous sign-in.
+            Task { @MainActor in AppEnvironment.current.loadAll() }
         }
         
-        // MARK: - Check if user already opened the tutorial screen
-        if UserDefaultsHelper.isOnBoardingHasBeenShown() {
-            window?.rootViewController = KSOTabViewController.instantiate()
-        } else {
-            window?.rootViewController = KSOStartPageViewController.instantiate()
-        }
-        
+        // The window and first screen are set up in `FateChangerApp`.
+
         // MARK: all about notifications here and below:
         Messaging.messaging().delegate = self
-        NotificationController.shared.requestAuthorization()
-        
+        notificationBridge = NotificationCenterBridge(store: AppEnvironment.current.notificationStore)
+        notificationBridge?.start()
+
         application.registerForRemoteNotifications()
-        
-        // MARK: - Get notification if application was terminated
-        let notificationInfo = launchOptions?[UIApplication.LaunchOptionsKey.remoteNotification] as? [AnyHashable: Any]
-        NotificationController.shared.processNotification(with: notificationInfo)
+
+        // A notification the app was launched for.
+        if let userInfo = launchOptions?[.remoteNotification] as? [AnyHashable: Any],
+           let payload = NotificationPayload(userInfo: userInfo) {
+            AppEnvironment.current.notificationStore.receive(payload)
+        }
 
         return true
     }
     
-    func applicationDidBecomeActive(_ application: UIApplication) {
-        NotificationController.shared.processDeliveredNotifications()
-    }
-    
-    func applicationWillResignActive(_ application: UIApplication) {
-        User.shared.save()
-    }
-    
+    // Becoming active and resigning active are scene events: see `RootView`.
+
     func applicationWillTerminate(_ application: UIApplication) {
-        User.shared.save()
+        AppEnvironment.current.flushUserSaves()
     }
     
     func application(_ application: UIApplication, didReceiveRemoteNotification userInfo: [AnyHashable: Any], fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void) {
-        NotificationController.shared.processNotification(with: userInfo)
+        if let payload = NotificationPayload(userInfo: userInfo) {
+            AppEnvironment.current.notificationStore.receive(payload)
+        }
         completionHandler(UIBackgroundFetchResult.newData)
     }
     
@@ -71,13 +66,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 
 extension AppDelegate: MessagingDelegate {
-    
-    func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
-        print("Firebase registration token: \(fcmToken)")
-        
-        let dataDict = ["token": fcmToken]
-        NotificationCenter.default.post(name: Notification.Name("FCMToken"), object: nil, userInfo: dataDict)
-        
+
+    /// Every device subscribes to the topic "all", which broadcasts go to.
+    nonisolated func messaging(_ messaging: Messaging, didReceiveRegistrationToken fcmToken: String?) {
+        print("Firebase registration token: \(fcmToken ?? "none")")
         messaging.subscribe(toTopic: "all")
     }
 }

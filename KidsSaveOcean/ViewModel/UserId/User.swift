@@ -7,11 +7,8 @@
 //
 
 import Foundation
-import FirebaseAuth
-import FirebaseDatabase
-import MapKit
 
-class User: Codable {
+struct User: Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
 
@@ -36,7 +33,6 @@ class User: Codable {
     var research: Bool = false
     var protest: Bool = false
     var share: Bool = false
-    var startCampaign: Bool = false
     var writeLetterAboutClimate: Bool = false
     var writeLetterAboutPlastic: Bool = false
     var lettersWritten: Int = 0
@@ -47,39 +43,7 @@ class User: Codable {
 
     var campaign: UserCampaign?
 
-    static var shared = User()
-
-    static var databaseRef: DatabaseReference? {
-
-        guard let userId = Auth.auth().currentUser?.uid else { return nil }
-
-        return Database.database().reference().child("USERS").child( userId )
-    }
-
-    static func fetchUserFBData() {
-
-        databaseRef?.observeSingleEvent(of: .value) {  snapshot in
-
-            guard let dictionary = snapshot.value as? Dictionary<String, Any>,
-                let userViewModel = User(with: dictionary) else {
-                return
-            }
-
-            shared = userViewModel
-            shared.userDataHasBeenLoaded = true
-        }
-
-    }
-
-    var userDataHasBeenLoaded = false {
-        didSet {
-            if userDataHasBeenLoaded {
-                NotificationCenter.default.post(name: .userDataHasBeenLoaded, object: nil)
-            }
-        }
-    }
-
-    func setTaskStatus(task: DashboardTask, value: Bool) {
+    mutating func setTaskStatus(task: DashboardTask, value: Bool) {
         switch task {
         case .research:
             self.research = value
@@ -98,9 +62,6 @@ class User: Codable {
             
         case .write_letter_about_climate:
             self.writeLetterAboutClimate = value
-            
-        default:
-            break
         }
     }
 
@@ -123,48 +84,6 @@ class User: Codable {
             
         case .write_letter_about_climate:
             return self.writeLetterAboutClimate
-            
-        default:
-            return false
         }
-    }
-
-    func save(_ completion: (() -> ())? = nil) {
-
-        let completionTasksStates = DashboardTask.allCases.map{ getTaskStatus($0) }
-        UserDefaultsHelper.saveCompletionTasksStatus(completionTasksStates)
-        UserDefaultsHelper.saveLetterNumber(lettersWritten)
-
-        let userModelDictionary = self.dictionaryRepresentation
-
-        User.databaseRef?.setValue(userModelDictionary) { (error: Error?, _: DatabaseReference) in
-
-            if let error = error {
-                print("UserViewModel saving failed, parameters for update: \(String(describing: userModelDictionary))")
-                fatalError(error.localizedDescription)
-            }
-
-            print("\nUser saved successfully")
-            completion?()
-        }
-    }
-
-    func increaseLetterWrittenCount() {
-        lettersWritten += 1
-        save()
-    }
-
-    class func getDashboardTasks() -> [DashboardTask] {
-       return DashboardTask.allCases
-    }
-
-    class func getDashboardTaskTitles() -> [String] {
-       return DashboardTask.allCases.map { $0.title }
-    }
-    
-    func isUserLocationCampaignIsLive() -> Bool {
-        let campaignLive = CampaignViewModel.shared.campaigns.filter({$0.id == campaign?.id}).first?.live
-        return campaignLive ?? false
-        
     }
 }

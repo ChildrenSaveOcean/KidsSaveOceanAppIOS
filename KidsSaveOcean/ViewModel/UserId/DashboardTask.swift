@@ -8,8 +8,8 @@
 
 import Foundation
 
-enum DashboardTask: Int, CaseIterable {
-    case research, write_letter_about_plastic, write_letter_about_climate, share, local_politics, protest,  hijack_policy_selected, campaign
+enum DashboardTask: Int, CaseIterable, Sendable {
+    case research, write_letter_about_plastic, write_letter_about_climate, share, local_politics, protest
 
     var title: String {
         switch self {
@@ -25,8 +25,6 @@ enum DashboardTask: Int, CaseIterable {
             return "Write your government a letter about plastic"
         case .write_letter_about_climate:
             return "Write your government a letter about climate"
-        default:
-            return ""
         }
     }
 }

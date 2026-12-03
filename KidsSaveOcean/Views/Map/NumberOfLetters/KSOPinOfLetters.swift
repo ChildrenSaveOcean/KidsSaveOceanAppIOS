@@ -6,7 +6,6 @@
 //  Copyright © 2018 Renata. All rights reserved.
 //
 
-import UIKit
 import MapKit
 
 class KSOPinOfLetters: NSObject, MKAnnotation {
@@ -29,10 +28,6 @@ class KSOPinOfLetters: NSObject, MKAnnotation {
 
     var subtitle: String? {
         return "number of letters: \(self.numberOfLetters)"
-    }
-
-    func getNumberOfLetters() -> Int {
-        return numberOfLetters
     }
 
 }

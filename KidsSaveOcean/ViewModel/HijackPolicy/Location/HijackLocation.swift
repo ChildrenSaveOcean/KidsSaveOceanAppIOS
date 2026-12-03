@@ -8,13 +8,19 @@
 
 import Foundation
 
-struct HijackLocation: Codable {
+struct HijackLocation: Codable, Sendable, Equatable, FirebaseKeyed {
 
     enum CodingKeys: String, CodingKey {
         case location
     }
 
+    /// Firebase child key; not part of the payload.
     var id: String = ""
     let location: String
 
+    func keyed(_ key: String) -> HijackLocation {
+        var copy = self
+        copy.id = key
+        return copy
+    }
 }

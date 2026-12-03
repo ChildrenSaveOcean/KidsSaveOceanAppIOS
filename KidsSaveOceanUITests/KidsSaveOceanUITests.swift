@@ -8,29 +8,39 @@
 
 import XCTest
 
-class KidsSaveOceanUITests: XCTestCase {
+// Regression guard for the incremental UIKit → SwiftUI migration: launch the
+// app straight into the tab shell and walk every tab. Must stay green through
+// every later phase.
+//
+// `@MainActor`: XCUITest's APIs (`XCUIApplication`, queries, `tap()`, `state`)
+// are all main-actor-isolated, so the test that drives them must be too.
+@MainActor
+final class KidsSaveOceanUITests: XCTestCase {
 
     override func setUp() {
         super.setUp()
-
-        // Put setup code here. This method is called before the invocation of each test method in the class.
-
-        // In UI tests it is usually best to stop immediately when a failure occurs.
         continueAfterFailure = false
-        // UI tests must launch the application that they test. Doing this in setup will make sure it happens for each test method.
-        XCUIApplication().launch()
-
-        // In UI tests it’s important to set the initial state - such as interface orientation - required for your tests before they run. The setUp method is a good place to do this.
     }
 
-    override func tearDown() {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
-        super.tearDown()
-    }
+    func testAppLaunchesAndTabsAreReachable() {
+        let app = XCUIApplication()
+        // Skip onboarding via a UserDefaults override so we land on the tab bar.
+        app.launchArguments += ["-onBoarding", "YES"]
+        app.launch()
 
-    func testExample() {
-        // Use recording to get started writing UI tests.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-    }
+        let tabBar = app.tabBars.firstMatch
+        XCTAssertTrue(tabBar.waitForExistence(timeout: 20), "Tab bar should appear after launch")
 
+        let tabButtons = tabBar.buttons
+        XCTAssertGreaterThanOrEqual(tabButtons.count, 2, "Expected multiple tabs in the shell")
+
+        for index in 0..<tabButtons.count {
+            let button = tabButtons.element(boundBy: index)
+            if button.exists && button.isHittable {
+                button.tap()
+            }
+        }
+
+        XCTAssertEqual(app.state, .runningForeground, "App should still be running after walking the tabs")
+    }
 }
