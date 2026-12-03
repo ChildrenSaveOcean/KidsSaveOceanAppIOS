@@ -566,7 +566,6 @@
 				6B1358AAD81F8FC216824755 /* SignUpModelTests.swift */,
 				DBA5A01B431B87D991F6216A /* NotificationStoreTests.swift */,
 			);
-			name = Stores;
 			path = Stores;
 			sourceTree = "<group>";
 		};
@@ -581,7 +580,6 @@
 				BCDDE5A5C4EA6F2B13762B8E /* OnboardingModelTests.swift */,
 				EE977343B1A83281FCA68DAF /* RouterTests.swift */,
 			);
-			name = Screens;
 			path = Screens;
 			sourceTree = "<group>";
 		};
@@ -597,7 +595,6 @@
 				1952B9FBD136295119488734 /* LocationStore.swift */,
 				1CC132B668C46C8C50434296 /* NotificationStore.swift */,
 			);
-			name = Stores;
 			path = Stores;
 			sourceTree = "<group>";
 		};
@@ -608,7 +605,6 @@
 				94B22E50C9F41AF8FF1A0C50 /* LettersMapView.swift */,
 				867B96744AA0936E62AFB387 /* MapScreenView.swift */,
 			);
-			name = Map;
 			path = Map;
 			sourceTree = "<group>";
 		};
@@ -618,7 +614,6 @@
 				7FA8821C4A7D9543B11998A4 /* OnboardingModel.swift */,
 				8E9A159A2AB4A82B2324EE9A /* OnboardingView.swift */,
 			);
-			name = Onboarding;
 			path = Onboarding;
 			sourceTree = "<group>";
 		};
@@ -627,7 +622,6 @@
 			children = (
 				85DDCB794D758AAFD89C8976 /* HowToView.swift */,
 			);
-			name = HowTo;
 			path = HowTo;
 			sourceTree = "<group>";
 		};
@@ -701,7 +695,6 @@
 				07BBA106043645E62C46015A /* NotificationBadgeDot.swift */,
 				95706243E2786257B55ED525 /* Color+App.swift */,
 			);
-			name = Shared;
 			path = Shared;
 			sourceTree = "<group>";
 		};
@@ -711,7 +704,6 @@
 				7490360F64AD31E6F79AD9AF /* HijackPolicy+Impact.swift */,
 				1B6E55098F3421206A7E0D65 /* VoteNowView.swift */,
 			);
-			name = VoteNow;
 			path = VoteNow;
 			sourceTree = "<group>";
 		};
@@ -720,7 +712,6 @@
 			children = (
 				D42E9DC3A5CAA4A10791410E /* HomeView.swift */,
 			);
-			name = Home;
 			path = Home;
 			sourceTree = "<group>";
 		};
@@ -742,7 +733,6 @@
 				98530303A19DE3E19917A714 /* SignUpModel.swift */,
 				C4C5E7981470A291AC151F7D /* SignUpUpdateView.swift */,
 			);
-			name = SignUpUpdate;
 			path = SignUpUpdate;
 			sourceTree = "<group>";
 		};
@@ -760,7 +750,6 @@
 				8559AD1314527C46C89F6B4A /* FakeFirebaseClient.swift */,
 				B9101519C940BBD87FA5AAC5 /* AppEnvironment+Preview.swift */,
 			);
-			name = "Preview Content";
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
@@ -786,7 +775,6 @@
 				D143826237703B46C6EB803A /* KnobClickPlayer.swift */,
 				1CFE2011C3F66E39E6CF9843 /* DashboardView.swift */,
 			);
-			name = Dashboard;
 			path = Dashboard;
 			sourceTree = "<group>";
 		};
@@ -799,7 +787,6 @@
 				384B4A5B7A3EBD0556BF673F /* TabRoots.swift */,
 				813D05318A0E11539F7BB183 /* FateChangerApp.swift */,
 			);
-			name = App;
 			path = App;
 			sourceTree = "<group>";
 		};
@@ -810,7 +797,6 @@
 				D2DED98C239419E5A6BE955E /* NewPolicyPagesView.swift */,
 				5CEDD083A1AE7B8EB84B42EE /* TrackTheHijackView.swift */,
 			);
-			name = NewPolicy;
 			path = NewPolicy;
 			sourceTree = "<group>";
 		};
@@ -820,7 +806,6 @@
 				61AFC4685B60AEADA22D3680 /* CountryContactsView.swift */,
 				D2D8DF0E07E060C73D31C8FF /* ContactDetailsView.swift */,
 			);
-			name = CountryContacts;
 			path = CountryContacts;
 			sourceTree = "<group>";
 		};
@@ -830,7 +815,6 @@
 				C5933D9D8152B3C1D93849FC /* LetterTrackerModel.swift */,
 				917FEA65F6D393676FAB4E14 /* LetterTrackerView.swift */,
 			);
-			name = LetterTracker;
 			path = LetterTracker;
 			sourceTree = "<group>";
 		};
@@ -1306,7 +1290,7 @@
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
@@ -1335,7 +1319,7 @@
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
@@ -1359,7 +1343,7 @@
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FateChanger.app/FateChanger";
 			};
@@ -1384,7 +1368,7 @@
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FateChanger.app/FateChanger";
 			};
@@ -1408,7 +1392,7 @@
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_TARGET_NAME = KidsSaveOcean;
 			};
@@ -1432,7 +1416,7 @@
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				TEST_TARGET_NAME = KidsSaveOcean;
 			};
