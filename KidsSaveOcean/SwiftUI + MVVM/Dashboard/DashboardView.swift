@@ -32,6 +32,11 @@ struct DashboardView: View {
     @State private var boardFrame: CGRect = .zero
     @State private var wheelFrame: CGRect = .zero
     @State private var viewportHeight: CGFloat = 0
+    @State private var topSafeArea: CGFloat = 0
+
+    /// Space above the task icons when nothing (status bar, Dynamic Island)
+    /// takes the top of the screen, like the iPhone Duo's side status bar.
+    private static let minimumTopSpace: CGFloat = 20
 
     private var isActionAlertLive: Bool { notifications.isActive(.actionAlert) }
 
@@ -42,6 +47,7 @@ struct DashboardView: View {
                 topIcons
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: { iconsFrame = $0 }
                     .padding(.horizontal, 26)
+                    .padding(.top, max(0, Self.minimumTopSpace - topSafeArea))
 
                 DashboardBoard(model: model, onHowTo: { actions.howTo(model.howTo) })
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: { boardFrame = $0 }
@@ -67,6 +73,7 @@ struct DashboardView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewportHeight = $0 }
+        .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { topSafeArea = $0 }
         .overlay(alignment: .bottomTrailing) { helpButton }
         .background {
             // Fills the whole screen, under the tab bar too.

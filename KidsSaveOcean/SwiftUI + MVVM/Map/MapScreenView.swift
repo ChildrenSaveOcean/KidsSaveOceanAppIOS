@@ -82,7 +82,9 @@ struct MapScreenView: View {
     private var content: some View {
         HStack(spacing: 0) {
             LettersMapView(countries: leaderboard, onOpenAction: onOpenAction)
-                .ignoresSafeArea(edges: .horizontal)
+                // Down to the screen's bottom edge, under the tab bar; the
+                // map keeps its legal label inside the safe area itself.
+                .ignoresSafeArea(edges: [.horizontal, .bottom])
                 .accessibilityHidden(isListCoveringMap)
                 .overlay {
                     if isListCoveringMap {
