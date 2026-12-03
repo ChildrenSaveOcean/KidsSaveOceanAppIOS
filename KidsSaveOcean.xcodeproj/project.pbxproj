@@ -15,6 +15,7 @@
 		1612473C2883BD22006E3FB3 /* UserCampaign.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1612473B2883BD22006E3FB3 /* UserCampaign.swift */; };
 		1619E7D62C343CF8006EA366 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1619E7D52C343CF8006EA366 /* PrivacyInfo.xcprivacy */; };
 		162572D422E37DEF00A702C4 /* UserDefaultsHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 162572D322E37DEF00A702C4 /* UserDefaultsHelper.swift */; };
+		162E059D30C216C800DDCF17 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 162E059C30C216C800DDCF17 /* README.md */; };
 		162F6C3023A725B700E709D5 /* Action.swift in Sources */ = {isa = PBXBuildFile; fileRef = 162F6C2F23A725B700E709D5 /* Action.swift */; };
 		163228A42FF859970036A89D /* UserRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 163228A32FF859970036A89D /* UserRepository.swift */; };
 		163228A62FF859B70036A89D /* CountriesRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 163228A52FF859B70036A89D /* CountriesRepository.swift */; };
@@ -160,6 +161,7 @@
 		1612473B2883BD22006E3FB3 /* UserCampaign.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserCampaign.swift; sourceTree = "<group>"; };
 		1619E7D52C343CF8006EA366 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		162572D322E37DEF00A702C4 /* UserDefaultsHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDefaultsHelper.swift; sourceTree = "<group>"; };
+		162E059C30C216C800DDCF17 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		162F6C2F23A725B700E709D5 /* Action.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Action.swift; sourceTree = "<group>"; };
 		163228A32FF859970036A89D /* UserRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserRepository.swift; sourceTree = "<group>"; };
 		163228A52FF859B70036A89D /* CountriesRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountriesRepository.swift; sourceTree = "<group>"; };
@@ -353,6 +355,7 @@
 		16559BC320ADF9D5002D4F78 = {
 			isa = PBXGroup;
 			children = (
+				162E059C30C216C800DDCF17 /* README.md */,
 				16EEE3E32DA6EF2A00AAC1D3 /* GoogleService-Info.plist */,
 				16EEE3E42DA6EF2A00AAC1D3 /* kids-save-ocean-test-9c958999e2db.json */,
 				16559BCE20ADF9D5002D4F78 /* KidsSaveOcean */,
@@ -942,6 +945,7 @@
 			files = (
 				16CF1A162382377B001D099D /* SF-Pro-Display-Semibold.otf in Resources */,
 				16EEE3F02DA6EF2A00AAC1D3 /* GoogleService-Info.plist in Resources */,
+				162E059D30C216C800DDCF17 /* README.md in Resources */,
 				168FD29D2DA5571C00C59B75 /* Localizable.xcstrings in Resources */,
 				16559BDC20ADF9D5002D4F78 /* LaunchScreen.storyboard in Resources */,
 				16CF1A172382377E001D099D /* SF-Pro-Text-Semibold.otf in Resources */,
