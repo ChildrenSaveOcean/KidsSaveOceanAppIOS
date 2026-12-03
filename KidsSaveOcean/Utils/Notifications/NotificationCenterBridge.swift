@@ -34,9 +34,11 @@ final class NotificationCenterBridge: NSObject, UNUserNotificationCenterDelegate
     }
 
     /// Records notifications still in Notification Center (delivered while
-    /// the app wasn't running, or not opened from).
+    /// the app wasn't running, or not opened from). Oldest first, so a newer
+    /// notification replaces an older one of the same target, not the reverse.
     func receiveDelivered() async {
         let payloads = await UNUserNotificationCenter.current().deliveredNotifications()
+            .sorted { $0.date < $1.date }
             .compactMap { NotificationPayload(userInfo: $0.request.content.userInfo) }
         await MainActor.run {
             for payload in payloads { store.receive(payload) }
@@ -53,7 +55,13 @@ final class NotificationCenterBridge: NSObject, UNUserNotificationCenterDelegate
 
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
-        [.banner, .list, .badge, .sound]
+        // A notification that arrives in the foreground. Usually
+        // `didReceiveRemoteNotification` records it too (the store skips the
+        // repeat), but not for every push (simulator pushes, for one).
+        if let payload = NotificationPayload(userInfo: notification.request.content.userInfo) {
+            await MainActor.run { _ = store.receive(payload) }
+        }
+        return [.banner, .list, .badge, .sound]
     }
 
     // MARK: Helpers for the store
